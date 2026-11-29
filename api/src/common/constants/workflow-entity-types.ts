@@ -39,6 +39,9 @@ export const WORKFLOW_ENTITY_TYPES = [
   // Task 5: a discipline and its embedded competitions are one unit of
   // publication.
   'disciplines',
+  // Task 8: the one "Get to know athletics" page, published like the About
+  // page; its `isActive` switch is never part of a version.
+  'athleticsPage',
 ] as const;
 export type WorkflowEntityType = (typeof WORKFLOW_ENTITY_TYPES)[number];
 

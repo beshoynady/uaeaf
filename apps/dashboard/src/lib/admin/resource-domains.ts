@@ -78,6 +78,7 @@ const RESOURCE_TO_DOMAIN: Record<string, string> = {
   athleteProfiles: "people-organizations",
   athletes: "people-organizations",
   athletesPage: "cms-page-composition",
+  athleticsPage: "athletics",
   auditLogs: "workflow",
   boardMembersPage: "federation-governance",
   clubTeams: "people-organizations",

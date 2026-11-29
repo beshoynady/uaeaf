@@ -329,6 +329,18 @@ export const CAPABILITY_MAP: readonly ResourceCapability[] = [
     scopes: [],
   },
   {
+    resourceType: 'athleticsPage',
+    group: 'athletics',
+    // One row, created by its first save: no Create, and no Archive/Restore
+    // because no route archives it. `Publish` publishes the page and throws
+    // its `isActive` switch, as on the About page.
+    actions: ['Read', 'Update', 'Publish'],
+    purgeable: false,
+    superAdminOnly: [],
+    sensitiveFields: [],
+    scopes: [],
+  },
+  {
     resourceType: 'disciplinesPage',
     group: 'cms-page-composition',
     actions: ['Update', 'Publish'],

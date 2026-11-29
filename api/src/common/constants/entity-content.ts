@@ -63,6 +63,10 @@ export const PUBLISH_REQUIREMENTS: Record<PublicationEntityType, readonly string
   // Nothing beyond what the schema requires: a discipline with no cover or no
   // competitions yet is a short page, not a broken one.
   disciplines: [],
+  // The hero and the "what is athletics" block carry the page's top half;
+  // published without either, the page opens on an empty frame. The steps,
+  // the FAQ and the SEO fields change its length, not its structure.
+  athleticsPage: ['hero', 'whatIs'],
 };
 
 /**
@@ -208,6 +212,11 @@ export const REVISION_READ_FIELDS: Record<PublicationEntityType, readonly string
   // `select: false` and never frozen into a version. `publicationState`,
   // `publishDate` and `publishedBy` are absent for the reason `seasons` gives.
   disciplines: ['name', 'slug', 'coverImage', 'description', 'about', 'isInternationallyCertified', 'iconKey', 'seo', 'competitions'],
+  // `sectionOrder` and `hiddenSections` are content here, as `hiddenSections`
+  // is on the About page: a reader comparing two versions needs to see that a
+  // section was hidden or moved. `isActive` is absent for the About page's
+  // reason: the schema keeps it out of every snapshot.
+  athleticsPage: ['hero', 'whatIs', 'startSteps', 'faq', 'sectionOrder', 'hiddenSections', 'seo'],
 };
 
 /**

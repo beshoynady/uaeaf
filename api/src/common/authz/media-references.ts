@@ -60,6 +60,7 @@ export const SCANNED_COLLECTIONS = [
   'athleteProfiles',
   'athletes',
   'athletesPage',
+  'athleticsPage',
   'auditLogs',
   'authSessions',
   'boardMembersPage',

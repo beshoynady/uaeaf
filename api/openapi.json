@@ -1963,7 +1963,8 @@
                 "publicEvents",
                 "seasons",
                 "ageCategorySets",
-                "disciplines"
+                "disciplines",
+                "athleticsPage"
               ]
             }
           },
@@ -3696,6 +3697,231 @@
         },
         "tags": [
           "disciplines"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/draft": {
+      "get": {
+        "operationId": "AthleticsPageController_getDraft_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      },
+      "patch": {
+        "operationId": "AthleticsPageController_saveDraft_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAthleticsPageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/public": {
+      "get": {
+        "operationId": "AthleticsPageController_getPublic_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/editorial-state": {
+      "get": {
+        "operationId": "AthleticsPageController_editorialState_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditorialStateDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/active": {
+      "patch": {
+        "operationId": "AthleticsPageController_setActive_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToggleActiveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/publish": {
+      "post": {
+        "operationId": "AthleticsPageController_publish_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/submit": {
+      "post": {
+        "operationId": "AthleticsPageController_submit_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/publish-approved": {
+      "post": {
+        "operationId": "AthleticsPageController_publishApproved_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/restore": {
+      "post": {
+        "operationId": "AthleticsPageController_restore_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
         ]
       }
     },
@@ -13200,6 +13426,7 @@
               "athleteProfiles",
               "athletes",
               "athletesPage",
+              "athleticsPage",
               "boardMembersPage",
               "clubTeams",
               "clubs",
@@ -13438,6 +13665,7 @@
               "athleteProfiles",
               "athletes",
               "athletesPage",
+              "athleticsPage",
               "boardMembersPage",
               "clubTeams",
               "clubs",
@@ -14301,6 +14529,7 @@
               "athleteProfiles",
               "athletes",
               "athletesPage",
+              "athleticsPage",
               "boardMembersPage",
               "clubTeams",
               "clubs",
@@ -14485,7 +14714,8 @@
               "publicEvents",
               "seasons",
               "ageCategorySets",
-              "disciplines"
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "isActive": {
@@ -14529,7 +14759,8 @@
               "publicEvents",
               "seasons",
               "ageCategorySets",
-              "disciplines"
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "isActive": {
@@ -14631,7 +14862,8 @@
               "publicEvents",
               "seasons",
               "ageCategorySets",
-              "disciplines"
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "entityId": {
@@ -14762,7 +14994,8 @@
               "publicEvents",
               "seasons",
               "ageCategorySets",
-              "disciplines"
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "operation": {
@@ -14877,7 +15110,8 @@
               "publicEvents",
               "seasons",
               "ageCategorySets",
-              "disciplines"
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "entityId": {
@@ -15914,6 +16148,162 @@
         },
         "required": [
           "isVisible"
+        ]
+      },
+      "AthleticsHeroDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "description": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "imageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "mediaAssets, an image."
+          }
+        },
+        "required": [
+          "title",
+          "description"
+        ]
+      },
+      "AthleticsWhatIsDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "body": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "imageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "mediaAssets, an image. Printed under the text."
+          },
+          "foundingYear": {
+            "type": "number",
+            "description": "Omitted keeps the stored year (1974 on a first save).",
+            "example": 1974
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      },
+      "AthleticsStartStepDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "body": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      },
+      "AthleticsFaqItemDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "An existing item id to keep. Omit for a new item."
+          },
+          "question": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "answer": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ]
+      },
+      "UpdateAthleticsPageDto": {
+        "type": "object",
+        "properties": {
+          "hero": {
+            "$ref": "#/components/schemas/AthleticsHeroDto"
+          },
+          "whatIs": {
+            "$ref": "#/components/schemas/AthleticsWhatIsDto"
+          },
+          "startSteps": {
+            "description": "Exactly 3, in order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AthleticsStartStepDto"
+            }
+          },
+          "faq": {
+            "description": "In printed order. Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AthleticsFaqItemDto"
+            }
+          },
+          "sectionOrder": {
+            "type": "array",
+            "description": "Every section key once, in printed order. The hero is not a key.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "whatIs",
+                "disciplines",
+                "ages",
+                "start",
+                "clubs",
+                "faq"
+              ]
+            }
+          },
+          "hiddenSections": {
+            "type": "array",
+            "description": "The sections switched off. The hero is not a key.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "whatIs",
+                "disciplines",
+                "ages",
+                "start",
+                "clubs",
+                "faq"
+              ]
+            }
+          },
+          "seo": {
+            "nullable": true,
+            "description": "null clears all three fields.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageSeoDto"
+              }
+            ]
+          }
+        }
+      },
+      "ToggleActiveDto": {
+        "type": "object",
+        "properties": {
+          "isActive": {
+            "type": "boolean",
+            "description": "True serves the page; false shows visitors the \"in preparation\" page at the same URL."
+          }
+        },
+        "required": [
+          "isActive"
         ]
       },
       "CreateVenueDto": {
@@ -20091,18 +20481,6 @@
             ]
           }
         }
-      },
-      "ToggleActiveDto": {
-        "type": "object",
-        "properties": {
-          "isActive": {
-            "type": "boolean",
-            "description": "True serves the page; false shows visitors the \"in preparation\" page at the same URL."
-          }
-        },
-        "required": [
-          "isActive"
-        ]
       },
       "PlanPhaseDto": {
         "type": "object",

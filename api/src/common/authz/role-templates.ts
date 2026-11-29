@@ -170,6 +170,13 @@ export const ROLE_TEMPLATES: readonly RoleTemplate[] = [
         actions: EDITORIAL,
         scope: null,
       },
+      // A single row the map offers only Read, Update and Publish on;
+      // publishing it stays with whoever holds Publish.
+      {
+        resources: ['athleticsPage'],
+        actions: ['Read', 'Update'],
+        scope: null,
+      },
       {
         resources: ['peopleReports', 'athleticsReports'],
         actions: GROUP_REPORTS,

@@ -132,6 +132,13 @@ export const EDITORIAL_ENTITIES: readonly EditorialEntity[] = [
     updatePermission: "disciplines:Update",
     publishPermission: "disciplines:Publish",
   },
+  {
+    entityType: "athleticsPage",
+    apiPath: "/athletics-page",
+    readPermission: "athleticsPage:Read",
+    updatePermission: "athleticsPage:Update",
+    publishPermission: "athleticsPage:Publish",
+  },
 ];
 
 /**

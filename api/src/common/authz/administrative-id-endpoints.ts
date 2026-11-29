@@ -50,4 +50,5 @@ export const ADMINISTRATIVE_ID_ENDPOINTS: readonly AdministrativeIdEndpoint[] = 
   { endpoint: 'GET /articles/:id/editorial-state', reason: EDITORIAL_STATE },
   { endpoint: 'GET /age-category-sets/:id/editorial-state', reason: EDITORIAL_STATE },
   { endpoint: 'GET /disciplines/:id/editorial-state', reason: EDITORIAL_STATE },
+  { endpoint: 'GET /athletics-page/:id/editorial-state', reason: EDITORIAL_STATE },
 ];
