@@ -158,6 +158,7 @@ export const ROLE_TEMPLATES: readonly RoleTemplate[] = [
           'clubTeams',
           'disciplines',
           'ageCategories',
+          'ageCategorySets',
           'venues',
           'countries',
           'athleteClubHistory',

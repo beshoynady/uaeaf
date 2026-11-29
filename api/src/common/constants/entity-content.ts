@@ -56,6 +56,10 @@ export const PUBLISH_REQUIREMENTS: Record<PublicationEntityType, readonly string
   // stay optional — their absence changes the page's density, not its
   // structure.
   seasons: ['bannerId'],
+  // A set with no rows publishes an empty section; the public page hides the
+  // section rather than draw one with nothing in it, so publishing it is never
+  // what the editor meant.
+  ageCategorySets: ['categories'],
 };
 
 /**
@@ -193,6 +197,9 @@ export const REVISION_READ_FIELDS: Record<PublicationEntityType, readonly string
     'documentIds',
     'seo',
   ],
+  // `publicationState`, `publishDate` and `publishedBy` are deliberately
+  // absent, for the reason `seasons` gives above.
+  ageCategorySets: ['seasonId', 'basis', 'referenceDate', 'categories'],
 };
 
 /**
@@ -202,10 +209,10 @@ export const REVISION_READ_FIELDS: Record<PublicationEntityType, readonly string
  * back without it rather than with a null that looks like a deliberate
  * clearing.
  */
-export function projectRevisionContent(
+export const projectRevisionContent = (
   entityType: PublicationEntityType,
   snapshot: Record<string, unknown>,
-): Record<string, unknown> {
+): Record<string, unknown> => {
   const allowed = REVISION_READ_FIELDS[entityType];
   return Object.fromEntries(allowed.filter((field) => field in snapshot).map((field) => [field, snapshot[field]]));
-}
+};

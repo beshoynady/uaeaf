@@ -17,6 +17,7 @@
 export const PERMISSION_RESOURCES = [
   'aboutFederationPage',
   'ageCategories',
+  'ageCategorySets',
   'albums',
   'albumsPage',
   'articles',

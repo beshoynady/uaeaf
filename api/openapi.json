@@ -1961,7 +1961,8 @@
                 "committees",
                 "documents",
                 "publicEvents",
-                "seasons"
+                "seasons",
+                "ageCategorySets"
               ]
             }
           },
@@ -2868,6 +2869,285 @@
         },
         "tags": [
           "age-categories"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets": {
+      "post": {
+        "operationId": "AgeCategorySetsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgeCategorySetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      },
+      "get": {
+        "operationId": "AgeCategorySetsController_findAll_v1",
+        "parameters": [
+          {
+            "name": "seasonId",
+            "required": false,
+            "in": "query",
+            "description": "Only the set of this season (zero or one row).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/public/current": {
+      "get": {
+        "operationId": "AgeCategorySetsController_getPublicCurrent_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/editorial-state": {
+      "get": {
+        "operationId": "AgeCategorySetsController_editorialState_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditorialStateDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}": {
+      "patch": {
+        "operationId": "AgeCategorySetsController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAgeCategorySetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      },
+      "delete": {
+        "operationId": "AgeCategorySetsController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/publish": {
+      "post": {
+        "operationId": "AgeCategorySetsController_publish_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/submit": {
+      "post": {
+        "operationId": "AgeCategorySetsController_submit_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/publish-approved": {
+      "post": {
+        "operationId": "AgeCategorySetsController_publishApproved_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/restore": {
+      "post": {
+        "operationId": "AgeCategorySetsController_restore_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/unarchive": {
+      "post": {
+        "operationId": "AgeCategorySetsController_unarchive_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
         ]
       }
     },
@@ -12494,6 +12774,7 @@
             "enum": [
               "aboutFederationPage",
               "ageCategories",
+              "ageCategorySets",
               "albums",
               "albumsPage",
               "articles",
@@ -12731,6 +13012,7 @@
             "enum": [
               "aboutFederationPage",
               "ageCategories",
+              "ageCategorySets",
               "albums",
               "albumsPage",
               "articles",
@@ -13593,6 +13875,7 @@
             "enum": [
               "aboutFederationPage",
               "ageCategories",
+              "ageCategorySets",
               "albums",
               "albumsPage",
               "articles",
@@ -13786,7 +14069,8 @@
               "documents",
               "contactMessages",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets"
             ]
           },
           "isActive": {
@@ -13828,7 +14112,8 @@
               "documents",
               "contactMessages",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets"
             ]
           },
           "isActive": {
@@ -13928,7 +14213,8 @@
               "committees",
               "documents",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets"
             ]
           },
           "entityId": {
@@ -14057,7 +14343,8 @@
               "documents",
               "contactMessages",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets"
             ]
           },
           "operation": {
@@ -14170,7 +14457,8 @@
               "documents",
               "contactMessages",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets"
             ]
           },
           "entityId": {
@@ -14403,6 +14691,419 @@
             "description": "Maximum age (inclusive)."
           }
         }
+      },
+      "CreateAgeCategorySetDto": {
+        "type": "object",
+        "properties": {
+          "seasonId": {
+            "type": "string",
+            "description": "The season the new set belongs to. One live set per season."
+          },
+          "copyFromSeasonId": {
+            "type": "string",
+            "description": "Another season whose set (draft or published row, as it stands now) is copied: basis, reference date and rows, each row with a new id. Omit for an empty set."
+          }
+        },
+        "required": [
+          "seasonId"
+        ]
+      },
+      "PublishBlockerDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "pendingContent",
+              "missingRequired"
+            ],
+            "description": "`pendingContent` — the field still carries the awaiting-the-client marker. `missingRequired` — the field must hold a value before this type may be published and is empty."
+          },
+          "field": {
+            "type": "string",
+            "description": "Record path, e.g. `pullQuote.en` or `featuredImageId`."
+          }
+        },
+        "required": [
+          "kind",
+          "field"
+        ]
+      },
+      "WorkflowStepSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sequenceOrder": {
+            "type": "number",
+            "description": "Position in the chain; the panel sorts on this, not on insertion order."
+          },
+          "stepType": {
+            "type": "string",
+            "enum": [
+              "Sequential",
+              "Parallel"
+            ]
+          },
+          "requiredApprovals": {
+            "type": "number",
+            "description": "Approvals this step needs before the review moves on."
+          },
+          "approvals": {
+            "type": "number",
+            "description": "Distinct approvers so far in the current submission cycle."
+          },
+          "assignees": {
+            "description": "Who may decide this step. Always named individuals.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RevisionActorDto"
+            }
+          },
+          "isCurrent": {
+            "type": "boolean",
+            "description": "Whether the review is waiting on this step now."
+          }
+        },
+        "required": [
+          "id",
+          "sequenceOrder",
+          "stepType",
+          "requiredApprovals",
+          "approvals",
+          "assignees",
+          "isCurrent"
+        ]
+      },
+      "WorkflowSummaryDto": {
+        "type": "object",
+        "properties": {
+          "instanceId": {
+            "type": "string"
+          },
+          "definitionName": {
+            "nullable": true,
+            "description": "The definition governing this review.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "InProgress",
+              "Approved",
+              "Rejected",
+              "Returned"
+            ]
+          },
+          "steps": {
+            "description": "Every step in the order it runs — not only the current one, so an author can see who is still to come.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowStepSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "instanceId",
+          "definitionName",
+          "status",
+          "steps"
+        ]
+      },
+      "EditorialHistoryEntryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "Submitted",
+              "Resubmitted",
+              "Approved",
+              "Rejected",
+              "Returned",
+              "Delegated"
+            ]
+          },
+          "actor": {
+            "$ref": "#/components/schemas/RevisionActorDto"
+          },
+          "reason": {
+            "type": "object",
+            "nullable": true,
+            "description": "Mandatory upstream for Rejected and Returned; null where none was given."
+          },
+          "actionDate": {
+            "type": "string",
+            "description": "ISO date the action was taken."
+          },
+          "workflowStepId": {
+            "type": "string",
+            "description": "The step the action was taken on."
+          },
+          "returnedToStepId": {
+            "type": "object",
+            "nullable": true,
+            "description": "Populated only when the action is `Returned`."
+          },
+          "revisionRequested": {
+            "type": "boolean",
+            "description": "Meaningful only when the action is `Rejected`: true where the reviewer asked for changes, false where they refused the item. The engine behaves identically either way."
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "actor",
+          "reason",
+          "actionDate",
+          "workflowStepId",
+          "returnedToStepId",
+          "revisionRequested"
+        ]
+      },
+      "EditorialStateDto": {
+        "type": "object",
+        "properties": {
+          "publicationState": {
+            "type": "string",
+            "description": "Denormalized publication state of the record itself."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "workflow",
+              "direct",
+              "blocked"
+            ],
+            "description": "How this entity publishes, resolved from workflowPolicies. \"blocked\" means an administrator has not configured a usable policy — drafts still save, nothing publishes."
+          },
+          "blockedReason": {
+            "type": "object",
+            "nullable": true,
+            "description": "Why the mode is blocked; null otherwise."
+          },
+          "publishedAt": {
+            "type": "object",
+            "nullable": true,
+            "description": "ISO date of the current Live publication."
+          },
+          "publishedBy": {
+            "nullable": true,
+            "description": "Who put the current Live version on the site; null when nothing is live. Resolved here because the panel prints a name, and most editors may not call the users route to resolve one themselves.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RevisionActorDto"
+              }
+            ]
+          },
+          "workflowInstanceId": {
+            "type": "object",
+            "nullable": true
+          },
+          "workflowStatus": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "InProgress",
+              "Approved",
+              "Rejected",
+              "Returned"
+            ]
+          },
+          "currentStepId": {
+            "type": "object",
+            "nullable": true,
+            "description": "Id of the step awaiting a decision."
+          },
+          "canEdit": {
+            "type": "boolean",
+            "description": "Whether the caller may edit the draft right now."
+          },
+          "availableActions": {
+            "type": "array",
+            "description": "What this caller may do now, computed server-side.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "save",
+                "submit",
+                "resubmit",
+                "publish",
+                "publishApproved",
+                "approve",
+                "reject",
+                "return"
+              ]
+            }
+          },
+          "updatedAt": {
+            "type": "object",
+            "description": "The record's updatedAt, to send back as expectedUpdatedAt when publishing."
+          },
+          "publishBlockers": {
+            "description": "Everything standing between this draft and the public site. Publishing is refused while non-empty, and the dashboard renders it as a readiness list above the publish button rather than waiting to refuse the press.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublishBlockerDto"
+            }
+          },
+          "blockedByReadiness": {
+            "type": "array",
+            "description": "Actions this caller would be allowed if `publishBlockers` were empty, and is not allowed only because it is not. The dashboard draws these as disabled controls described by the readiness list, so a reader hears why they cannot publish rather than finding no button at all. Never overlaps `availableActions`, and never names an action the caller lacks the permission for — \"not ready yet\" and \"not yours to do\" are different answers and must not look alike.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "save",
+                "submit",
+                "resubmit",
+                "publish",
+                "publishApproved",
+                "approve",
+                "reject",
+                "return"
+              ]
+            }
+          },
+          "workflow": {
+            "nullable": true,
+            "description": "The review this record is in, with its steps; null when no review has been opened.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowSummaryDto"
+              }
+            ]
+          },
+          "history": {
+            "description": "Every decision taken on this record across all of its reviews, newest first. Capped at the most recent 100 — a bound no real review approaches, and one this description states rather than letting the panel truncate in silence.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EditorialHistoryEntryDto"
+            }
+          }
+        },
+        "required": [
+          "publicationState",
+          "mode",
+          "canEdit",
+          "availableActions",
+          "updatedAt",
+          "publishBlockers",
+          "blockedByReadiness",
+          "history"
+        ]
+      },
+      "AgeCategoryRowDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "An existing row id to keep. Omit for a new row."
+          },
+          "name": {
+            "description": "Bilingual name, e.g. { ar: \"تحت 16\", en: \"Under 16\" }.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "Short code competitions point at, e.g. \"U16\". Unique within the set, ignoring case."
+          },
+          "minAge": {
+            "type": "number",
+            "nullable": true,
+            "description": "Youngest completed age, inclusive (AgeAtDate)."
+          },
+          "maxAge": {
+            "type": "number",
+            "nullable": true,
+            "description": "Oldest completed age, inclusive (AgeAtDate)."
+          },
+          "bornFrom": {
+            "type": "string",
+            "nullable": true,
+            "example": "2011-01-01",
+            "description": "First birth date, inclusive (BirthDateRange)."
+          },
+          "bornTo": {
+            "type": "string",
+            "nullable": true,
+            "example": "2012-12-31",
+            "description": "Last birth date, inclusive (BirthDateRange)."
+          }
+        },
+        "required": [
+          "name",
+          "code"
+        ]
+      },
+      "UpdateAgeCategorySetDto": {
+        "type": "object",
+        "properties": {
+          "basis": {
+            "type": "string",
+            "enum": [
+              "AgeAtDate",
+              "BirthDateRange"
+            ]
+          },
+          "referenceDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-31",
+            "description": "The day completed ages are measured on. Required under AgeAtDate; may be null under BirthDateRange."
+          },
+          "categories": {
+            "description": "The rows, in printed order. Replaces the stored rows.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgeCategoryRowDto"
+            }
+          }
+        },
+        "required": [
+          "basis",
+          "referenceDate",
+          "categories"
+        ]
+      },
+      "PublishEditorialDto": {
+        "type": "object",
+        "properties": {
+          "expectedUpdatedAt": {
+            "type": "string",
+            "description": "The record's updatedAt as last read, ISO-8601. Publishing is refused if it has changed.",
+            "example": "2026-09-14T08:31:04.512Z"
+          }
+        },
+        "required": [
+          "expectedUpdatedAt"
+        ]
+      },
+      "RestoreEditorialDto": {
+        "type": "object",
+        "properties": {
+          "revisionId": {
+            "type": "string",
+            "description": "The revision to copy back over the draft. Publishes nothing."
+          }
+        },
+        "required": [
+          "revisionId"
+        ]
       },
       "CreateDisciplineDto": {
         "type": "object",
@@ -18586,301 +19287,6 @@
           "publishedAt"
         ]
       },
-      "PublishBlockerDto": {
-        "type": "object",
-        "properties": {
-          "kind": {
-            "type": "string",
-            "enum": [
-              "pendingContent",
-              "missingRequired"
-            ],
-            "description": "`pendingContent` — the field still carries the awaiting-the-client marker. `missingRequired` — the field must hold a value before this type may be published and is empty."
-          },
-          "field": {
-            "type": "string",
-            "description": "Record path, e.g. `pullQuote.en` or `featuredImageId`."
-          }
-        },
-        "required": [
-          "kind",
-          "field"
-        ]
-      },
-      "WorkflowStepSummaryDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "sequenceOrder": {
-            "type": "number",
-            "description": "Position in the chain; the panel sorts on this, not on insertion order."
-          },
-          "stepType": {
-            "type": "string",
-            "enum": [
-              "Sequential",
-              "Parallel"
-            ]
-          },
-          "requiredApprovals": {
-            "type": "number",
-            "description": "Approvals this step needs before the review moves on."
-          },
-          "approvals": {
-            "type": "number",
-            "description": "Distinct approvers so far in the current submission cycle."
-          },
-          "assignees": {
-            "description": "Who may decide this step. Always named individuals.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RevisionActorDto"
-            }
-          },
-          "isCurrent": {
-            "type": "boolean",
-            "description": "Whether the review is waiting on this step now."
-          }
-        },
-        "required": [
-          "id",
-          "sequenceOrder",
-          "stepType",
-          "requiredApprovals",
-          "approvals",
-          "assignees",
-          "isCurrent"
-        ]
-      },
-      "WorkflowSummaryDto": {
-        "type": "object",
-        "properties": {
-          "instanceId": {
-            "type": "string"
-          },
-          "definitionName": {
-            "nullable": true,
-            "description": "The definition governing this review.",
-            "type": "object",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LocalizedTextDto"
-              }
-            ]
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "InProgress",
-              "Approved",
-              "Rejected",
-              "Returned"
-            ]
-          },
-          "steps": {
-            "description": "Every step in the order it runs — not only the current one, so an author can see who is still to come.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WorkflowStepSummaryDto"
-            }
-          }
-        },
-        "required": [
-          "instanceId",
-          "definitionName",
-          "status",
-          "steps"
-        ]
-      },
-      "EditorialHistoryEntryDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "action": {
-            "type": "string",
-            "enum": [
-              "Submitted",
-              "Resubmitted",
-              "Approved",
-              "Rejected",
-              "Returned",
-              "Delegated"
-            ]
-          },
-          "actor": {
-            "$ref": "#/components/schemas/RevisionActorDto"
-          },
-          "reason": {
-            "type": "object",
-            "nullable": true,
-            "description": "Mandatory upstream for Rejected and Returned; null where none was given."
-          },
-          "actionDate": {
-            "type": "string",
-            "description": "ISO date the action was taken."
-          },
-          "workflowStepId": {
-            "type": "string",
-            "description": "The step the action was taken on."
-          },
-          "returnedToStepId": {
-            "type": "object",
-            "nullable": true,
-            "description": "Populated only when the action is `Returned`."
-          },
-          "revisionRequested": {
-            "type": "boolean",
-            "description": "Meaningful only when the action is `Rejected`: true where the reviewer asked for changes, false where they refused the item. The engine behaves identically either way."
-          }
-        },
-        "required": [
-          "id",
-          "action",
-          "actor",
-          "reason",
-          "actionDate",
-          "workflowStepId",
-          "returnedToStepId",
-          "revisionRequested"
-        ]
-      },
-      "EditorialStateDto": {
-        "type": "object",
-        "properties": {
-          "publicationState": {
-            "type": "string",
-            "description": "Denormalized publication state of the record itself."
-          },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "workflow",
-              "direct",
-              "blocked"
-            ],
-            "description": "How this entity publishes, resolved from workflowPolicies. \"blocked\" means an administrator has not configured a usable policy — drafts still save, nothing publishes."
-          },
-          "blockedReason": {
-            "type": "object",
-            "nullable": true,
-            "description": "Why the mode is blocked; null otherwise."
-          },
-          "publishedAt": {
-            "type": "object",
-            "nullable": true,
-            "description": "ISO date of the current Live publication."
-          },
-          "publishedBy": {
-            "nullable": true,
-            "description": "Who put the current Live version on the site; null when nothing is live. Resolved here because the panel prints a name, and most editors may not call the users route to resolve one themselves.",
-            "type": "object",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RevisionActorDto"
-              }
-            ]
-          },
-          "workflowInstanceId": {
-            "type": "object",
-            "nullable": true
-          },
-          "workflowStatus": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "InProgress",
-              "Approved",
-              "Rejected",
-              "Returned"
-            ]
-          },
-          "currentStepId": {
-            "type": "object",
-            "nullable": true,
-            "description": "Id of the step awaiting a decision."
-          },
-          "canEdit": {
-            "type": "boolean",
-            "description": "Whether the caller may edit the draft right now."
-          },
-          "availableActions": {
-            "type": "array",
-            "description": "What this caller may do now, computed server-side.",
-            "items": {
-              "type": "string",
-              "enum": [
-                "save",
-                "submit",
-                "resubmit",
-                "publish",
-                "publishApproved",
-                "approve",
-                "reject",
-                "return"
-              ]
-            }
-          },
-          "updatedAt": {
-            "type": "object",
-            "description": "The record's updatedAt, to send back as expectedUpdatedAt when publishing."
-          },
-          "publishBlockers": {
-            "description": "Everything standing between this draft and the public site. Publishing is refused while non-empty, and the dashboard renders it as a readiness list above the publish button rather than waiting to refuse the press.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PublishBlockerDto"
-            }
-          },
-          "blockedByReadiness": {
-            "type": "array",
-            "description": "Actions this caller would be allowed if `publishBlockers` were empty, and is not allowed only because it is not. The dashboard draws these as disabled controls described by the readiness list, so a reader hears why they cannot publish rather than finding no button at all. Never overlaps `availableActions`, and never names an action the caller lacks the permission for — \"not ready yet\" and \"not yours to do\" are different answers and must not look alike.",
-            "items": {
-              "type": "string",
-              "enum": [
-                "save",
-                "submit",
-                "resubmit",
-                "publish",
-                "publishApproved",
-                "approve",
-                "reject",
-                "return"
-              ]
-            }
-          },
-          "workflow": {
-            "nullable": true,
-            "description": "The review this record is in, with its steps; null when no review has been opened.",
-            "type": "object",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WorkflowSummaryDto"
-              }
-            ]
-          },
-          "history": {
-            "description": "Every decision taken on this record across all of its reviews, newest first. Capped at the most recent 100 — a bound no real review approaches, and one this description states rather than letting the panel truncate in silence.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EditorialHistoryEntryDto"
-            }
-          }
-        },
-        "required": [
-          "publicationState",
-          "mode",
-          "canEdit",
-          "availableActions",
-          "updatedAt",
-          "publishBlockers",
-          "blockedByReadiness",
-          "history"
-        ]
-      },
       "UpdateVisionMissionPageDto": {
         "type": "object",
         "properties": {
@@ -18971,19 +19377,6 @@
           }
         }
       },
-      "PublishEditorialDto": {
-        "type": "object",
-        "properties": {
-          "expectedUpdatedAt": {
-            "type": "string",
-            "description": "The record's updatedAt as last read, ISO-8601. Publishing is refused if it has changed.",
-            "example": "2026-09-14T08:31:04.512Z"
-          }
-        },
-        "required": [
-          "expectedUpdatedAt"
-        ]
-      },
       "ToggleActiveDto": {
         "type": "object",
         "properties": {
@@ -18994,18 +19387,6 @@
         },
         "required": [
           "isActive"
-        ]
-      },
-      "RestoreEditorialDto": {
-        "type": "object",
-        "properties": {
-          "revisionId": {
-            "type": "string",
-            "description": "The revision to copy back over the draft. Publishes nothing."
-          }
-        },
-        "required": [
-          "revisionId"
         ]
       },
       "PlanPhaseDto": {

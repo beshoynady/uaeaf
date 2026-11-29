@@ -1541,6 +1541,7 @@
     "entity_documents": "Documents",
     "entity_contactMessages": "Contact messages",
     "entity_publicEvents": "Events",
+    "entity_ageCategorySets": "Age categories",
     "summary_draft": "Drafts",
     "summary_live": "Published",
     "summary_inReview": "Under review",

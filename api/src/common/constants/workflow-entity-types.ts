@@ -33,6 +33,9 @@ export const WORKFLOW_ENTITY_TYPES = [
   'contactMessages',
   'publicEvents',
   'seasons',
+  // Phase 1 (athletics), Task 3: one document per season, published like
+  // every other type here.
+  'ageCategorySets',
 ] as const;
 export type WorkflowEntityType = (typeof WORKFLOW_ENTITY_TYPES)[number];
 

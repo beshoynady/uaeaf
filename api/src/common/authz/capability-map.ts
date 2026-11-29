@@ -88,6 +88,17 @@ export const CAPABILITY_MAP: readonly ResourceCapability[] = [
     sensitiveFields: [],
     scopes: [],
   },
+  // One set per season, workflow-governed: `Publish` puts it on the site
+  // (Phase 1, Task 3).
+  {
+    resourceType: 'ageCategorySets',
+    group: 'athletics',
+    actions: ['Read', 'Create', 'Update', 'Archive', 'Restore', 'Publish'],
+    purgeable: false,
+    superAdminOnly: [],
+    sensitiveFields: [],
+    scopes: [],
+  },
   {
     resourceType: 'albums',
     group: 'media-center',

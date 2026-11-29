@@ -201,6 +201,17 @@ export const API_ERROR_CODES = [
   'seasonOverlap',
   'seasonPhaseOverlap',
   'seasonPhaseOutOfRange',
+  // A season's age categories (Phase 1, Task 3). Four codes, four fixes:
+  // `ageCategoryOverlap` — two rows claim one birth date, and the body names
+  // each pair; `ageCategoryDuplicateCode` — two rows answer to one code;
+  // `ageCategoryInvalidRange` — one row's bounds are missing or the wrong way
+  // round, and the body names the row; `ageCategoryInUse` — the save would
+  // remove or rename a code a competition still points at, and the body names
+  // the codes.
+  'ageCategoryOverlap',
+  'ageCategoryDuplicateCode',
+  'ageCategoryInvalidRange',
+  'ageCategoryInUse',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
