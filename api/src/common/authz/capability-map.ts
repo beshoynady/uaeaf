@@ -320,7 +320,9 @@ export const CAPABILITY_MAP: readonly ResourceCapability[] = [
   {
     resourceType: 'disciplines',
     group: 'athletics',
-    actions: ['Read', 'Create', 'Update', 'Archive', 'Restore'],
+    // `Publish` since Task 5: it publishes the page and gates the switches
+    // (visibility, availability in clubs, order), as on the About page.
+    actions: ['Read', 'Create', 'Update', 'Archive', 'Restore', 'Publish'],
     purgeable: false,
     superAdminOnly: [],
     sensitiveFields: [],

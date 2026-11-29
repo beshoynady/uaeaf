@@ -336,7 +336,42 @@ export class AgeCategorySetsService {
     return snapshot ? AgeCategorySetsService.toPublicResponse(snapshot, publication.publishedAt) : null;
   }
 
+  /**
+   * The codes of the current season's set as stored now — its draft — or
+   * `null` when no season is current or it has no set.
+   *
+   * What a competition's `minAgeCategoryCode` is checked against (owner
+   * ruling, Task 5): the editor works against the categories being prepared,
+   * and the site shows only what is published anyway.
+   */
+  async currentSeasonCodes(): Promise<string[] | null> {
+    const seasonId = await this.repository.findCurrentSeasonId();
+    if (!seasonId) {
+      return null;
+    }
+    const set = await this.repository.findBySeason(seasonId);
+    return set ? codesOf(set.categories) : null;
+  }
+
+  /**
+   * Archives a set.
+   *
+   * Refused while it is the current season's set and a competition uses one of
+   * its codes (owner ruling, Task 5): that is the set competitions' codes are
+   * checked against, and archiving it would leave them naming categories that
+   * no longer exist. A past or future season's set archives freely. Both facts
+   * are read here, at the archive, not when the editor asked (CLAUDE.md §31).
+   *
+   * @throws ConflictException (`ageCategoryInUse`).
+   */
   async remove(id: string, archivedBy: Types.ObjectId): Promise<AgeCategorySetDocument | null> {
+    const [set, currentSeasonId] = await Promise.all([
+      this.repository.findById(id),
+      this.repository.findCurrentSeasonId(),
+    ]);
+    if (set && currentSeasonId && set.seasonId.equals(currentSeasonId)) {
+      await this.assertKeepsCodesInUse(codesOf(set.categories), []);
+    }
     return this.repository.softDelete(id, archivedBy);
   }
 

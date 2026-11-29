@@ -60,6 +60,9 @@ export const PUBLISH_REQUIREMENTS: Record<PublicationEntityType, readonly string
   // section rather than draw one with nothing in it, so publishing it is never
   // what the editor meant.
   ageCategorySets: ['categories'],
+  // Nothing beyond what the schema requires: a discipline with no cover or no
+  // competitions yet is a short page, not a broken one.
+  disciplines: [],
 };
 
 /**
@@ -200,6 +203,11 @@ export const REVISION_READ_FIELDS: Record<PublicationEntityType, readonly string
   // `publicationState`, `publishDate` and `publishedBy` are deliberately
   // absent, for the reason `seasons` gives above.
   ageCategorySets: ['seasonId', 'basis', 'referenceDate', 'categories'],
+  // The operational switches (`isVisible`, `isAvailableInClubs`,
+  // `displayOrder`, `hiddenCompetitionIds`) are deliberately absent: they are
+  // `select: false` and never frozen into a version. `publicationState`,
+  // `publishDate` and `publishedBy` are absent for the reason `seasons` gives.
+  disciplines: ['name', 'slug', 'coverImage', 'description', 'about', 'isInternationallyCertified', 'iconKey', 'seo', 'competitions'],
 };
 
 /**

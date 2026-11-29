@@ -9,10 +9,13 @@ import { PublicationsModule } from '../../workflow/publications/publications.mod
 import { RevisionsModule } from '../../workflow/revisions/revisions.module.js';
 import { PublishingModule } from '../../workflow/publishing/publishing.module.js';
 import { Season, SeasonSchema } from '../../media-center/seasons/schemas/season.schema.js';
+import { Discipline, DisciplineSchema } from '../disciplines/schemas/discipline.schema.js';
 
 /**
  * `Season` is registered here only to be read (does it exist, which is
- * current). Registering the same model+schema pair in a second module's
+ * current), and `Discipline` only for `AgeCategoryUsageService` to find the
+ * codes competitions use — importing `DisciplinesModule` instead would be
+ * circular, since it asks this module for the current season's codes. Registering the same model+schema pair in a second module's
  * `forFeature()` is safe — Mongoose reuses the compiled model for a given
  * connection+name while the schema instance is reference-identical — and the
  * About page module does the same for the records it counts.
@@ -22,6 +25,7 @@ import { Season, SeasonSchema } from '../../media-center/seasons/schemas/season.
     MongooseModule.forFeature([
       { name: AgeCategorySet.name, schema: AgeCategorySetSchema },
       { name: Season.name, schema: SeasonSchema },
+      { name: Discipline.name, schema: DisciplineSchema },
     ]),
     PublicationsModule,
     RevisionsModule,

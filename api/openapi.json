@@ -1962,7 +1962,8 @@
                 "documents",
                 "publicEvents",
                 "seasons",
-                "ageCategorySets"
+                "ageCategorySets",
+                "disciplines"
               ]
             }
           },
@@ -3187,6 +3188,67 @@
         ]
       }
     },
+    "/api/v1/disciplines/public": {
+      "get": {
+        "operationId": "DisciplinesController_listPublic_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/public/{slug}": {
+      "get": {
+        "operationId": "DisciplinesController_getPublicBySlug_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/order": {
+      "put": {
+        "operationId": "DisciplinesController_setOrder_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
     "/api/v1/disciplines/{id}": {
       "get": {
         "operationId": "DisciplinesController_findOne_v1",
@@ -3254,6 +3316,358 @@
         ],
         "responses": {
           "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/editorial-state": {
+      "get": {
+        "operationId": "DisciplinesController_editorialState_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditorialStateDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/visibility": {
+      "patch": {
+        "operationId": "DisciplinesController_setVisibility_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisciplineVisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/competitions": {
+      "post": {
+        "operationId": "DisciplinesController_addCompetition_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCompetitionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/competitions/order": {
+      "put": {
+        "operationId": "DisciplinesController_reorderCompetitions_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/competitions/{competitionId}": {
+      "patch": {
+        "operationId": "DisciplinesController_updateCompetition_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "competitionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCompetitionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      },
+      "delete": {
+        "operationId": "DisciplinesController_removeCompetition_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "competitionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/competitions/{competitionId}/visibility": {
+      "patch": {
+        "operationId": "DisciplinesController_setCompetitionVisibility_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "competitionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompetitionVisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/publish": {
+      "post": {
+        "operationId": "DisciplinesController_publish_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/submit": {
+      "post": {
+        "operationId": "DisciplinesController_submit_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/publish-approved": {
+      "post": {
+        "operationId": "DisciplinesController_publishApproved_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/restore": {
+      "post": {
+        "operationId": "DisciplinesController_restore_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
             "description": ""
           }
         },
@@ -14070,7 +14484,8 @@
               "contactMessages",
               "publicEvents",
               "seasons",
-              "ageCategorySets"
+              "ageCategorySets",
+              "disciplines"
             ]
           },
           "isActive": {
@@ -14113,7 +14528,8 @@
               "contactMessages",
               "publicEvents",
               "seasons",
-              "ageCategorySets"
+              "ageCategorySets",
+              "disciplines"
             ]
           },
           "isActive": {
@@ -14214,7 +14630,8 @@
               "documents",
               "publicEvents",
               "seasons",
-              "ageCategorySets"
+              "ageCategorySets",
+              "disciplines"
             ]
           },
           "entityId": {
@@ -14344,7 +14761,8 @@
               "contactMessages",
               "publicEvents",
               "seasons",
-              "ageCategorySets"
+              "ageCategorySets",
+              "disciplines"
             ]
           },
           "operation": {
@@ -14458,7 +14876,8 @@
               "contactMessages",
               "publicEvents",
               "seasons",
-              "ageCategorySets"
+              "ageCategorySets",
+              "disciplines"
             ]
           },
           "entityId": {
@@ -15105,6 +15524,40 @@
           "revisionId"
         ]
       },
+      "DisciplineDescriptionDto": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "description": "English text.",
+            "maxLength": 180
+          },
+          "ar": {
+            "type": "string",
+            "description": "Arabic text.",
+            "maxLength": 180
+          }
+        },
+        "required": [
+          "en",
+          "ar"
+        ]
+      },
+      "PageSeoDto": {
+        "type": "object",
+        "properties": {
+          "metaTitle": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "metaDescription": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "ogImageId": {
+            "type": "string",
+            "description": "ref → mediaAssets, must be an image."
+          }
+        }
+      },
       "CreateDisciplineDto": {
         "type": "object",
         "properties": {
@@ -15121,11 +15574,22 @@
             "description": "Unique slug for the category detail page."
           },
           "coverImage": {
-            "type": "string",
-            "description": "Hero background image for the category detail page."
+            "type": "object",
+            "description": "Hero background image for the category detail page (mediaAssets, an image).",
+            "nullable": true
           },
           "description": {
-            "description": "Bilingual educational overview text.",
+            "description": "Bilingual short line for the discipline card, ≤ 180 characters per language.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DisciplineDescriptionDto"
+              }
+            ]
+          },
+          "about": {
+            "description": "The longer introduction printed above the competitions.",
+            "nullable": true,
+            "type": "object",
             "allOf": [
               {
                 "$ref": "#/components/schemas/LocalizedTextDto"
@@ -15134,19 +15598,43 @@
           },
           "isInternationallyCertified": {
             "type": "boolean",
-            "description": "Drives the \"internationally certified\" badge on the category page."
+            "description": "Drives the \"internationally certified\" badge. Defaults to false."
           },
           "iconKey": {
             "type": "string",
             "description": "Client-resolved icon token."
+          },
+          "seo": {
+            "nullable": true,
+            "description": "Meta title/description and the share image (`ogImageId`).",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageSeoDto"
+              }
+            ]
           }
         },
         "required": [
           "name",
           "slug",
           "description",
-          "isInternationallyCertified",
           "iconKey"
+        ]
+      },
+      "OrderDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "Every id of the list, each once, in the new order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ids"
         ]
       },
       "UpdateDisciplineDto": {
@@ -15165,11 +15653,22 @@
             "description": "Unique slug for the category detail page."
           },
           "coverImage": {
-            "type": "string",
-            "description": "Hero background image for the category detail page."
+            "type": "object",
+            "description": "Hero background image for the category detail page (mediaAssets, an image).",
+            "nullable": true
           },
           "description": {
-            "description": "Bilingual educational overview text.",
+            "description": "Bilingual short line for the discipline card, ≤ 180 characters per language.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DisciplineDescriptionDto"
+              }
+            ]
+          },
+          "about": {
+            "description": "The longer introduction printed above the competitions.",
+            "nullable": true,
+            "type": "object",
             "allOf": [
               {
                 "$ref": "#/components/schemas/LocalizedTextDto"
@@ -15178,13 +15677,244 @@
           },
           "isInternationallyCertified": {
             "type": "boolean",
-            "description": "Drives the \"internationally certified\" badge on the category page."
+            "description": "Drives the \"internationally certified\" badge. Defaults to false."
           },
           "iconKey": {
             "type": "string",
             "description": "Client-resolved icon token."
+          },
+          "seo": {
+            "nullable": true,
+            "description": "Meta title/description and the share image (`ogImageId`).",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageSeoDto"
+              }
+            ]
           }
         }
+      },
+      "DisciplineVisibilityDto": {
+        "type": "object",
+        "properties": {
+          "isVisible": {
+            "type": "boolean",
+            "description": "Shown on the site at all."
+          },
+          "isAvailableInClubs": {
+            "type": "boolean",
+            "description": "Practised in the country's clubs today; false shows the \"not currently available\" badge."
+          }
+        }
+      },
+      "CompetitionRecordDto": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "World",
+              "National"
+            ],
+            "description": "World (World Athletics) or National (UAE)."
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "Men",
+              "Women",
+              "Mixed"
+            ]
+          },
+          "mark": {
+            "type": "string",
+            "description": "The mark as printed, e.g. \"9.58\" or \"2:00:35\".",
+            "example": "9.58"
+          },
+          "athleteName": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "place": {
+            "nullable": true,
+            "description": "Where it was set.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "date": {
+            "type": "string",
+            "nullable": true,
+            "example": "2009-08-16",
+            "description": "YYYY-MM-DD."
+          },
+          "sourceUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Where the record is published, http(s) only."
+          }
+        },
+        "required": [
+          "scope",
+          "gender",
+          "mark",
+          "athleteName"
+        ]
+      },
+      "CreateCompetitionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Unique within the discipline; the anchor on the site.",
+            "example": "100m"
+          },
+          "name": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "measurement": {
+            "type": "string",
+            "enum": [
+              "Time",
+              "DistanceHeight",
+              "Points"
+            ]
+          },
+          "genders": {
+            "type": "array",
+            "description": "At least one, no repeats.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Men",
+                "Women",
+                "Mixed"
+              ]
+            }
+          },
+          "minAgeCategoryCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "The youngest age category's code. Must exist in the current season's age-category set (its stored draft).",
+            "example": "U16"
+          },
+          "description": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "rules": {
+            "description": "One entry per rule, in printed order. Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedTextDto"
+            }
+          },
+          "imageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "mediaAssets, an image."
+          },
+          "records": {
+            "description": "Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompetitionRecordDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "measurement",
+          "genders"
+        ]
+      },
+      "UpdateCompetitionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Unique within the discipline; the anchor on the site.",
+            "example": "100m"
+          },
+          "name": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "measurement": {
+            "type": "string",
+            "enum": [
+              "Time",
+              "DistanceHeight",
+              "Points"
+            ]
+          },
+          "genders": {
+            "type": "array",
+            "description": "At least one, no repeats.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Men",
+                "Women",
+                "Mixed"
+              ]
+            }
+          },
+          "minAgeCategoryCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "The youngest age category's code. Must exist in the current season's age-category set (its stored draft).",
+            "example": "U16"
+          },
+          "description": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "rules": {
+            "description": "One entry per rule, in printed order. Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedTextDto"
+            }
+          },
+          "imageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "mediaAssets, an image."
+          },
+          "records": {
+            "description": "Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompetitionRecordDto"
+            }
+          }
+        }
+      },
+      "CompetitionVisibilityDto": {
+        "type": "object",
+        "properties": {
+          "isVisible": {
+            "type": "boolean",
+            "description": "false takes the competition off the site without touching the published content."
+          }
+        },
+        "required": [
+          "isVisible"
+        ]
       },
       "CreateVenueDto": {
         "type": "object",
@@ -17318,21 +18048,6 @@
           "title",
           "date"
         ]
-      },
-      "PageSeoDto": {
-        "type": "object",
-        "properties": {
-          "metaTitle": {
-            "$ref": "#/components/schemas/LocalizedTextDto"
-          },
-          "metaDescription": {
-            "$ref": "#/components/schemas/LocalizedTextDto"
-          },
-          "ogImageId": {
-            "type": "string",
-            "description": "ref → mediaAssets, must be an image."
-          }
-        }
       },
       "CreateSeasonDto": {
         "type": "object",

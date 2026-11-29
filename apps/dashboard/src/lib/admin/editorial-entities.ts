@@ -125,6 +125,13 @@ export const EDITORIAL_ENTITIES: readonly EditorialEntity[] = [
     updatePermission: "ageCategorySets:Update",
     publishPermission: "ageCategorySets:Publish",
   },
+  {
+    entityType: "disciplines",
+    apiPath: "/disciplines",
+    readPermission: "disciplines:Read",
+    updatePermission: "disciplines:Update",
+    publishPermission: "disciplines:Publish",
+  },
 ];
 
 /**
