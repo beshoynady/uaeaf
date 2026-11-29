@@ -104,8 +104,9 @@ describe('migrate-delete-to-archive', () => {
 
     const resolved = await rolesService.resolvePermissions([role._id.toString()]);
 
-    // The unresolvable id contributes nothing and throws nothing.
-    expect(resolved).toEqual([{ resourceType: 'articles', action: 'Delete' }]);
+    // The unresolvable id contributes nothing and throws nothing. An unscoped
+    // grant resolves with `scope: null` (design spec §2.4).
+    expect(resolved).toEqual([{ resourceType: 'articles', action: 'Delete', scope: null }]);
   });
 
   it('leaves the role documents alone — E1 owns those, and roles reference by id', async () => {
