@@ -11,3 +11,10 @@ export {
   parseBirthYear,
 } from "./age";
 export type { AgeBasis, AgeCategoryRow, BirthRange } from "./age";
+export {
+  DISCIPLINE_ICON_KEYS,
+  DISCIPLINE_ICON_PATHS,
+  MEASUREMENT_ICON_PATHS,
+  disciplineIconPath,
+} from "./icons";
+export type { CompetitionMeasurement, DisciplineIconKey } from "./icons";
