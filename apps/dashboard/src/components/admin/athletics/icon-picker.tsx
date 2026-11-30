@@ -60,7 +60,7 @@ export const IconPicker = ({
           <label
             key={key}
             title={t(`icons.${key}`)}
-            className={`flex size-13 cursor-pointer items-center justify-center rounded-[var(--radius-md)] border border-[color:var(--color-border-default)] bg-[color:var(--color-surface-raised)] text-[color:var(--color-text-secondary)] ${TRANSITION} hover:border-[color:var(--color-border-strong)] has-[:checked]:border-2 has-[:checked]:border-[color:var(--color-brand-primary)] has-[:checked]:text-[color:var(--color-brand-primary)] has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-[var(--opacity-disabled)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[color:var(--a11y-focus-ring)] has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-[color:var(--a11y-focus-offset)]`}
+            className={`flex size-13 cursor-pointer items-center justify-center rounded-[var(--radius-md)] border border-[color:var(--color-border-default)] bg-[color:var(--color-surface-raised)] text-[color:var(--color-text-secondary)] ${TRANSITION} hover:border-[color:var(--color-border-strong)] has-[:enabled]:active:bg-[color:var(--color-surface-skeleton)] has-[:checked]:border-2 has-[:checked]:border-[color:var(--color-brand-primary)] has-[:checked]:text-[color:var(--color-brand-primary)] has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-[var(--opacity-disabled)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[color:var(--a11y-focus-ring)] has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-[color:var(--a11y-focus-offset)]`}
           >
             <input
               type="radio"
