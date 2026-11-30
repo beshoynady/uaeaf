@@ -240,9 +240,15 @@ const EVENTS_SEASONS_SCREENS: readonly NavItem[] = [
 /**
  * The athletics screens (Phase 1), grouped as the approved sidebar draws them
  * under "ألعاب القوى" (dash-04): each opened by `Read` on its own resource.
- * Disciplines and the athletics page join this list as they are built.
+ * Disciplines first, then age categories, as the approved sidebar lists them
+ * (dash-01). The athletics page joins this list when it is built.
  */
 const ATHLETICS_SCREENS: readonly NavItem[] = [
+  {
+    key: "disciplines",
+    href: "/athletics/disciplines",
+    requires: [{ resourceType: "disciplines", action: "Read" }],
+  },
   {
     key: "ageCategories",
     href: "/athletics/age-categories",
@@ -367,7 +373,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
    */
   {
     key: "athletics",
-    href: "/athletics/age-categories",
+    href: "/athletics/disciplines",
     requires: ATHLETICS_SCREENS.flatMap((screen) => screen.requires ?? []),
     children: ATHLETICS_SCREENS,
   },

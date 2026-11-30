@@ -105,6 +105,10 @@ const PATHS = {
       <path d="M16 5.5h4.5M16 9h4.5M17.5 12.5h3" />
     </g>
   ),
+  // The approved sidebar's own mark for the disciplines screen
+  // (docs/design-specs/athletics/html/DashDisciplines.dc.html): two arcs and a
+  // stem.
+  "discipline-arcs": <path d="M4 18c3-6 13-6 16 0M6 14c2.5-4 9.5-4 12 0M12 5v3" />,
   image: (
     <g>
       <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
@@ -290,6 +294,7 @@ export const NAV_ICON: Record<string, UiIconName> = {
   videos: "video",
   albums: "image",
   seasons: "star",
+  disciplines: "discipline-arcs",
   ageCategories: "user-list",
   homepage: "layout-dashboard",
 };

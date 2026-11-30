@@ -259,6 +259,15 @@ export const AGE_CATEGORY_ERROR_CODES = [
   "ageCategoryUnknown",
 ] as const;
 
+/**
+ * Failures only the disciplines screens can produce (Phase 1, api-contracts
+ * §4). `competitionRecordDuplicate`: two records for one scope and gender in a
+ * competition, and the refusal names each repeated pair. `disciplineInUse`:
+ * archiving a discipline that still holds competitions or that people point
+ * at, and the refusal says how many competitions and which kinds of record.
+ */
+export const DISCIPLINE_ERROR_CODES = ["competitionRecordDuplicate", "disciplineInUse"] as const;
+
 export const SPONSOR_RELATION_ERROR_CODES = [
   "sponsorshipEndsBeforeStart",
   "sponsorshipEndRequired",
@@ -275,7 +284,8 @@ export type WriteErrorCode =
   | (typeof NEWSROOM_ERROR_CODES)[number]
   | (typeof PERMANENT_DELETE_ERROR_CODES)[number]
   | (typeof PARTIAL_UPDATE_ERROR_CODES)[number]
-  | (typeof AGE_CATEGORY_ERROR_CODES)[number];
+  | (typeof AGE_CATEGORY_ERROR_CODES)[number]
+  | (typeof DISCIPLINE_ERROR_CODES)[number];
 
 /** What a refusal says about where it happened, beside its code. */
 export interface FailureDetails {
@@ -286,8 +296,20 @@ export interface FailureDetails {
   row?: { index: number; code: string };
   /** `ageCategoryDuplicateCode`, `ageCategoryInUse`, `ageCategoryUnknown`. */
   codes?: string[];
-  /** `ageCategoryOverlap`: each pair of codes whose birth windows share a day. */
-  pairs?: [string, string][];
+  /** `ageCategoryOverlap`: each pair of codes whose birth windows share a
+   *  day. `competitionRecordDuplicate`: each repeated scope and gender. */
+  pairs?: [string, string][] | RecordPair[];
+  /** `disciplineInUse`: how many competitions the discipline still holds. */
+  competitions?: number;
+  /** `disciplineInUse`: the kinds of record that still point at it
+   *  (`athletes`, `coaches`, `officials`, `athleteCoachHistory`). */
+  referrers?: string[];
+}
+
+/** One repeated `(scope, gender)` of a `competitionRecordDuplicate`. */
+export interface RecordPair {
+  scope: string;
+  gender: string;
 }
 
 const isStringList = (value: unknown): value is string[] =>
@@ -295,6 +317,12 @@ const isStringList = (value: unknown): value is string[] =>
 
 const isCodePair = (value: unknown): value is [string, string] =>
   Array.isArray(value) && value.length === 2 && value.every((entry) => typeof entry === "string");
+
+const isRecordPair = (value: unknown): value is RecordPair =>
+  typeof value === "object" &&
+  value !== null &&
+  typeof (value as Record<string, unknown>).scope === "string" &&
+  typeof (value as Record<string, unknown>).gender === "string";
 
 /**
  * The parts of an API refusal that point at a field: which one, which ones are
@@ -317,6 +345,12 @@ export const failureDetails = (error: unknown): FailureDetails => {
   }
   if (isStringList(payload.codes)) details.codes = payload.codes;
   if (Array.isArray(payload.pairs) && payload.pairs.every(isCodePair)) details.pairs = payload.pairs;
+  else if (Array.isArray(payload.pairs) && payload.pairs.every(isRecordPair)) {
+    // Rebuilt rather than passed on, so nothing beside the two fields leaves.
+    details.pairs = payload.pairs.map(({ scope, gender }) => ({ scope, gender }));
+  }
+  if (typeof payload.competitions === "number") details.competitions = payload.competitions;
+  if (isStringList(payload.referrers)) details.referrers = payload.referrers;
   return details;
 };
 
@@ -479,6 +513,11 @@ const FROM_API_CODE: Record<string, WriteErrorCode> = {
   ageCategoryOverlap: "ageCategoryOverlap",
   ageCategoryInUse: "ageCategoryInUse",
   ageCategoryUnknown: "ageCategoryUnknown",
+  // The disciplines' own (api-contracts §4): a repeated record, and an archive
+  // refused while the discipline is still used. As status defaults they read
+  // "check what you typed" and "conflict", which name neither fix.
+  competitionRecordDuplicate: "competitionRecordDuplicate",
+  disciplineInUse: "disciplineInUse",
 };
 
 const fallbackFor = (status: number): WriteErrorCode => {

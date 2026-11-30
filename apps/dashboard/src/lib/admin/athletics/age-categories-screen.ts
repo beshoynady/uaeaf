@@ -73,7 +73,7 @@ export const ageCategoryPermissions = (grants: readonly PermissionGrant[]): AgeC
   canPublish: hasPermission(grants, "ageCategorySets", "Publish"),
 });
 
-const readSeasons = async (grants: readonly PermissionGrant[], locale: AppLocale): Promise<SeasonOption[]> => {
+export const readSeasons = async (grants: readonly PermissionGrant[], locale: AppLocale): Promise<SeasonOption[]> => {
   const path = hasPermission(grants, "seasons", "Read") ? "/seasons" : "/seasons/public";
   const raw = await fetchAsUser<unknown>(path, locale).catch(() => null);
   return toSeasonOptions(raw).sort(byNewestStart);
