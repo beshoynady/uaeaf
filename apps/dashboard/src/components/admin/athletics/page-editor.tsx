@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { PageActivationBar } from "@/components/admin/activation/page-activation-bar";
@@ -43,6 +43,42 @@ import { MoveButtons, WarningNote, moved } from "./discipline-parts";
 import { PageSectionOrder } from "./page-section-order";
 
 const ENTITY = "athleticsPage";
+
+/** One bilingual pair, labelled from the page messages. A component, not a
+ *  render helper, so its change handler is never read during render. */
+const PairField = ({
+  id,
+  label,
+  value,
+  onChange,
+  multiline,
+  error,
+  disabled,
+}: {
+  id: string;
+  label: "title" | "description" | "body";
+  value: PairDraft;
+  onChange: (next: PairDraft) => void;
+  multiline?: boolean;
+  error?: string | null;
+  disabled: boolean;
+}) => {
+  const t = useTranslations("AthleticsPage");
+  return (
+    <BilingualField
+      id={id}
+      labelAr={t(`${label}Ar`)}
+      labelEn={t(`${label}En`)}
+      valueAr={value.ar}
+      valueEn={value.en}
+      onChangeAr={(ar) => onChange({ ...value, ar })}
+      onChangeEn={(en) => onChange({ ...value, en })}
+      multiline={multiline}
+      disabled={disabled}
+      error={error}
+    />
+  );
+};
 
 /**
  * The «تعرّف على ألعاب القوى» page (dash-06).
@@ -108,20 +144,19 @@ export const AthleticsPageEditor = ({
   /** Counts the edits made, so a save marks the form saved only when nothing
    *  was typed while it was in flight (CLAUDE.md §31). */
   const edits = useRef(0);
-  const dirtyNow = useRef(dirty);
-  dirtyNow.current = dirty;
 
   useUnsavedGuard(dirty);
 
-  // A re-read record (after a save, a restore or an activation) replaces the
-  // form only when nothing is unsaved — read when it arrives.
-  const version = record?.updatedAt ?? null;
-  useEffect(() => {
-    if (!record) return;
-    setStored(record);
-    if (!dirtyNow.current) setDraft(draftFromPage(record));
-    // `version` stands for the record: a new one means a new write.
-  }, [version, record?.isActive]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A re-read record (save, restore, activation) replaces the form only when nothing is unsaved.
+  const version = record ? `${record.updatedAt}|${record.isActive}` : null;
+  const [seenVersion, setSeenVersion] = useState(version);
+  if (version !== seenVersion) {
+    setSeenVersion(version);
+    if (record) {
+      setStored(record);
+      if (!dirty) setDraft(draftFromPage(record));
+    }
+  }
 
   const change = (next: (current: AthleticsPageDraft) => AthleticsPageDraft) => {
     edits.current += 1;
@@ -181,7 +216,7 @@ export const AthleticsPageEditor = ({
 
   const go = (href: string) => {
     // Read at the press: work typed after the page opened counts.
-    if (dirtyNow.current) {
+    if (dirty) {
       setLeavingTo(href);
       return;
     }
@@ -189,27 +224,6 @@ export const AthleticsPageEditor = ({
   };
 
   // ── Pieces ────────────────────────────────────────────────────────────────
-
-  const pairField = (
-    id: string,
-    label: "title" | "description" | "body",
-    value: PairDraft,
-    onChange: (next: PairDraft) => void,
-    options: { multiline?: boolean; error?: string | null } = {},
-  ) => (
-    <BilingualField
-      id={id}
-      labelAr={t(`${label}Ar`)}
-      labelEn={t(`${label}En`)}
-      valueAr={value.ar}
-      valueEn={value.en}
-      onChangeAr={(ar) => onChange({ ...value, ar })}
-      onChangeEn={(en) => onChange({ ...value, en })}
-      multiline={options.multiline}
-      disabled={disabled}
-      error={options.error}
-    />
-  );
 
   const setStep = (index: number, key: "title" | "body", value: PairDraft) =>
     set(
@@ -293,11 +307,16 @@ export const AthleticsPageEditor = ({
       <div className="flex flex-col gap-5 xl:grid xl:grid-cols-3 xl:items-start">
         <div className="flex flex-col gap-5 xl:col-span-2">
           <FormSection number={1} title={t("sectionHero")}>
-            {pairField("athletics-hero-title", "title", draft.heroTitle, (value) => set("heroTitle", value))}
-            {pairField("athletics-hero-description", "description", draft.heroDescription, (value) => set("heroDescription", value), {
-              multiline: true,
-              error: problem("heroIncomplete"),
-            })}
+            <PairField id="athletics-hero-title" label="title" value={draft.heroTitle} disabled={disabled} onChange={(value) => set("heroTitle", value)} />
+            <PairField
+              id="athletics-hero-description"
+              label="description"
+              value={draft.heroDescription}
+              multiline
+              disabled={disabled}
+              error={problem("heroIncomplete")}
+              onChange={(value) => set("heroDescription", value)}
+            />
             <MediaPicker
               label={t("heroImage")}
               value={draft.heroImageId}
@@ -313,11 +332,16 @@ export const AthleticsPageEditor = ({
           </FormSection>
 
           <FormSection number={2} title={t("sectionWhatIs")}>
-            {pairField("athletics-what-is-title", "title", draft.whatIsTitle, (value) => set("whatIsTitle", value))}
-            {pairField("athletics-what-is-body", "body", draft.whatIsBody, (value) => set("whatIsBody", value), {
-              multiline: true,
-              error: problem("whatIsIncomplete"),
-            })}
+            <PairField id="athletics-what-is-title" label="title" value={draft.whatIsTitle} disabled={disabled} onChange={(value) => set("whatIsTitle", value)} />
+            <PairField
+              id="athletics-what-is-body"
+              label="body"
+              value={draft.whatIsBody}
+              multiline
+              disabled={disabled}
+              error={problem("whatIsIncomplete")}
+              onChange={(value) => set("whatIsBody", value)}
+            />
             {/* Owner Decision 5: the founding year lives with the text it dates. */}
             <TextField
               id="athletics-founding-year"
@@ -370,10 +394,21 @@ export const AthleticsPageEditor = ({
                 <legend className="px-1 text-label font-bold text-[color:var(--color-text-primary)]">
                   {t("stepTitle", { position: index + 1 })}
                 </legend>
-                {pairField(`athletics-step-${index}-title`, "title", step.title, (value) => setStep(index, "title", value))}
-                {pairField(`athletics-step-${index}-body`, "description", step.body, (value) => setStep(index, "body", value), {
-                  multiline: true,
-                })}
+                <PairField
+                  id={`athletics-step-${index}-title`}
+                  label="title"
+                  value={step.title}
+                  disabled={disabled}
+                  onChange={(value) => setStep(index, "title", value)}
+                />
+                <PairField
+                  id={`athletics-step-${index}-body`}
+                  label="description"
+                  value={step.body}
+                  multiline
+                  disabled={disabled}
+                  onChange={(value) => setStep(index, "body", value)}
+                />
               </fieldset>
             ))}
             {problem("stepsIncomplete") ? (
