@@ -241,6 +241,24 @@ export const PARTIAL_UPDATE_ERROR_CODES = [
  */
 export const SEASON_WRITE_ERROR_CODES = ["seasonOverlap", "seasonPhaseOverlap", "seasonPhaseOutOfRange"] as const;
 
+/**
+ * Failures only the athletics screens can produce through the age-category
+ * rules (Phase 1, api-contracts §3). Each names a different fix: a row whose
+ * bounds are missing or the wrong way round, two rows sharing a code, two rows
+ * whose birth windows share a day, a code a competition still uses, and a
+ * competition naming a code the current season's set does not have.
+ *
+ * Their refusals carry the row or codes concerned (`row`, `codes`, `pairs`),
+ * which `failureDetails` passes on so the screen can name them.
+ */
+export const AGE_CATEGORY_ERROR_CODES = [
+  "ageCategoryInvalidRange",
+  "ageCategoryDuplicateCode",
+  "ageCategoryOverlap",
+  "ageCategoryInUse",
+  "ageCategoryUnknown",
+] as const;
+
 export const SPONSOR_RELATION_ERROR_CODES = [
   "sponsorshipEndsBeforeStart",
   "sponsorshipEndRequired",
@@ -256,14 +274,27 @@ export type WriteErrorCode =
   | (typeof SEASON_WRITE_ERROR_CODES)[number]
   | (typeof NEWSROOM_ERROR_CODES)[number]
   | (typeof PERMANENT_DELETE_ERROR_CODES)[number]
-  | (typeof PARTIAL_UPDATE_ERROR_CODES)[number];
+  | (typeof PARTIAL_UPDATE_ERROR_CODES)[number]
+  | (typeof AGE_CATEGORY_ERROR_CODES)[number];
 
 /** What a refusal says about where it happened, beside its code. */
 export interface FailureDetails {
   field?: string;
   missing?: string[];
   limit?: number;
+  /** `ageCategoryInvalidRange`: the row at fault, by position and code. */
+  row?: { index: number; code: string };
+  /** `ageCategoryDuplicateCode`, `ageCategoryInUse`, `ageCategoryUnknown`. */
+  codes?: string[];
+  /** `ageCategoryOverlap`: each pair of codes whose birth windows share a day. */
+  pairs?: [string, string][];
 }
+
+const isStringList = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((entry) => typeof entry === "string");
+
+const isCodePair = (value: unknown): value is [string, string] =>
+  Array.isArray(value) && value.length === 2 && value.every((entry) => typeof entry === "string");
 
 /**
  * The parts of an API refusal that point at a field: which one, which ones are
@@ -278,10 +309,14 @@ export const failureDetails = (error: unknown): FailureDetails => {
   const payload = error.payload as Record<string, unknown>;
   const details: FailureDetails = {};
   if (typeof payload.field === "string") details.field = payload.field;
-  if (Array.isArray(payload.missing) && payload.missing.every((entry) => typeof entry === "string")) {
-    details.missing = payload.missing as string[];
-  }
+  if (isStringList(payload.missing)) details.missing = payload.missing;
   if (typeof payload.limit === "number") details.limit = payload.limit;
+  const row = payload.row as Record<string, unknown> | null | undefined;
+  if (typeof row === "object" && row !== null && typeof row.index === "number" && typeof row.code === "string") {
+    details.row = { index: row.index, code: row.code };
+  }
+  if (isStringList(payload.codes)) details.codes = payload.codes;
+  if (Array.isArray(payload.pairs) && payload.pairs.every(isCodePair)) details.pairs = payload.pairs;
   return details;
 };
 
@@ -437,6 +472,13 @@ const FROM_API_CODE: Record<string, WriteErrorCode> = {
   // generic 400 it read "check what you typed", when the thing to do is to
   // leave the field out.
   requiredFieldCleared: "requiredFieldCleared",
+  // The age-category rules (api-contracts §3). As status defaults they read
+  // "check what you typed" or "conflict", when each has its own fix.
+  ageCategoryInvalidRange: "ageCategoryInvalidRange",
+  ageCategoryDuplicateCode: "ageCategoryDuplicateCode",
+  ageCategoryOverlap: "ageCategoryOverlap",
+  ageCategoryInUse: "ageCategoryInUse",
+  ageCategoryUnknown: "ageCategoryUnknown",
 };
 
 const fallbackFor = (status: number): WriteErrorCode => {

@@ -237,6 +237,19 @@ const EVENTS_SEASONS_SCREENS: readonly NavItem[] = [
   { key: "seasons", href: "/seasons", requires: [{ resourceType: "seasons", action: "Read" }] },
 ];
 
+/**
+ * The athletics screens (Phase 1), grouped as the approved sidebar draws them
+ * under "ألعاب القوى" (dash-04): each opened by `Read` on its own resource.
+ * Disciplines and the athletics page join this list as they are built.
+ */
+const ATHLETICS_SCREENS: readonly NavItem[] = [
+  {
+    key: "ageCategories",
+    href: "/athletics/age-categories",
+    requires: [{ resourceType: "ageCategorySets", action: "Read" }],
+  },
+];
+
 export const NAV_ITEMS: readonly NavItem[] = [
   { key: "overview", href: "/", requires: null },
   // The singleton content pages. `newsPage` stands for all twelve: they are
@@ -346,6 +359,17 @@ export const NAV_ITEMS: readonly NavItem[] = [
     href: "/seasons",
     requires: EVENTS_SEASONS_SCREENS.flatMap((screen) => screen.requires ?? []),
     children: EVENTS_SEASONS_SCREENS,
+  },
+  /**
+   * Athletics, right after Events & Seasons as the approved sidebar orders it
+   * (dash-04). Shown when the reader may open any of its screens, and gone
+   * when they may open none.
+   */
+  {
+    key: "athletics",
+    href: "/athletics/age-categories",
+    requires: ATHLETICS_SCREENS.flatMap((screen) => screen.requires ?? []),
+    children: ATHLETICS_SCREENS,
   },
   /**
    * The homepage: one entry, no nested menu (owner decision 2026-09-24).
