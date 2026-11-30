@@ -2,7 +2,6 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { BrandAccentBar, BrandStreaks, Surface } from "@uaeaf/brand-ui";
 import { HeroTitle } from "@/components/pages/albums/hero-title";
-import { FOCUS } from "@/components/ui/interactive";
 import { isCloudinaryUrl } from "@/lib/api/cloudinary-loader";
 import { cloudinarySrcSet } from "@/lib/api/cloudinary-srcset";
 import { isExternalMedia } from "@/lib/api/media";
@@ -40,6 +39,15 @@ import type { AppLocale } from "@/i18n/routing";
  * Under the description: a row of links to the sections that are drawn, in
  * the order they print. The clubs link goes with the clubs section (decision
  * 9) and the ages link with the ages section (Review Focus 2).
+ *
+ * Each link wears the kit FilterChip's own classes (`brand-filter-chip
+ * brand-ring`, label in `brand-filter-chip__label`), per the owner decision
+ * of 2026-11-30, "chips in /athletics" (same basis as conflict 10: ADR-0065
+ * D1 R2, ADR-0098 D1 R3, neutral register): every hero chip is identical and
+ * neutral — the `--surface-border` ring at rest — and hover, focus and the
+ * focus-visible ring are the kit's own states from `controls.css`, with no
+ * colour written here. They are links, never selected, so no `aria-pressed`
+ * and never the chip's green selected state.
  */
 
 const TrackArt = () => (
@@ -81,10 +89,6 @@ const HeroPicture = ({ image, locale }: { image: PublicImage; locale: AppLocale 
       sizes="100vw"
     />
   );
-
-/** The section links: the kit's pill edge on the hero's own ground. */
-const ANCHOR =
-  "inline-flex min-h-11 items-center rounded-[var(--radius-full)] border border-[color:var(--surface-border)] px-4 text-body-sm font-semibold text-[color:var(--surface-text)] transition-colors duration-[var(--motion-duration-instant)] hover:bg-[color:var(--surface-raised)] active:bg-[color:var(--surface-raised)]";
 
 export const AthleticsHero = ({
   title,
@@ -149,8 +153,8 @@ export const AthleticsHero = ({
             <ul className="flex list-none flex-wrap gap-2 p-0">
               {sections.map((key) => (
                 <li key={key}>
-                  <a href={`#${SECTION_ANCHOR[key]}`} className={`${ANCHOR} ${FOCUS}`}>
-                    {t(`anchors.${key}`)}
+                  <a href={`#${SECTION_ANCHOR[key]}`} className="brand-filter-chip brand-ring">
+                    <span className="brand-filter-chip__label">{t(`anchors.${key}`)}</span>
                   </a>
                 </li>
               ))}
