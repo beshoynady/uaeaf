@@ -232,7 +232,7 @@ const rows: readonly Row[] = (() => {
     [{}, {}, { assertPlacementAllowed: async () => undefined }],
   );
   add('countries', CountriesService, UpdateCountryDto, { type: 'Emirate' }, 0);
-  add('disciplines', DisciplinesService, UpdateDisciplineDto, { isInternationallyCertified: true }, 0);
+  add('disciplines', DisciplinesService, UpdateDisciplineDto, { isInternationallyCertified: true }, 4);
   add('documents', DocumentsService, UpdateDocumentDto, { documentType: 'Bylaw' }, 2);
   add('electionCycles', ElectionCyclesService, UpdateElectionCycleDto, { cycleNumber: 5 }, 0);
   add('federation', FederationsService, UpdateFederationDto, { status: 'Inactive' }, 1);
@@ -356,7 +356,7 @@ const NULL_CASES: readonly NullCase[] = (() => {
     } as unknown as NullCase);
   };
 
-  add('disciplines', 'coverImage', true, DisciplinesService, UpdateDisciplineDto, { coverImage: null }, 0);
+  add('disciplines', 'coverImage', true, DisciplinesService, UpdateDisciplineDto, { coverImage: null }, 4);
 
   add('documents', 'ownerId', true, DocumentsService, UpdateDocumentDto, { ownerId: null }, 2);
   add('documents', 'effectiveDate', false, DocumentsService, UpdateDocumentDto, { effectiveDate: null }, 2);

@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
-    include: ["hero/**/*.spec.ts", "sponsors/**/*.spec.ts", "time-range/**/*.spec.ts"],
+    include: ["athletics/**/*.spec.ts", "hero/**/*.spec.ts", "sponsors/**/*.spec.ts", "time-range/**/*.spec.ts"],
   },
 });

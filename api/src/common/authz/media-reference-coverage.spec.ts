@@ -94,9 +94,10 @@ const label = (field: { collection: string; path: string }): string => `${field.
  * guarantee — the derivation means a new field is never missed, the
  * declaration means it is never covered without somebody looking at it.
  *
- * Eighteen paths, which is the owner's twelve FIELDS counted per path:
- * `socialLink.url` is embedded in four collections, `heroCta.url` in two slots
- * of a slide, and `aboutSections.href` in three sections.
+ * Nineteen paths: the owner's twelve FIELDS counted per path (`socialLink.url`
+ * is embedded in four collections, `heroCta.url` in two slots of a slide, and
+ * `aboutSections.href` in three sections), plus Phase 1's competition record
+ * `sourceUrl`.
  */
 const SCANNED_FIELDS: readonly { collection: string; path: string; kind: 'richTextLink' | 'urlField' }[] = [
   { collection: 'heroSlides', path: 'primaryCta.url', kind: 'urlField' },
@@ -119,6 +120,7 @@ const SCANNED_FIELDS: readonly { collection: string; path: string; kind: 'richTe
   { collection: 'liveStreams', path: 'url', kind: 'urlField' },
   { collection: 'videos', path: 'externalUrl', kind: 'urlField' },
   { collection: 'articles', path: 'sourceUrl', kind: 'urlField' },
+  { collection: 'disciplines', path: 'competitions.records.sourceUrl', kind: 'urlField' },
   // `DocumentFileVariantDto.url` is `@IsString() @MinLength(1)` and the service
   // stores `dto.file` as sent, so an editor supplies this URL like any other.
   { collection: 'documents', path: 'file.en.url', kind: 'urlField' },
@@ -265,6 +267,12 @@ const OBJECT_ID_EXCLUSIONS: readonly {
     path: 'targetId',
     verdict: 'impossible',
     reason: 'OFFICIAL_ASSIGNMENT_TARGET_TYPES is `Championship, ChampionshipEvent` — two values, no mediaAssets.',
+  },
+  {
+    collection: 'disciplines',
+    path: 'hiddenCompetitionIds',
+    verdict: 'impossible',
+    reason: 'Ids of the same row\'s own `competitions[]` subdocuments, taken off the site. A competition, never a file.',
   },
   {
     collection: 'contactMessages',
