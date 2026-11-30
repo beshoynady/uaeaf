@@ -1,0 +1,51 @@
+{
+  "Athletics": {
+    "availability": {
+      "unavailable": "غير متاح حاليًا"
+    },
+    "measurement": {
+      "Time": "زمن",
+      "DistanceHeight": "مسافة / ارتفاع",
+      "Points": "نقاط"
+    },
+    "gender": {
+      "Men": "رجال",
+      "Women": "سيدات",
+      "Mixed": "مختلط"
+    },
+    "discipline": {
+      "competitionCount": "{count, plural, =0 {لا مسابقات} one {مسابقة واحدة} two {مسابقتان} few {# مسابقات} many {# مسابقة} other {# مسابقة}}",
+      "measurementSummary": "القياس: {value}",
+      "switcherLabel": "التخصصات",
+      "onThisPage": "في هذه الصفحة",
+      "aboutHeading": "عن {name}",
+      "competitionsHeading": "{count, plural, =0 {مسابقات {name}} one {مسابقة واحدة في {name}} two {مسابقتان في {name}} few {# مسابقات في {name}} many {# مسابقة في {name}} other {# مسابقة في {name}}}",
+      "competitionsEmptyTitle": "لم تُنشر مسابقات هذا التخصص بعد",
+      "competitionsEmptyDescription": "تظهر المسابقات هنا فور نشرها.",
+      "pagerLabel": "تخصصات أخرى",
+      "previous": "التخصص السابق",
+      "next": "التخصص التالي"
+    },
+    "competition": {
+      "ageFrom": "الفئات: <ltr>{code}</ltr> وما فوق",
+      "rulesHeading": "القانون باختصار"
+    },
+    "records": {
+      "label": "الأرقام القياسية في {name}",
+      "scope": {
+        "World": "الرقم القياسي العالمي",
+        "National": "الرقم القياسي الإماراتي"
+      },
+      "source": "المصدر",
+      "sourceContext": "({scope}، {gender})",
+      "separator": "، "
+    },
+    "clubs": {
+      "heading": "أقرب الأندية",
+      "call": "اتصال",
+      "whatsapp": "واتساب",
+      "website": "الموقع الإلكتروني",
+      "directions": "الاتجاهات"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import type { AppLocale } from "./routing";
 
 import arAlbums from "../../messages/ar/albums.json";
+import arAthletics from "../../messages/ar/athletics.json";
 import arBoard from "../../messages/ar/board.json";
 import arChrome from "../../messages/ar/chrome.json";
 import arContact from "../../messages/ar/contact.json";
@@ -11,6 +12,7 @@ import arSeasons from "../../messages/ar/seasons.json";
 import arShell from "../../messages/ar/shell.json";
 import arVideo from "../../messages/ar/video.json";
 import enAlbums from "../../messages/en/albums.json";
+import enAthletics from "../../messages/en/athletics.json";
 import enBoard from "../../messages/en/board.json";
 import enChrome from "../../messages/en/chrome.json";
 import enContact from "../../messages/en/contact.json";
@@ -37,6 +39,7 @@ export const MESSAGE_FILES = [
   "contact",
   "seasons",
   "board",
+  "athletics",
 ] as const;
 
 const FILES_BY_LOCALE = {
@@ -51,6 +54,7 @@ const FILES_BY_LOCALE = {
     contact: arContact,
     seasons: arSeasons,
     board: arBoard,
+    athletics: arAthletics,
   },
   en: {
     chrome: enChrome,
@@ -63,6 +67,7 @@ const FILES_BY_LOCALE = {
     contact: enContact,
     seasons: enSeasons,
     board: enBoard,
+    athletics: enAthletics,
   },
 } as const;
 
@@ -80,5 +85,6 @@ export const loadMessages = (locale: AppLocale) => {
     ...files.contact,
     ...files.seasons,
     ...files.board,
+    ...files.athletics,
   };
 };

@@ -1,0 +1,51 @@
+{
+  "Athletics": {
+    "availability": {
+      "unavailable": "Not available yet"
+    },
+    "measurement": {
+      "Time": "Time",
+      "DistanceHeight": "Distance / height",
+      "Points": "Points"
+    },
+    "gender": {
+      "Men": "Men",
+      "Women": "Women",
+      "Mixed": "Mixed"
+    },
+    "discipline": {
+      "competitionCount": "{count, plural, =0 {No events} one {One event} other {# events}}",
+      "measurementSummary": "Measured by: {value}",
+      "switcherLabel": "Disciplines",
+      "onThisPage": "On this page",
+      "aboutHeading": "About {name}",
+      "competitionsHeading": "{count, plural, =0 {{name} events} one {One event in {name}} other {# events in {name}}}",
+      "competitionsEmptyTitle": "This discipline's events have not been published yet",
+      "competitionsEmptyDescription": "Events appear here as soon as they are published.",
+      "pagerLabel": "Other disciplines",
+      "previous": "Previous discipline",
+      "next": "Next discipline"
+    },
+    "competition": {
+      "ageFrom": "Age groups: <ltr>{code}</ltr> and above",
+      "rulesHeading": "The rules in brief"
+    },
+    "records": {
+      "label": "Records in {name}",
+      "scope": {
+        "World": "World record",
+        "National": "Emirati record"
+      },
+      "source": "Source",
+      "sourceContext": "({scope}, {gender})",
+      "separator": ", "
+    },
+    "clubs": {
+      "heading": "Nearest clubs",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "website": "Website",
+      "directions": "Directions"
+    }
+  }
+}
