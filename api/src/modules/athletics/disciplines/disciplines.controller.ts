@@ -3,6 +3,7 @@ import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import type { Request } from 'express';
 import { Types } from 'mongoose';
 import { RequirePermission } from '../../../common/decorators/permissions.decorator.js';
+import { AuditEntity } from '../../../common/decorators/audit-entity.decorator.js';
 import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
 import { Public } from '../../../common/decorators/public.decorator.js';
 import { extractRequestContext } from '../../../common/utils/request-context.util.js';
@@ -140,9 +141,11 @@ export class DisciplinesController {
     return this.service.updateCompetition(id, competitionId, dto, new Types.ObjectId(user.userId));
   }
 
-  /** Removes one competition from the draft. */
+  /** Removes one competition from the draft. Audited as an Update of the
+   *  discipline, which is not deleted (the albums `removePhoto` precedent). */
   @Delete(':id/competitions/:competitionId')
   @RequirePermission('disciplines', 'Update')
+  @AuditEntity({ action: 'Update' })
   async removeCompetition(
     @Param('id') id: string,
     @Param('competitionId') competitionId: string,
