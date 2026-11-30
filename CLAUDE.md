@@ -991,6 +991,23 @@ any general convention and any automated tool's default, including
    construct to be avoided, refactored away, or replaced with a
    result-returning wrapper as a matter of style.
 
+3. **Simple, professional code; plain English comments (owner decision 2026-11-30).**
+   - Write code the plain, conventional way for its framework: idiomatic
+     Next.js in `apps/web` and `apps/dashboard`, idiomatic NestJS in `api`.
+     Choose the simplest structure that does the job. No extra abstraction
+     layers, generic helpers, or configurability nobody asked for.
+   - Before each task's commit, run `/simplify` on that task's diff, apply
+     what makes the code simpler without changing behaviour, then run
+     `tsc --noEmit` again. Rules 1 and 2 above still win over anything
+     `/simplify` proposes.
+   - Comments are in English, short and plain: say what the code does and
+     why, so a reviewer understands it on first read. One or two lines per
+     block is the norm; no essays, no cryptic one-word notes. Keep the
+     decision/ADR reference when a line exists because of one
+     (e.g. "ADR-0098 §8.4").
+   - Applies to new code and to files a task touches. Untouched files are
+     not rewritten for style.
+
 Owner decision 2026-09-12, recorded so both rules hold in every future
 session rather than only the one that agreed them.
 
