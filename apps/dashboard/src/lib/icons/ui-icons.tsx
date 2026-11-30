@@ -109,6 +109,14 @@ const PATHS = {
   // (docs/design-specs/athletics/html/DashDisciplines.dc.html): two arcs and a
   // stem.
   "discipline-arcs": <path d="M4 18c3-6 13-6 16 0M6 14c2.5-4 9.5-4 12 0M12 5v3" />,
+  // The athletics page screen's mark, as the approved sidebar draws it
+  // (docs/design-specs/athletics/html/DashAthleticsPage.dc.html): a page of lines.
+  "page-lines": (
+    <g>
+      <rect x="4.5" y="3.5" width="15" height="17" rx="2.5" />
+      <path d="M8 8h8M8 12h8M8 16h5" />
+    </g>
+  ),
   image: (
     <g>
       <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
@@ -296,6 +304,7 @@ export const NAV_ICON: Record<string, UiIconName> = {
   seasons: "star",
   disciplines: "discipline-arcs",
   ageCategories: "user-list",
+  athleticsPage: "page-lines",
   homepage: "layout-dashboard",
 };
 
