@@ -669,6 +669,12 @@ export class PublishingService {
       this.instancesService.findLatestApproved(entityType, entityId),
     ]);
 
+    // No policy publishes on the Publish grant alone, exactly as `publishDirect`
+    // allows it (decision-log #44, #45), so the panel offers it as direct.
+    const noPolicy = resolved.mode === 'blocked' && resolved.reason === 'noPolicy';
+    const mode: PublishingMode = noPolicy ? 'direct' : resolved.mode;
+    const blockedReason = noPolicy ? null : resolved.reason;
+
     const canEdit = await this.canEdit(entityType, entityId, actor);
     const publishBlockers = findPublishBlockers(entityType, record);
     const canPublish = this.hasPermission(actor, entityType, 'Publish');
@@ -695,7 +701,7 @@ export class PublishingService {
     const hasApproval =
       approvedWaiting !== null &&
       !(live && (live.revisionId as Types.ObjectId).equals(approvedWaiting.revisionId as Types.ObjectId));
-    const actions = this.allowedActions(resolved.mode, active, permits, publishBlockers.length === 0, hasApproval);
+    const actions = this.allowedActions(mode, active, permits, publishBlockers.length === 0, hasApproval);
 
     // What the same reader could do if the draft were ready, minus what they
     // can already do — so the dashboard can draw those disabled, described by
@@ -704,7 +710,7 @@ export class PublishingService {
     // Computed by running the same rule with readiness satisfied rather than
     // by a second rule written alongside it: two rules that must agree are
     // two rules that will not.
-    const ifReady = this.allowedActions(resolved.mode, active, permits, true, hasApproval);
+    const ifReady = this.allowedActions(mode, active, permits, true, hasApproval);
     const blockedByReadiness = EDITORIAL_ACTIONS.filter(
       (action) => ifReady.has(action) && !actions.has(action),
     );
@@ -759,8 +765,8 @@ export class PublishingService {
 
     return {
       publicationState: String(record.publicationState ?? 'Draft'),
-      mode: resolved.mode,
-      blockedReason: resolved.reason,
+      mode,
+      blockedReason,
       publishedAt: live?.publishedAt ? live.publishedAt.toISOString() : null,
       publishedBy: live ? this.actorRef(String(live.publishedBy), names) : null,
       workflowInstanceId: active ? (active._id as Types.ObjectId).toString() : null,
@@ -877,7 +883,8 @@ export class PublishingService {
   private blockedMessage(entityType: string, reason: string | null): string {
     switch (reason) {
       case 'noPolicy':
-        return `No publishing policy is configured for ${entityType}. An administrator must set one before anything can be published.`;
+        // Only submit and publish-approved reach this: with no policy there is no review (decision-log #44).
+        return `No publishing policy is configured for ${entityType}, so there is no review. Publish it directly instead.`;
       case 'definitionMissing':
         return `The ${entityType} policy requires approvals but names no usable workflow. An administrator must fix it.`;
       case 'definitionInactive':
