@@ -192,6 +192,9 @@ describe("one input pattern, not two", () => {
     "components/ui/search-field.tsx",
     "components/admin/bilingual-field.tsx",
     "components/admin/pages/media-picker.tsx",
+    // Compact table cells the column heading labels, as dash-04 draws them;
+    // built on FIELD_SHELL/FIELD_INPUT like search-field (owner decision, decision-log #87).
+    "components/admin/athletics/age-category-rows.tsx",
   ]);
 
   it("declares every select through SelectField", () => {
