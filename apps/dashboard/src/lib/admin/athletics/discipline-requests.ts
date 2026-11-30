@@ -59,7 +59,8 @@ const DISCIPLINE_KEYS = ["name", "slug", "coverImage", "description", "about", "
 const DISCIPLINE_REQUIRED = ["name", "slug", "description", "iconKey"];
 const SEO_KEYS = ["metaTitle", "metaDescription", "ogImageId"];
 
-const readSeo = (value: unknown): Row | null | undefined => {
+/** `PageSeoDto`, or `null` (which clears it). `undefined` when malformed. */
+export const readSeo = (value: unknown): Row | null | undefined => {
   if (value === null) return null;
   const seo = object(value);
   if (!seo || !onlyKeys(seo, SEO_KEYS)) return undefined;

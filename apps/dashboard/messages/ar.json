@@ -133,6 +133,7 @@
     "athletics": "ألعاب القوى",
     "disciplines": "التخصصات والمسابقات",
     "ageCategories": "الفئات العمرية",
+    "athleticsPage": "صفحة تعرّف على اللعبة",
     "homepage": "الصفحة الرئيسية",
     "homepageHero": "الهيرو",
     "homepageSponsors": "الرعاة",
@@ -3025,5 +3026,103 @@
     "deleteCompetitionNo": "تراجع",
     "publishedWithDiscipline": "المسابقة بتتنشر مع تخصصها:",
     "competitionNewStatus": "بعد ما تضيف المسابقة تقدر تتحكم في ظهورها على الموقع."
+  },
+  "AthleticsPage": {
+    "title": "صفحة «تعرّف على ألعاب القوى»",
+    "pageName": "تعرّف على ألعاب القوى",
+    "accessDenied": "مالكش صلاحية تشوف صفحة ألعاب القوى.",
+    "unavailable": "مش قادرين نوصل للسيرفر دلوقتي. جرّب تاني بعد شوية.",
+    "previewPage": "معاينة الصفحة",
+    "saveChanges": "حفظ التغييرات",
+    "unsaved": "فيه تغييرات مش محفوظة",
+    "formReady": "كل التغييرات محفوظة",
+    "notSavedYet": "الصفحة لسه ما اتحفظتش",
+    "fixBeforeSave": "ماتحفظش لسه: فيه حقول محتاجة تتصلّح. هتلاقي السبب جنب كل حقل.",
+    "savedToast": "اتحفظت الصفحة",
+    "createdToast": "اتعملت الصفحة",
+    "leaveConfirmBody": "عندك تغييرات مش محفوظة. لو خرجت هتضيع.",
+    "leaveConfirmLeave": "اخرج من غير حفظ",
+    "leaveConfirmStay": "خليني هنا",
+    "sectionHero": "الهيرو",
+    "sectionWhatIs": "ما هي ألعاب القوى",
+    "sectionSections": "أقسام الصفحة",
+    "sectionStart": "ابدأ ممارسة اللعبة",
+    "sectionFaq": "الأسئلة الشائعة",
+    "sectionSeo": "محركات البحث",
+    "titleAr": "العنوان بالعربية",
+    "titleEn": "العنوان بالإنجليزية",
+    "descriptionAr": "الوصف بالعربية",
+    "descriptionEn": "الوصف بالإنجليزية",
+    "bodyAr": "النص بالعربية",
+    "bodyEn": "النص بالإنجليزية",
+    "heroImage": "صورة الهيرو",
+    "whatIsImage": "صورة القسم",
+    "imageHint": "JPG أو PNG · 1600×900 على الأقل",
+    "foundingYear": "سنة التأسيس",
+    "foundingYearHint": "أربعة أرقام، مثلاً 1974.",
+    "sectionsDragHint": "اسحب لإعادة الترتيب",
+    "heroAlwaysShown": "دايمًا ظاهر",
+    "section": {
+      "hero": {
+        "name": "الهيرو",
+        "source": "ثابت أعلى الصفحة"
+      },
+      "whatIs": {
+        "name": "ما هي ألعاب القوى",
+        "source": "من هذه الصفحة"
+      },
+      "disciplines": {
+        "name": "التخصصات والمسابقات",
+        "source": "من «التخصصات والمسابقات»"
+      },
+      "ages": {
+        "name": "الفئات العمرية + الحاسبة",
+        "source": "من «الفئات العمرية» للموسم الحالي"
+      },
+      "start": {
+        "name": "ابدأ ممارسة اللعبة",
+        "source": "من هذه الصفحة"
+      },
+      "clubs": {
+        "name": "ابحث عن أقرب نادي",
+        "source": "من «الأندية»"
+      },
+      "faq": {
+        "name": "الأسئلة الشائعة",
+        "source": "من هذه الصفحة"
+      }
+    },
+    "sectionShownNamed": "إظهار {name}",
+    "clubsLockedHint": "متاح في المرحلة 2 مع الأندية",
+    "sectionMovedTo": "{name} بقى في المكان {position}",
+    "sectionsNote": "الأقسام اللي مكتوب تحتها «من …» بتتملى تلقائيًا من شاشتها. هنا بتتحكم في ترتيبها وظهورها بس.",
+    "stepsHint": "اكتب الخطوات التلاتة كاملة باللغتين، أو سيبهم فاضيين.",
+    "stepTitle": "الخطوة {position}",
+    "questionTitle": "سؤال {position}",
+    "questionAr": "السؤال بالعربية",
+    "questionEn": "السؤال بالإنجليزية",
+    "answerAr": "الإجابة بالعربية",
+    "answerEn": "الإجابة بالإنجليزية",
+    "addQuestion": "إضافة سؤال",
+    "removeQuestion": "احذف سؤال {position}",
+    "faqEmpty": "مفيش أسئلة لسه.",
+    "questionMovedTo": "السؤال بقى رقم {position}",
+    "quickLinks": "روابط سريعة",
+    "linkDisciplines": "التخصصات والمسابقات",
+    "linkAgeCategories": "الفئات العمرية",
+    "pathTitle": "المسار",
+    "lastEdited": "آخر تعديل: {date}",
+    "publishingLabel": "النشر",
+    "publishNeedsSave": "احفظ تغييراتك الأول: النشر بينشر النسخة المحفوظة بس.",
+    "publishStateUnavailable": "مش قادرين نقرا حالة النشر دلوقتي. حدّث الصفحة.",
+    "problem": {
+      "heroIncomplete": "الهيرو محتاج العنوان والوصف باللغتين.",
+      "whatIsIncomplete": "قسم «ما هي ألعاب القوى» محتاج العنوان والنص باللغتين.",
+      "foundingYearInvalid": "سنة التأسيس أربعة أرقام بين 1900 و2100.",
+      "stepsIncomplete": "كل خطوة من التلاتة محتاجة عنوان ووصف باللغتين.",
+      "faqIncomplete": "السؤال ده محتاج السؤال والإجابة باللغتين.",
+      "seoTitlePair": "اكتب عنوان الصفحة باللغتين أو سيبه فاضي.",
+      "seoDescriptionPair": "اكتب الوصف باللغتين أو سيبه فاضي."
+    }
   }
 }

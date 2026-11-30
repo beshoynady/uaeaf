@@ -241,7 +241,8 @@ const EVENTS_SEASONS_SCREENS: readonly NavItem[] = [
  * The athletics screens (Phase 1), grouped as the approved sidebar draws them
  * under "ألعاب القوى" (dash-04): each opened by `Read` on its own resource.
  * Disciplines first, then age categories, as the approved sidebar lists them
- * (dash-01). The athletics page joins this list when it is built.
+ * (dash-01), and the athletics page last (dash-06). The clubs entry the
+ * design draws between them joins in Phase 2, with its screen.
  */
 const ATHLETICS_SCREENS: readonly NavItem[] = [
   {
@@ -253,6 +254,11 @@ const ATHLETICS_SCREENS: readonly NavItem[] = [
     key: "ageCategories",
     href: "/athletics/age-categories",
     requires: [{ resourceType: "ageCategorySets", action: "Read" }],
+  },
+  {
+    key: "athleticsPage",
+    href: "/athletics/content",
+    requires: [{ resourceType: "athleticsPage", action: "Read" }],
   },
 ];
 

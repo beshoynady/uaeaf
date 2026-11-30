@@ -133,6 +133,7 @@
     "athletics": "Athletics",
     "disciplines": "Disciplines & competitions",
     "ageCategories": "Age categories",
+    "athleticsPage": "Learn athletics page",
     "homepage": "Homepage",
     "homepageHero": "Hero",
     "homepageSponsors": "Sponsors",
@@ -3025,5 +3026,103 @@
     "deleteCompetitionNo": "Keep it",
     "publishedWithDiscipline": "A competition is published with its discipline:",
     "competitionNewStatus": "Once the competition is added, you can control whether it is shown on the site."
+  },
+  "AthleticsPage": {
+    "title": "“Learn about athletics” page",
+    "pageName": "Learn about athletics",
+    "accessDenied": "You do not have permission to view the athletics page.",
+    "unavailable": "The server cannot be reached right now. Try again shortly.",
+    "previewPage": "Preview page",
+    "saveChanges": "Save changes",
+    "unsaved": "There are unsaved changes",
+    "formReady": "All changes saved",
+    "notSavedYet": "The page has not been saved yet",
+    "fixBeforeSave": "Not saved yet: some fields need fixing. The reason is beside each one.",
+    "savedToast": "Page saved",
+    "createdToast": "Page created",
+    "leaveConfirmBody": "You have unsaved changes. Leaving will discard them.",
+    "leaveConfirmLeave": "Leave without saving",
+    "leaveConfirmStay": "Stay here",
+    "sectionHero": "Hero",
+    "sectionWhatIs": "What is athletics",
+    "sectionSections": "Page sections",
+    "sectionStart": "Get started",
+    "sectionFaq": "Frequently asked questions",
+    "sectionSeo": "Search engines",
+    "titleAr": "Title in Arabic",
+    "titleEn": "Title in English",
+    "descriptionAr": "Description in Arabic",
+    "descriptionEn": "Description in English",
+    "bodyAr": "Text in Arabic",
+    "bodyEn": "Text in English",
+    "heroImage": "Hero image",
+    "whatIsImage": "Section image",
+    "imageHint": "JPG or PNG · at least 1600×900",
+    "foundingYear": "Founding year",
+    "foundingYearHint": "Four digits, for example 1974.",
+    "sectionsDragHint": "Drag to reorder",
+    "heroAlwaysShown": "Always shown",
+    "section": {
+      "hero": {
+        "name": "Hero",
+        "source": "Fixed at the top of the page"
+      },
+      "whatIs": {
+        "name": "What is athletics",
+        "source": "From this page"
+      },
+      "disciplines": {
+        "name": "Disciplines & competitions",
+        "source": "From “Disciplines & competitions”"
+      },
+      "ages": {
+        "name": "Age categories + calculator",
+        "source": "From the current season's “Age categories”"
+      },
+      "start": {
+        "name": "Get started",
+        "source": "From this page"
+      },
+      "clubs": {
+        "name": "Find the nearest club",
+        "source": "From “Clubs”"
+      },
+      "faq": {
+        "name": "Frequently asked questions",
+        "source": "From this page"
+      }
+    },
+    "sectionShownNamed": "Show {name}",
+    "clubsLockedHint": "Available in Phase 2, with clubs",
+    "sectionMovedTo": "{name} moved to position {position}",
+    "sectionsNote": "Sections marked “From …” fill themselves from their own screen. Here you only control their order and whether they show.",
+    "stepsHint": "Write all three steps in both languages, or leave them all empty.",
+    "stepTitle": "Step {position}",
+    "questionTitle": "Question {position}",
+    "questionAr": "Question in Arabic",
+    "questionEn": "Question in English",
+    "answerAr": "Answer in Arabic",
+    "answerEn": "Answer in English",
+    "addQuestion": "Add question",
+    "removeQuestion": "Remove question {position}",
+    "faqEmpty": "No questions yet.",
+    "questionMovedTo": "The question is now number {position}",
+    "quickLinks": "Quick links",
+    "linkDisciplines": "Disciplines & competitions",
+    "linkAgeCategories": "Age categories",
+    "pathTitle": "Path",
+    "lastEdited": "Last edited: {date}",
+    "publishingLabel": "Publishing",
+    "publishNeedsSave": "Save your changes first: publishing publishes the saved version only.",
+    "publishStateUnavailable": "The publishing state cannot be read right now. Refresh the page.",
+    "problem": {
+      "heroIncomplete": "The hero needs its title and description in both languages.",
+      "whatIsIncomplete": "“What is athletics” needs its title and text in both languages.",
+      "foundingYearInvalid": "The founding year is four digits between 1900 and 2100.",
+      "stepsIncomplete": "Each of the three steps needs a title and a description in both languages.",
+      "faqIncomplete": "This question needs the question and the answer in both languages.",
+      "seoTitlePair": "Write the page title in both languages or leave it empty.",
+      "seoDescriptionPair": "Write the description in both languages or leave it empty."
+    }
   }
 }
