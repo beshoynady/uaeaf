@@ -36,7 +36,7 @@ const CHIP = `${BADGE} min-h-11 shrink-0 whitespace-nowrap px-4 transition-color
  * The ink edge keeps it visible on the dark page (ADR-0098 §8.4; Figma back-sync pending).
  */
 const CHIP_CURRENT =
-  "border border-[color:var(--color-brand-surface-ink-border)] bg-[color:var(--color-brand-surface-ink-surface)] text-[color:var(--color-brand-surface-ink-text)]";
+  "border border-[color:var(--color-brand-surface-ink-border)] bg-[color:var(--color-brand-surface-ink-surface)] text-[color:var(--color-text-on-brand)]";
 
 const CHIP_QUIET =
   "border border-[color:var(--color-border-strong)] text-[color:var(--color-text-secondary)] hover:border-[color:var(--color-action-default)] hover:text-[color:var(--color-text-primary)] active:border-[color:var(--color-action-default)] active:text-[color:var(--color-text-primary)]";
