@@ -18,9 +18,9 @@ import type { AppLocale } from "@/i18n/routing";
  * ── The row ──────────────────────────────────────────────────────────────
  *
  * Links, not `FilterChip`s: each chip is another page, so it is a `nav` of
- * links with `aria-current` on this one — the call `topic-filter.tsx` made
- * for the same reason, and its chip shell is reused here rather than drawn a
- * second time. On a phone the row scrolls sideways, as the design draws it and
+ * links with `aria-current` on this one, as `topic-filter.tsx` does. The chip
+ * shell is copied from topic-filter.tsx, plus `shrink-0 whitespace-nowrap`
+ * for the scrolling row. On a phone the row scrolls sideways, as the design draws it and
  * as the committee page's section nav already does; each chip keeps a 44px
  * target.
  *
@@ -30,9 +30,13 @@ import type { AppLocale } from "@/i18n/routing";
 
 const CHIP = `${BADGE} min-h-11 shrink-0 whitespace-nowrap px-4 transition-colors duration-[var(--motion-duration-instant)]`;
 
-/** Each state names its border width beside its colour (`surface-standard.spec.ts`). */
+/**
+ * Each state names its border width beside its colour (`surface-standard.spec.ts`).
+ * The current page is ink, not green: this row is navigation (plan §2 Decisions 13, 10a).
+ * The ink edge keeps it visible on the dark page (ADR-0098 §8.4; Figma back-sync pending).
+ */
 const CHIP_CURRENT =
-  "border border-transparent bg-[color:var(--color-brand-primary)] text-[color:var(--color-text-on-brand)]";
+  "border border-[color:var(--color-brand-surface-ink-border)] bg-[color:var(--color-brand-surface-ink-surface)] text-[color:var(--color-brand-surface-ink-text)]";
 
 const CHIP_QUIET =
   "border border-[color:var(--color-border-strong)] text-[color:var(--color-text-secondary)] hover:border-[color:var(--color-action-default)] hover:text-[color:var(--color-text-primary)] active:border-[color:var(--color-action-default)] active:text-[color:var(--color-text-primary)]";
