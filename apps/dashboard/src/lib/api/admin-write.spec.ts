@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { UpstreamError } from "./upstream";
-import { MissingRecordError, classifyWriteFailure, failureDetails } from "./admin-write";
+import {
+  AGE_CATEGORY_ERROR_CODES,
+  DISCIPLINE_ERROR_CODES,
+  MissingRecordError,
+  classifyWriteFailure,
+  failureDetails,
+} from "./admin-write";
 
 describe("classifyWriteFailure", () => {
   it("separates the four distinct 403s by the code the API sends", () => {
@@ -182,5 +188,40 @@ describe("the homepage hero's refusals", () => {
 describe("the season overlap codes", () => {
   it.each([["seasonOverlap"], ["seasonPhaseOverlap"], ["seasonPhaseOutOfRange"]])("keeps %s rather than folding it into conflict", (code) => {
     expect(classifyWriteFailure(new UpstreamError(409, { code }))).toEqual({ status: 409, code });
+  });
+});
+
+describe("the athletics refusals (Phase 1)", () => {
+  it.each([...AGE_CATEGORY_ERROR_CODES, ...DISCIPLINE_ERROR_CODES])(
+    "keeps %s rather than folding it into a status default",
+    (code) => {
+      expect(classifyWriteFailure(new UpstreamError(409, { code }))).toEqual({ status: 409, code });
+    },
+  );
+
+  it("carries the row, codes and pairs an age-category refusal names", () => {
+    expect(
+      failureDetails(
+        new UpstreamError(400, {
+          code: "ageCategoryOverlap",
+          row: { index: 1, code: "U16" },
+          codes: ["U16", "U18"],
+          pairs: [["U16", "U18"]],
+        }),
+      ),
+    ).toEqual({ row: { index: 1, code: "U16" }, codes: ["U16", "U18"], pairs: [["U16", "U18"]] });
+  });
+
+  it("carries a discipline refusal's counts and record slots, and nothing else", () => {
+    expect(
+      failureDetails(
+        new UpstreamError(409, {
+          code: "disciplineInUse",
+          competitions: 3,
+          referrers: ["athletes", "coaches"],
+          pairs: [{ scope: "World", gender: "Men", athleteId: "never forwarded" }],
+        }),
+      ),
+    ).toEqual({ competitions: 3, referrers: ["athletes", "coaches"], pairs: [{ scope: "World", gender: "Men" }] });
   });
 });

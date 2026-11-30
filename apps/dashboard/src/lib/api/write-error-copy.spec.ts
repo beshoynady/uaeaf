@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import ar from "../../../messages/ar.json";
 import en from "../../../messages/en.json";
 import {
+  AGE_CATEGORY_ERROR_CODES,
+  DISCIPLINE_ERROR_CODES,
   EDITORIAL_ERROR_CODES,
   HERO_ERROR_CODES,
   NEWSROOM_ERROR_CODES,
@@ -39,7 +41,7 @@ const SURFACES = [
   // no publishing policy to be missing. Demanding copy for them there would
   // mean writing sentences for cases that cannot occur, which is how a
   // catalogue fills with text nobody ever reads or corrects.
-  { namespace: "WriteErrors", prefix: "", codes: [...WRITE_ERROR_CODES, ...EDITORIAL_ERROR_CODES, ...HERO_ERROR_CODES, ...SPONSOR_RELATION_ERROR_CODES, ...SEASON_WRITE_ERROR_CODES, ...NEWSROOM_ERROR_CODES, ...PERMANENT_DELETE_ERROR_CODES, ...PARTIAL_UPDATE_ERROR_CODES] },
+  { namespace: "WriteErrors", prefix: "", codes: [...WRITE_ERROR_CODES, ...EDITORIAL_ERROR_CODES, ...HERO_ERROR_CODES, ...SPONSOR_RELATION_ERROR_CODES, ...SEASON_WRITE_ERROR_CODES, ...NEWSROOM_ERROR_CODES, ...PERMANENT_DELETE_ERROR_CODES, ...PARTIAL_UPDATE_ERROR_CODES, ...AGE_CATEGORY_ERROR_CODES, ...DISCIPLINE_ERROR_CODES] },
   { namespace: "UsersDirectory", prefix: "assign_", codes: WRITE_ERROR_CODES },
   { namespace: "UsersDirectory", prefix: "status_", codes: WRITE_ERROR_CODES },
   { namespace: "RolesWorkbench", prefix: "save_", codes: WRITE_ERROR_CODES },

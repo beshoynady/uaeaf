@@ -22,6 +22,20 @@ describe("findEditorialEntity", () => {
     expect(findEditorialEntity("strategicPlansPage")?.apiPath).toBe("/strategic-plans-page");
   });
 
+  it.each([
+    ["ageCategorySets", "/age-category-sets"],
+    ["disciplines", "/disciplines"],
+    ["athleticsPage", "/athletics-page"],
+  ])("resolves Phase 1's %s, publishing on its own grant", (entityType, apiPath) => {
+    expect(findEditorialEntity(entityType)).toEqual({
+      entityType,
+      apiPath,
+      readPermission: `${entityType}:Read`,
+      updatePermission: `${entityType}:Update`,
+      publishPermission: `${entityType}:Publish`,
+    });
+  });
+
   // Without this the URL would choose the upstream module, and
   // `/api/admin/editorial/users/<id>/…` would forward a body to the users
   // controller.
