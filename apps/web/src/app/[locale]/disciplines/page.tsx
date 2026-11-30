@@ -1,51 +1,47 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
-import { DisciplinesScreen } from "@/components/pages/disciplines/disciplines-screen";
-import { buildStaticPageMetadata } from "@/components/pages/static-page-screen";
-import { findPublicPage } from "@/lib/pages/public-pages";
-import { isIndexable } from "@/lib/pages/indexability";
-import { withheldPage } from "@/components/pages/page-inactive-screen";
+import { permanentRedirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { buildMetadata } from "@/lib/seo/metadata";
 import type { AppLocale } from "@/i18n/routing";
 
-const KEY = "disciplines";
-
 /**
- * Chapter 14 §11 — Minimum Content Threshold.
+ * `/disciplines` → `/athletics#disciplines` (plan Task 10).
  *
- * `disciplines` exposes no `@Public()` read upstream.
- *
- * §11's ruling on exactly this situation: a page that does not meet the
- * threshold "MAY exist internally within the platform but SHOULD remain
- * temporarily `noindex` until the required content is complete." So the page
- * ships — its hero is real, editor-managed content and the URL is stable —
- * and it stays out of the index until there is a list to show. It is
- * `noindex, follow`, not `nofollow`: the footer and navigation links on it
- * are still worth crawling.
- *
- * The decision itself lives in `lib/pages/indexability.ts`, so this page's
- * robots directive and its presence in the sitemap (§13) are read from one
- * function and cannot disagree.
+ * The disciplines are a section of the athletics hub now, each with its own
+ * page under `/athletics/disciplines/<slug>`. A permanent redirect (308) keeps
+ * every link and bookmark to the old address working and tells a crawler the
+ * address moved, so the old URL leaves the index for the new one rather than
+ * sitting beside it. The fragment lands the reader on the section.
  */
 
-export const generateMetadata = async ({
-  params,
-}: {
-  params: Promise<{ locale: AppLocale }>;
-}): Promise<Metadata> => {
+const TARGET = "/athletics";
+
+type Params = Promise<{ locale: AppLocale }>;
+
+/**
+ * Normally never sent: the redirect answers before any HTML. It exists for the
+ * one case where it is (a redirect after streaming has begun degrades to a
+ * meta refresh): the head then names the hub as canonical and keeps this
+ * address out of the index. Built through `buildMetadata`, as every route's is.
+ */
+export const generateMetadata = async ({ params }: { params: Params }): Promise<Metadata> => {
   const { locale } = await params;
-  return buildStaticPageMetadata(KEY, locale, await isIndexable(findPublicPage(KEY)!));
+  const [nav, site] = await Promise.all([
+    getTranslations({ locale, namespace: "Nav" }),
+    getTranslations({ locale, namespace: "Metadata" }),
+  ]);
+  return buildMetadata({
+    locale,
+    route: TARGET,
+    title: `${nav("athletics")} | ${site("title")}`,
+    description: site("description"),
+    indexable: false,
+  });
 };
 
-const DisciplinesPage = async ({ params }: { params: Promise<{ locale: AppLocale }> }) => {
+const DisciplinesPage = async ({ params }: { params: Params }) => {
   const { locale } = await params;
-  setRequestLocale(locale);
-
-  // Switched off by the federation: the address stays, the content does not
-  // (ADR-0102 §D2).
-  const withheld = await withheldPage(KEY, locale);
-  if (withheld) return withheld;
-
-  return <DisciplinesScreen locale={locale} />;
+  permanentRedirect(`/${locale}${TARGET}#disciplines`);
 };
 
 export default DisciplinesPage;

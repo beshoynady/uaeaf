@@ -1,12 +1,15 @@
 import { cache } from "react";
-import type { CompetitionMeasurement } from "@uaeaf/content/athletics";
+import type { AgeBasis, CompetitionMeasurement } from "@uaeaf/content/athletics";
 import { fetchPublic } from "@/lib/api/public-client";
 import type { LocalizedText, PublicImage } from "@/lib/api/types";
+import type { SeasonPublic } from "@/lib/seasons/types";
 
 /**
  * The public reads behind the athletics pages: `GET /disciplines/public` and
  * `GET /disciplines/public/:slug` (API contract §4, `PublicDisciplineListItem`
- * and `PublicDisciplineDetail` in `api/src/modules/athletics/disciplines`).
+ * and `PublicDisciplineDetail` in `api/src/modules/athletics/disciplines`),
+ * `GET /athletics-page/public` (§5) and `GET /age-category-sets/public/current`
+ * (§3).
  *
  * `null` means "nothing to show", whether the API answered `null` (hidden,
  * unpublished or unknown slug) or did not answer at all (`fetchPublic`). A
@@ -147,3 +150,92 @@ export const gendersOf = (competitions: readonly CompetitionPublic[]): Competiti
   unique(competitions.flatMap((competition) => competition.genders)).toSorted(
     (a, b) => GENDER_ORDER.indexOf(a) - GENDER_ORDER.indexOf(b),
   );
+
+// ── /athletics ────────────────────────────────────────────────────────────────
+
+/** The page's sections, in the API's vocabulary (contract §5). The hero is not
+ *  one: it always prints first. */
+export const ATHLETICS_SECTION_KEYS = ["whatIs", "disciplines", "ages", "start", "clubs", "faq"] as const;
+export type AthleticsSectionKey = (typeof ATHLETICS_SECTION_KEYS)[number];
+
+/** Each section's anchor on the page. These are the addresses the header's
+ *  Athletics panel already links to (`/athletics#disciplines` …). */
+export const SECTION_ANCHOR: Record<AthleticsSectionKey, string> = {
+  whatIs: "what-is",
+  disciplines: "disciplines",
+  ages: "ages",
+  start: "start",
+  clubs: "clubs",
+  faq: "faq",
+};
+
+/** `GET /athletics-page/public` while the page is on and has a Live version. */
+export interface AthleticsPageLive {
+  isActive: true;
+  publishedAt: string;
+  /** Every key, in print order, hidden ones included. */
+  sectionOrder: AthleticsSectionKey[];
+  hiddenSections: AthleticsSectionKey[];
+  hero: { title: LocalizedText; description: LocalizedText; image: PublicImage | null } | null;
+  /** Absent when the section is hidden. */
+  whatIs?: { title: LocalizedText; body: LocalizedText; image: PublicImage | null; foundingYear: number } | null;
+  startSteps?: { title: LocalizedText; body: LocalizedText }[];
+  faq?: { id: string; question: LocalizedText; answer: LocalizedText }[];
+  seo: { metaTitle: LocalizedText | null; metaDescription: LocalizedText | null; ogImage: PublicImage | null };
+}
+
+/** `{ isActive: false }` (switched off or never saved), `null` (on, nothing
+ *  Live — or the API did not answer), or the Live page. */
+export type AthleticsPagePublic = { isActive: false } | AthleticsPageLive | null;
+
+/** The page's own read. `cache` for the same reason as the discipline reads:
+ *  metadata, the page and the indexability rule all ask for it. */
+export const fetchAthleticsPage = cache(
+  (): Promise<AthleticsPagePublic> => fetchPublic<AthleticsPageLive | { isActive: false }>("/athletics-page/public", ["athleticsPage"]),
+);
+
+/** The page has something to show: switched on, Live, and its hero standing
+ *  (publish requires `hero`, so a Live version always has one). */
+export const isAthleticsPageLive = (record: AthleticsPagePublic): record is AthleticsPageLive =>
+  record !== null && record.isActive === true && record.hero !== null;
+
+export interface AgeCategoryPublic {
+  id: string;
+  name: LocalizedText;
+  code: string;
+  minAge: number | null;
+  maxAge: number | null;
+  bornFrom: string | null;
+  bornTo: string | null;
+}
+
+/** `GET /age-category-sets/public/current`: `null` when there is no current
+ *  season, no set, or nothing Live — and then the ages section is not drawn. */
+export interface AgeCategorySetPublic {
+  seasonId: string;
+  basis: AgeBasis;
+  referenceDate: string | null;
+  categories: AgeCategoryPublic[];
+  publishedAt: string;
+}
+
+export const fetchCurrentAgeSet = cache(
+  (): Promise<AgeCategorySetPublic | null> =>
+    fetchPublic<AgeCategorySetPublic>("/age-category-sets/public/current", ["ageCategorySets"]),
+);
+
+/** The current season, for the ages heading's name. `null` leaves the heading
+ *  on its generic wording. */
+export const fetchCurrentSeason = cache(
+  (): Promise<SeasonPublic | null> => fetchPublic<SeasonPublic>("/seasons/public/current", ["seasons"]),
+);
+
+/** Every visible discipline with its competitions, for the explorer. One read
+ *  per discipline, in parallel; a discipline whose read fails is left out
+ *  rather than drawn empty. */
+export const fetchDisciplineDetails = async (
+  list: readonly DisciplineListItem[],
+): Promise<DisciplineDetail[]> => {
+  const details = await Promise.all(list.map((item) => fetchDiscipline(item.slug)));
+  return details.filter((detail): detail is DisciplineDetail => detail !== null);
+};
