@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/section";
 import { CARD } from "@/components/ui/surface";
 import type { AthleticsPageLive } from "@/lib/athletics/athletics-data";
 import type { AppLocale } from "@/i18n/routing";
-import { ANCHOR_OFFSET } from "./competition-card";
+import { ANCHOR_OFFSET, SECTION_TITLE } from "./competition-card";
 
 /**
  * «ابدأ ممارسة اللعبة» (`#start`): the three steps the federation writes.
@@ -43,7 +43,7 @@ export const StartSteps = ({
     <Section id="start" labelledBy="start-heading" ground={ground} className={`py-16 md:py-20 ${ANCHOR_OFFSET}`}>
       <div className="flex flex-col gap-8">
         <SectionHeading
-          title={<span id="start-heading">{t("heading", { count: steps.length })}</span>}
+          title={<span id="start-heading" className={SECTION_TITLE}>{t("heading", { count: steps.length })}</span>}
           description={t("description")}
         />
         <ol className="grid list-none gap-6 p-0 lg:grid-cols-3 xl:gap-8">

@@ -33,6 +33,10 @@ import { RecordBox } from "./record-box";
 /** The committee page's anchor offset: clears the sticky header with room. */
 export const ANCHOR_OFFSET = "scroll-mt-[calc(var(--header-height)+var(--space-16))]";
 
+/** Section title at the H2 role (Chapter 4 §Type scale); the kit's
+ *  `SectionHeading` sets a colour only. */
+export const SECTION_TITLE = "block text-h2";
+
 const RULES_LIST =
   "flex list-disc flex-col gap-2 text-body marker:text-[color:var(--color-text-secondary)]";
 

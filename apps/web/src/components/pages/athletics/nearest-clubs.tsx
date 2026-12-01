@@ -7,7 +7,7 @@ import { FOCUS } from "@/components/ui/interactive";
 import { BADGE, BADGE_NEUTRAL, CARD, FIELD_EDGE } from "@/components/ui/surface";
 import type { LocalizedText } from "@/lib/api/types";
 import type { AppLocale } from "@/i18n/routing";
-import { ANCHOR_OFFSET } from "./competition-card";
+import { ANCHOR_OFFSET, SECTION_TITLE } from "./competition-card";
 
 /**
  * «أقرب نادٍ» — the clubs that train a discipline (plan §2 decision 2).
@@ -173,7 +173,7 @@ export const NearestClubs = ({
 
   return (
     <section id={id} aria-labelledby={headingId} className={`flex flex-col gap-6 ${ANCHOR_OFFSET}`} data-testid="nearest-clubs">
-      <SectionHeading title={<span id={headingId}>{title ?? t("heading")}</span>} />
+      <SectionHeading title={<span id={headingId} className={SECTION_TITLE}>{title ?? t("heading")}</span>} />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:items-end">
         {select(

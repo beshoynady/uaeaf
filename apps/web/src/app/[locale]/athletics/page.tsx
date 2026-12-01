@@ -5,7 +5,7 @@ import { disciplineIconPath } from "@uaeaf/content/athletics";
 import { AgeSection } from "@/components/pages/athletics/age-section";
 import { AthleticsFaq } from "@/components/pages/athletics/athletics-faq";
 import { AthleticsHero } from "@/components/pages/athletics/athletics-hero";
-import { ANCHOR_OFFSET } from "@/components/pages/athletics/competition-card";
+import { ANCHOR_OFFSET, SECTION_TITLE } from "@/components/pages/athletics/competition-card";
 import { DisciplineExplorer, type ExplorerDiscipline } from "@/components/pages/athletics/discipline-explorer";
 import { NearestClubs, type NearestClubCard } from "@/components/pages/athletics/nearest-clubs";
 import { StartSteps } from "@/components/pages/athletics/start-steps";
@@ -195,7 +195,7 @@ const AthleticsPage = async ({ params }: { params: Params }) => {
           >
             <div className="flex flex-col gap-8">
               <SectionHeading
-                title={<span id="disciplines-heading">{t("disciplines.heading")}</span>}
+                title={<span id="disciplines-heading" className={SECTION_TITLE}>{t("disciplines.heading")}</span>}
                 description={t("disciplines.description")}
               />
               <DisciplineExplorer disciplines={explorer} />

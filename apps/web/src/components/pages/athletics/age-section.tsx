@@ -6,7 +6,7 @@ import { CARD } from "@/components/ui/surface";
 import type { AgeCategorySetPublic } from "@/lib/athletics/athletics-data";
 import type { AppLocale } from "@/i18n/routing";
 import { AgeCalculator, type CalculatorCategory } from "./age-calculator";
-import { ANCHOR_OFFSET } from "./competition-card";
+import { ANCHOR_OFFSET, SECTION_TITLE } from "./competition-card";
 import { BornRange, type BornText } from "./born-range";
 
 /**
@@ -92,7 +92,7 @@ export const AgeSection = ({
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start xl:gap-8">
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
           <SectionHeading
-            title={<span id="ages-heading">{seasonName ? t("heading", { season: seasonName }) : t("headingCurrent")}</span>}
+            title={<span id="ages-heading" className={SECTION_TITLE}>{seasonName ? t("heading", { season: seasonName }) : t("headingCurrent")}</span>}
             description={t("description")}
           />
           {/* A table: the categories are compared across three columns, and a

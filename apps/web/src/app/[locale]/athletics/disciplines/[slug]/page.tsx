@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EmptyState, SectionHeading } from "@uaeaf/brand-ui";
-import { ANCHOR_OFFSET, CompetitionCard } from "@/components/pages/athletics/competition-card";
+import { ANCHOR_OFFSET, CompetitionCard, SECTION_TITLE } from "@/components/pages/athletics/competition-card";
 import { DisciplineHero } from "@/components/pages/athletics/discipline-hero";
 import { DisciplinePager, DisciplineSwitcher } from "@/components/pages/athletics/discipline-switcher";
 import { NearestClubs } from "@/components/pages/athletics/nearest-clubs";
@@ -148,14 +148,18 @@ const DisciplinePage = async ({ params }: { params: Params }) => {
           <div className={`flex min-w-0 flex-col gap-14 ${toc.length > 1 ? "lg:col-span-9" : "lg:col-span-12"}`}>
             {about ? (
               <section id={ABOUT_ID} aria-labelledby={`${ABOUT_ID}-heading`} className={`flex max-w-[68ch] flex-col gap-6 ${ANCHOR_OFFSET}`}>
-                <SectionHeading title={<span id={`${ABOUT_ID}-heading`}>{t("aboutHeading", { name })}</span>} />
+                <SectionHeading title={<span id={`${ABOUT_ID}-heading`} className={SECTION_TITLE}>{t("aboutHeading", { name })}</span>} />
                 <p className="whitespace-pre-line text-body-lg">{about}</p>
               </section>
             ) : null}
 
             <section aria-labelledby="competitions-heading" className="flex flex-col gap-6">
               <SectionHeading
-                title={<span id="competitions-heading">{t("competitionsHeading", { count: competitions.length, name })}</span>}
+                title={
+                  <span id="competitions-heading" className={SECTION_TITLE}>
+                    {t("competitionsHeading", { count: competitions.length, name })}
+                  </span>
+                }
               />
               {competitions.length === 0 ? (
                 <EmptyState title={t("competitionsEmptyTitle")} description={t("competitionsEmptyDescription")} />

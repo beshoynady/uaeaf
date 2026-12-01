@@ -5,7 +5,7 @@ import { isCloudinaryUrl } from "@/lib/api/cloudinary-loader";
 import { cloudinarySrcSet } from "@/lib/api/cloudinary-srcset";
 import type { AthleticsPageLive } from "@/lib/athletics/athletics-data";
 import type { AppLocale } from "@/i18n/routing";
-import { ANCHOR_OFFSET } from "./competition-card";
+import { ANCHOR_OFFSET, SECTION_TITLE } from "./competition-card";
 
 /**
  * «ما هي ألعاب القوى» (`#what-is`).
@@ -54,7 +54,7 @@ export const WhatIs = ({
     <Section id="what-is" labelledBy="what-is-heading" ground={ground} className={`py-16 md:py-20 ${ANCHOR_OFFSET}`}>
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start xl:gap-8">
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
-          <SectionHeading title={<span id="what-is-heading">{whatIs.title[locale]}</span>} />
+          <SectionHeading title={<span id="what-is-heading" className={SECTION_TITLE}>{whatIs.title[locale]}</span>} />
           {body ? <p className="max-w-[68ch] whitespace-pre-line text-body-lg">{body}</p> : null}
           {image ? (
             // eslint-disable-next-line @next/next/no-img-element

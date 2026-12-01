@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import type { AthleticsPageLive } from "@/lib/athletics/athletics-data";
 import { JsonLd } from "@/lib/seo/json-ld";
 import type { AppLocale } from "@/i18n/routing";
-import { ANCHOR_OFFSET } from "./competition-card";
+import { ANCHOR_OFFSET, SECTION_TITLE } from "./competition-card";
 
 /**
  * «أسئلة شائعة» (`#faq`): the federation's questions, each a native
@@ -48,7 +48,7 @@ export const AthleticsFaq = ({
       <div className="grid gap-6 lg:grid-cols-12 xl:gap-8">
         <div className="lg:col-span-4">
           <SectionHeading
-            title={<span id="faq-heading">{t("heading")}</span>}
+            title={<span id="faq-heading" className={SECTION_TITLE}>{t("heading")}</span>}
             description={t.rich("contact", {
               link: (chunks) => (
                 <Link href="/contact" className={`font-semibold text-[color:var(--color-text-link)] underline underline-offset-2 ${FOCUS}`}>
