@@ -90,7 +90,7 @@
         "competitionDetails": "{name} in detail"
       },
       "ages": {
-        "heading": "{season} season categories",
+        "heading": "{season} categories",
         "headingCurrent": "This season's categories",
         "description": "Your category is set by your year of birth, as the federation has defined it for the current season.",
         "columns": {
@@ -111,7 +111,7 @@
           "hint": "Enter your year of birth to see your category.",
           "invalid": "Enter a four-digit year of birth between 1900 and {year}.",
           "none": "This year is not in the current season's categories. Contact your nearest club for details.",
-          "resultIn": "Your category in the {season} season",
+          "resultIn": "Your category in {season}",
           "resultCurrent": "Your category this season",
           "straddles": "Your year of birth falls in two categories; your full date of birth decides which:",
           "findClub": "Find a club that takes this category",
