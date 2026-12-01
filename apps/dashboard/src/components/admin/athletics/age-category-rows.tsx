@@ -123,7 +123,8 @@ export const AgeCategoryRows = ({
           <p className="px-4 py-5 text-body-sm text-[color:var(--color-text-secondary)]">{t("rowsEmpty")}</p>
         ) : null}
 
-        <ol className="m-0 flex list-none flex-col p-0">
+        {/* Divs, not <ol>/<li>: a list item can't also be a named group (WCAG 1.3.1). */}
+        <div>
           {rows.map((row, at) => {
             const position = at + 1;
             const used = lockedCount(row);
@@ -132,7 +133,7 @@ export const AgeCategoryRows = ({
             const name = rowName(row, locale);
             const noteId = `${row.key}-note`;
             return (
-              <li
+              <div
                 key={row.key}
                 role="group"
                 aria-label={t("rowLabel", { position, name })}
@@ -296,10 +297,10 @@ export const AgeCategoryRows = ({
                     {used > 0 ? t("lockedNote", { count: used }) : null}
                   </p>
                 ) : null}
-              </li>
+              </div>
             );
           })}
-        </ol>
+        </div>
 
         <div className="border-t border-[color:var(--color-border-default)] p-3">
           <Button variant="secondary" disabled={disabled} onClick={() => onChange([...rows, emptyCategory()])}>
