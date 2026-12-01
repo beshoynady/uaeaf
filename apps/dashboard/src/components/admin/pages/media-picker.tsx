@@ -112,7 +112,7 @@ export const MediaPicker = ({
               disabled={disabled}
               aria-expanded={open}
               onClick={() => setOpen((current) => !current)}
-              className="h-10 rounded-[var(--radius-md)] border border-[color:var(--color-border-default)] px-4 text-label text-[color:var(--color-text-primary)] transition-colors duration-[var(--motion-duration-fast)] hover:border-[color:var(--color-border-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-focus-default)] disabled:cursor-not-allowed disabled:text-[color:var(--color-text-disabled)] active:bg-[color:var(--color-surface-skeleton)]"
+              className="min-h-11 rounded-[var(--radius-md)] border border-[color:var(--color-border-default)] px-4 text-label text-[color:var(--color-text-primary)] transition-colors duration-[var(--motion-duration-fast)] hover:border-[color:var(--color-border-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-focus-default)] disabled:cursor-not-allowed disabled:text-[color:var(--color-text-disabled)] active:bg-[color:var(--color-surface-skeleton)]"
             >
               {t("chooseImage")}
             </button>
@@ -121,7 +121,7 @@ export const MediaPicker = ({
                 type="button"
                 disabled={disabled}
                 onClick={() => onChange("")}
-                className="h-10 rounded-[var(--radius-md)] px-3 text-label text-[color:var(--color-text-secondary)] underline-offset-4 transition-colors duration-[var(--motion-duration-fast)] hover:text-[color:var(--color-text-primary)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-focus-default)] disabled:cursor-not-allowed active:bg-[color:var(--color-surface-skeleton)]"
+                className="min-h-11 rounded-[var(--radius-md)] px-3 text-label text-[color:var(--color-text-secondary)] underline-offset-4 transition-colors duration-[var(--motion-duration-fast)] hover:text-[color:var(--color-text-primary)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-focus-default)] disabled:cursor-not-allowed active:bg-[color:var(--color-surface-skeleton)]"
               >
                 {t("noImage")}
               </button>
@@ -410,7 +410,7 @@ const UploadPanel = ({
         onClick={submit}
         disabled={disabled}
         aria-busy={busy}
-        className="h-10 self-start rounded-[var(--radius-md)] bg-[color:var(--color-brand-primary)] px-4 text-label font-bold text-[color:var(--color-text-on-brand)] transition-colors duration-[var(--motion-duration-fast)] hover:bg-[color:var(--color-green-600)] active:bg-[color:var(--color-green-700)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-focus-default)] disabled:cursor-progress disabled:opacity-70"
+        className="min-h-11 self-start rounded-[var(--radius-md)] bg-[color:var(--color-brand-primary)] px-4 text-label font-bold text-[color:var(--color-text-on-brand)] transition-colors duration-[var(--motion-duration-fast)] hover:bg-[color:var(--color-green-600)] active:bg-[color:var(--color-green-700)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-focus-default)] disabled:cursor-progress disabled:opacity-70"
       >
         {busy ? t("uploadBusy") : t("uploadSubmit")}
       </button>
