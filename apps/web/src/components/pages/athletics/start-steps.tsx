@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { SectionHeading, StepBadge } from "@uaeaf/brand-ui";
-import { FOCUS } from "@/components/ui/interactive";
+import { FOCUS, TOUCH_TARGET } from "@/components/ui/interactive";
 import { Section } from "@/components/ui/section";
 import { CARD } from "@/components/ui/surface";
 import type { AthleticsPageLive } from "@/lib/athletics/athletics-data";
@@ -55,7 +55,7 @@ export const StartSteps = ({
                 <h3 className="text-h4 font-bold">{step.title[locale]}</h3>
                 <p className="whitespace-pre-line text-body text-[color:var(--color-text-secondary)]">{step.body[locale]}</p>
                 {link ? (
-                  <a href={link.href} className={`mt-auto self-start text-body-sm font-bold text-[color:var(--color-text-link)] underline underline-offset-2 ${FOCUS}`}>
+                  <a href={link.href} className={`mt-auto inline-flex ${TOUCH_TARGET} items-center self-start text-body-sm font-bold text-[color:var(--color-text-link)] underline underline-offset-2 ${FOCUS}`}>
                     {link.label}
                   </a>
                 ) : null}

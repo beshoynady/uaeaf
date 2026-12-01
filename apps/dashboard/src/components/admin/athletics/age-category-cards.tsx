@@ -7,6 +7,7 @@ import { categoriesForBirthYear, parseBirthYear } from "@uaeaf/content/athletics
 import type { BirthRange } from "@uaeaf/content/athletics";
 import { TextField } from "@/components/auth/text-field";
 import { SettingsCard } from "@/components/ui/settings-card";
+import { FOCUS_RING } from "@/components/ui/interactive";
 import {
   ageSpanOf,
   birthWindowOf,
@@ -233,7 +234,7 @@ export const CalculatorCard = ({
           href={previewHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="-my-1 inline-block self-start rounded-[var(--radius-sm)] py-1 text-label font-bold text-[color:var(--color-text-link)] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--a11y-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--a11y-focus-offset)]"
+          className={`inline-flex min-h-11 items-center self-start rounded-[var(--radius-sm)] text-label font-bold text-[color:var(--color-text-link)] underline underline-offset-4 ${FOCUS_RING}`}
         >
           {t("calcPreview")}
           <span className="sr-only"> {t("opensPublished")}</span>

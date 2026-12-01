@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { FOCUS } from "@/components/ui/interactive";
+import { FOCUS, TOUCH_TARGET } from "@/components/ui/interactive";
 import { RECESS } from "@/components/ui/surface";
 import { groupRecords, type CompetitionRecordPublic } from "@/lib/athletics/athletics-data";
 import type { AppLocale } from "@/i18n/routing";
@@ -94,7 +94,7 @@ export const RecordBox = ({
                         href={source}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`text-caption text-[color:var(--color-text-link)] underline underline-offset-2 ${FOCUS}`}
+                        className={`inline-flex ${TOUCH_TARGET} items-center text-caption text-[color:var(--color-text-link)] underline underline-offset-2 ${FOCUS}`}
                       >
                         {t("records.source")}
                         <span className="brand-visually-hidden">

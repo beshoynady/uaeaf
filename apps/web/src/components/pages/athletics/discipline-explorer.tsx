@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, FilterChip, Surface, Tabs } from "@uaeaf/brand-ui";
 import { MEASUREMENT_ICON_PATHS, type CompetitionMeasurement } from "@uaeaf/content/athletics";
-import { FOCUS } from "@/components/ui/interactive";
+import { FOCUS, TOUCH_TARGET } from "@/components/ui/interactive";
 import { BADGE, BADGE_NEUTRAL, RECESS } from "@/components/ui/surface";
 import { Link } from "@/i18n/navigation";
 import { isCloudinaryUrl } from "@/lib/api/cloudinary-loader";
@@ -179,7 +179,7 @@ export const DisciplineExplorer = ({ disciplines }: { disciplines: readonly Expl
               ) : null}
               <Link
                 href={`/athletics/disciplines/${active.slug}#${competition.slug}`}
-                className={`self-start text-body-sm font-semibold text-[color:var(--color-text-link)] underline underline-offset-2 ${FOCUS}`}
+                className={`inline-flex ${TOUCH_TARGET} items-center self-start text-body-sm font-semibold text-[color:var(--color-text-link)] underline underline-offset-2 ${FOCUS}`}
               >
                 {t("hub.disciplines.competitionDetails", { name: competition.name })}
               </Link>
