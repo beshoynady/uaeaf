@@ -3098,6 +3098,7 @@
     "sectionsNote": "Sections marked “From …” fill themselves from their own screen. Here you only control their order and whether they show.",
     "stepsHint": "Write all three steps in both languages, or leave them all empty.",
     "stepTitle": "Step {position}",
+    "stepOneHint": "The site shows the calculator link under this step.",
     "questionTitle": "Question {position}",
     "questionAr": "Question in Arabic",
     "questionEn": "Question in English",

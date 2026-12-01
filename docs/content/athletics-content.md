@@ -27,11 +27,13 @@
 | الصورة | `IMG-WHATIS` | |
 
 ### `PAGE-STEPS` ابدأ ممارسة اللعبة (ثلاث خطوات)
+ترتيب الخطوات وعناوينها كما في التصميم (`Learn.dc.html:158-160`، قرار المالك 2026-12-01). الموقع يربط رابط الحاسبة بالخطوة 1، ورابط الأندية بالخطوة 2 (مخفي ما دام قسم الأندية مخفيًا، القرار 9).
+
 | # | العنوان (ع) | الوصف (ع) | Title (en) | Body (en) |
 |---|---|---|---|---|
-| 1 | اختر تخصصك | تصفّح التخصصات ومسابقاتها، واختر الأقرب إلى ميولك وقدراتك. | Choose your discipline | Browse the disciplines and their events, and pick the one that suits you best. |
-| 2 | اعرف فئتك العمرية | أدخل سنة ميلادك في الحاسبة لتعرف فئتك في الموسم الحالي. | Find your age category | Enter your year of birth in the calculator to find your category this season. |
-| 3 | انضم إلى نادٍ | تبدأ ممارسة ألعاب القوى عادةً في نادٍ يوفّر التدريب والمشاركة في المنافسات. | Join a club | Athletics usually starts at a club, where you train and enter competitions. |
+| 1 | اعرف فئتك العمرية | أدخل سنة ميلادك في الحاسبة لتعرف فئتك في الموسم الحالي. | Find your age category | Enter your year of birth in the calculator to find your category this season. |
+| 2 | اختر ناديًا قريبًا منك | تبدأ ممارسة ألعاب القوى عادةً في نادٍ يوفّر التدريب والمشاركة في المنافسات. | Choose a club near you | Athletics usually starts at a club, where you train and enter competitions. |
+| 3 | تواصل مع النادي | يتولّى النادي تسجيلك في الاتحاد. | Contact the club | The club registers you with the federation. |
 
 ### `PAGE-FAQ` الأسئلة الشائعة
 | # | السؤال (ع) | الإجابة (ع) | Question (en) | Answer (en) |

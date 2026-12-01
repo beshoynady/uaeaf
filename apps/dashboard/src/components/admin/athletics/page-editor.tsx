@@ -52,6 +52,7 @@ const PairField = ({
   value,
   onChange,
   multiline,
+  hint,
   error,
   disabled,
 }: {
@@ -60,6 +61,7 @@ const PairField = ({
   value: PairDraft;
   onChange: (next: PairDraft) => void;
   multiline?: boolean;
+  hint?: string;
   error?: string | null;
   disabled: boolean;
 }) => {
@@ -75,6 +77,7 @@ const PairField = ({
       onChangeEn={(en) => onChange({ ...value, en })}
       multiline={multiline}
       disabled={disabled}
+      hint={hint}
       error={error}
     />
   );
@@ -399,6 +402,8 @@ export const AthleticsPageEditor = ({
                   label="title"
                   value={step.title}
                   disabled={disabled}
+                  // The site draws the calculator link under the first step only.
+                  hint={index === 0 ? t("stepOneHint") : undefined}
                   onChange={(value) => setStep(index, "title", value)}
                 />
                 <PairField
