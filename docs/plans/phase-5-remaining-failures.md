@@ -46,9 +46,11 @@
 - `src/components/admin/albums/people-picker.tsx:59`
 - `src/lib/admin/albums/use-album-uploads.ts:53,84`
 
-## api e2e: فشل 9 من 17 suite (29 من 98 اختبار)
+## api e2e: فشل 8 من 17 suite (28 من 98 اختبار)
 
 الكود الذي تتحقق منه الاختبارات تغيّر، والـ e2e لم تُحدَّث معه. المهمة 1 لم تلمس كود تشغيل الـ api، فلم تُدخل أي فشل منها.
+
+سُجّل في المهمة 1 فشل 9 suites (29 اختبارًا). في المهمة T أُعيدت كتابة `president-message-publishing` حسب سجل القرارات #44/#45 (commit `99bf5db`)، فصار ينجح 48/48. لا suite جديدة فشلت، والـ api لم يتغير بعد `c34c06f`.
 
 | الـ suite | أول سبب |
 |---|---|
@@ -58,7 +60,6 @@
 | `governance-cms-public` | 400 بدل 201 (`:228`): شكل الـ DTO تغيّر. |
 | `public-api-cms-composition` | حقول `heroSlides` العامة تغيّرت (`ctaText/ctaUrl` ← `desktop/desktopLtr/eyebrow`…). |
 | `workflow-engine`، `workflow-integrity` | 409 بدل 200 عند تعريف الـ workflow (`workflow-engine:145`، `workflow-integrity:222`). |
-| `president-message-publishing` | المتوقع 409 `publishingPolicyMissing`، والمستلم 201 (`:481`): سلوك النشر بلا سياسة تغيّر، ويُحسم أيهما المقصود قبل تعديل التوقع. |
 
 قبل تعديل أي توقع في المرحلة 5: يُتأكد أن السلوك الحالي هو المقصود (كما في المهمة 1)، وإلا فالعيب في الكود.
 
