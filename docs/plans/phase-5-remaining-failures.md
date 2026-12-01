@@ -151,3 +151,41 @@
   - ألعاب القوى وصفحات التخصصات: مصلَّحة محليًا.
   - بعض هذه الملفات يمرر حجمًا بنفسه (مثل `chapter-heading` و`scene-heading` و`home-section-header`)، فيُقاس كل واحد قبل التصليح وبعده.
 - **عند التصليح:** يُشال `SECTION_TITLE` من `apps/web/src/components/pages/athletics/competition-card.tsx` ومن الملفات السبعة اللي بتستخدمه (commit `4954e0e`).
+
+## قرارات تصميم على مستوى المنصة
+نُقلت من جولة إقفال المرحلة 1 (2026-12-01) بقرار المالك. كلها خارج ملفات ألعاب القوى أو في مكوّن مشترك، فلا تُصلَح قبل المرحلة 5.
+
+### 1. `TEXT_TARGET` لا يبلغ 44px مع النص الصغير — DESIGN DECISION REQUIRED
+- **القاعدة:** Chapter 6 §6.7، هدف اللمس 44×44 على الأقل.
+- **الكود:** `apps/web/src/components/ui/interactive.ts:59` يمد `::before` مسافة 12px فوق السطر وتحته (`before:-inset-y-3`)، فالهدف = ارتفاع السطر + 24px. يبلغ 44 فقط مع سطر 20px فأكثر.
+- **القياس:** رابط «المصدر» في `record-box.tsx` (نص caption، سطر 17–18px) هدفه 41–42px على 390 و1440، باللغتين. وتتأثر روابط الأخبار التي تستعمله (`source-attribution.tsx:103`، `news-sidebar.tsx:137/146`).
+- **الاقتراح:** `::before` بارتفاع ثابت `h-11` متوسّط عموديًا (`before:top-1/2 before:h-11 before:-translate-y-1/2`) بدل `-inset-y-3`، فلا يعتمد على ارتفاع السطر.
+
+### 2. معاينة نتيجة البحث في الوضع الداكن: تباين 3.39:1 — DESIGN DECISION REQUIRED
+- **القاعدة:** WCAG 1.4.3، نص عادي 4.5:1.
+- **الكود:** عنوان المعاينة بلون `--color-brand-primary` في `apps/dashboard/src/components/admin/editorial-editor/seo-fields.tsx:134` و`apps/dashboard/src/components/admin/president-message/seo-section.tsx:117`.
+- **القياس:** axe على محرر صفحة ألعاب القوى في الوضع الداكن، `#00843d` على `#21201c` = 3.39:1. الوضع الفاتح سليم.
+- **الاقتراح:** `--color-text-link`، وهو يتغير مع الثيم.
+
+### 3. أزرار ADR-0068 D2.4 الباقية (26 زرارًا) — DESIGN DECISION REQUIRED
+- **القاعدة:** ADR-0068 D2.1 (ارتفاع واحد 44px كـ`min-height`)، وD2.4 كان يطلب تصليحها قبل 6 نوفمبر.
+- **ما صُلِّح:** أزرار `media-picker.tsx` الثلاثة (commit `6985336`)، ارتفاعها فقط.
+- **الباقي:** 40px أو 36px في `page-editor` (الصفحات)، و`role-workbench`، و`role-editor`، و`create-user-form`، و`role-assignment`، و`status-control`، و`user-directory`، و`auth-utilities`، و`language-toggle`، و`sign-out-button`، و`theme-toggle`، وlabel الـcheckbox في `permission-matrix-table.tsx:202`. العدد الكامل في جدول ADR-0068.
+- **الاقتراح:** الحل الجذري استبدالها بـ`<Button>` (`apps/dashboard/src/components/ui/button.tsx`)، وهو يضبط الارتفاع وحالة التحميل. هذا يغيّر شكلها (الأرضية والوزن والحافة)، فيحتاج موافقة على الشكل.
+
+### 4. Breadcrumbs أقل من 44px — DESIGN DECISION REQUIRED
+- **القاعدة:** Chapter 6 §6.7.
+- **القياس:** روابط breadcrumbs هيرو الكيت على الموقع 19–20px ارتفاعًا، وفي رأس صفحات الداشبورد 16–18px.
+- **الملفات:** هيرو الكيت في `packages/brand-ui` (ممنوع تعديله في المرحلة 1)، ورأس الصفحة المشترك في الداشبورد.
+- **الاقتراح:** `inline-flex min-h-11 items-center` على رابط الـbreadcrumb في المكوّنين، مع قياس الهيرو بعدها لأنه يغيّر ارتفاعه.
+
+### 5. «تواصل معنا» داخل جملة في الأسئلة الشائعة — DESIGN DECISION REQUIRED
+- **القاعدة:** Chapter 6 §6.7 لا يستثني الروابط داخل النص. WCAG 2.5.8 (AA) يستثنيها: «Inline: The target is in a sentence or its size is otherwise constrained by the line-height of non-target text».
+- **القياس:** 19px ارتفاعًا على `/athletics` باللغتين.
+- **الاقتراح:** ADR يضيف إلى §6.7 استثناء الروابط داخل النص، على مثال استثناء WCAG 2.5.8، مع شرط واضح: الرابط جزء من جملة، والجملة لا تُعاد صياغتها لتخرجه منها. البديل `TEXT_TARGET` بعد تصليح البند 1.
+
+### 6. ترتيب العناوين في نماذج الداشبورد (h1 ثم h3 ثم h2) — DESIGN DECISION REQUIRED
+- **القاعدة:** WCAG 1.3.1 وCLAUDE.md §10 (تسلسل العناوين).
+- **القياس:** في نماذج ألعاب القوى (الفئات العمرية، والتخصص، والمسابقة، والمحرر): `h1` للصفحة، ثم `h3` لكل قسم، ثم `h2` للوحة «الحالة والقرارات». axe لا يرفضه لأنه best-practice.
+- **النطاق:** نمط مشترك في كل نماذج الداشبورد: `FormSection` يطبع `h3` (`apps/dashboard/src/components/ui/form-section.tsx:100`)، ولوحة الحالة تطبع `h2` (`apps/dashboard/src/components/admin/editorial/status-panel.tsx:225`).
+- **الاقتراح:** تحديد مستوى واحد لأقسام النموذج (`h2`) وللوحات الجانبية، وتطبيقه في المكوّنات المشتركة مرة واحدة.
