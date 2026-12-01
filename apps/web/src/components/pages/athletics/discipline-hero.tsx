@@ -73,7 +73,13 @@ export const DisciplineHero = ({
 
   return (
     <PageHero
-      title={<HeroTitle>{name}</HeroTitle>}
+      // Display XL, the same title role as /athletics: the kit's title rule sets
+      // a colour only. The design's 72/44px have no token (Discipline.dc.html:94).
+      title={
+        <span className="block text-display-xl">
+          <HeroTitle>{name}</HeroTitle>
+        </span>
+      }
       description={discipline.description[locale]?.trim() || undefined}
       media={discipline.coverImage ? <CoverPhoto image={discipline.coverImage} locale={locale} /> : undefined}
       breadcrumb={[

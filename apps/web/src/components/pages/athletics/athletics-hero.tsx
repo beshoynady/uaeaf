@@ -137,7 +137,9 @@ export const AthleticsHero = ({
           </ol>
         </nav>
 
-        <h1 className="brand-page-hero__title brand-page-hero__reveal">
+        {/* Display XL: the design's 64px title (Learn.dc.html:79) is that token.
+            The kit's title rule sets a colour only. */}
+        <h1 className="brand-page-hero__title brand-page-hero__reveal text-display-xl">
           <span className="brand-page-hero__line">
             <HeroTitle>{title}</HeroTitle>
           </span>
