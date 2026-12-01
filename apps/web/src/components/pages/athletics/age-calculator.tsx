@@ -101,7 +101,9 @@ export const AgeCalculator = ({
   return (
     <Surface kind="ink" mesh as="div" className="flex flex-col gap-5 rounded-[var(--radius-lg)] p-6 md:p-8">
       <h3 className="text-h3 text-[color:var(--surface-text)]">{t("heading")}</h3>
-      <div className="flex flex-col gap-2">
+      {/* `field` supplies `--field-surface` (forms.css); without it the typed
+          year was black on the ink panel (WCAG 1.4.3). */}
+      <div className="field flex flex-col gap-2">
         <label htmlFor={`${id}-year`} className="text-body-sm font-semibold text-[color:var(--surface-text-muted)]">
           {t("label")}
         </label>
