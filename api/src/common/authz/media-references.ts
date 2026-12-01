@@ -49,6 +49,7 @@ const STORAGE_KEY_PATH = 'file.storageKey';
 export const SCANNED_COLLECTIONS = [
   'aboutFederationPage',
   'ageCategories',
+  'ageCategorySets',
   'albums',
   'albumsPage',
   'articles',
@@ -59,6 +60,7 @@ export const SCANNED_COLLECTIONS = [
   'athleteProfiles',
   'athletes',
   'athletesPage',
+  'athleticsPage',
   'auditLogs',
   'authSessions',
   'boardMembersPage',

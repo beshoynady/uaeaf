@@ -149,9 +149,9 @@ const FIGURES = (
 const DRAW_LINE = (
   <div className={`brand-kit-draw-target ${BRAND_DRAW_LINE}`}>
     <p>Hover or focus me — the tricolour draws from the inline start.</p>
-    <a className="brand-kit-control" href="/brand-kit">
+    <Link className="brand-kit-control" href="/brand-kit">
       A focusable child, so focus-within works too
-    </a>
+    </Link>
   </div>
 );
 

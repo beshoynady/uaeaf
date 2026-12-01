@@ -118,6 +118,27 @@ export const EDITORIAL_ENTITIES: readonly EditorialEntity[] = [
     updatePermission: "articles:Update",
     publishPermission: "articles:Publish",
   },
+  {
+    entityType: "ageCategorySets",
+    apiPath: "/age-category-sets",
+    readPermission: "ageCategorySets:Read",
+    updatePermission: "ageCategorySets:Update",
+    publishPermission: "ageCategorySets:Publish",
+  },
+  {
+    entityType: "disciplines",
+    apiPath: "/disciplines",
+    readPermission: "disciplines:Read",
+    updatePermission: "disciplines:Update",
+    publishPermission: "disciplines:Publish",
+  },
+  {
+    entityType: "athleticsPage",
+    apiPath: "/athletics-page",
+    readPermission: "athleticsPage:Read",
+    updatePermission: "athleticsPage:Update",
+    publishPermission: "athleticsPage:Publish",
+  },
 ];
 
 /**

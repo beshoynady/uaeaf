@@ -592,7 +592,8 @@ const publicationStateLabel = (state: EditorialState, t: Translate): string => {
     return t("stateInReview");
   }
   switch (state.publicationState) {
-    case "Published":
+    // The API's published state is `Live` (ADR-0020); albums alone say "Published".
+    case "Live":
       return t("statePublished");
     case "Unpublished":
       return t("stateUnpublished");

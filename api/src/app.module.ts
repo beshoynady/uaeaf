@@ -24,7 +24,9 @@ import { WorkflowPoliciesModule } from './modules/workflow/workflow-policies/wor
 import { NotificationsModule } from './modules/workflow/notifications/notifications.module.js';
 import { CountriesModule } from './modules/people-organizations/countries/countries.module.js';
 import { AgeCategoriesModule } from './modules/athletics/age-categories/age-categories.module.js';
+import { AgeCategorySetsModule } from './modules/athletics/age-category-sets/age-category-sets.module.js';
 import { DisciplinesModule } from './modules/athletics/disciplines/disciplines.module.js';
+import { AthleticsPageModule } from './modules/athletics/athletics-page/athletics-page.module.js';
 import { VenuesModule } from './modules/people-organizations/venues/venues.module.js';
 import { MediaAssetsModule } from './modules/media-center/media-assets/media-assets.module.js';
 import { ClubsModule } from './modules/people-organizations/clubs/clubs.module.js';
@@ -120,7 +122,9 @@ import { AppController } from './app.controller.js';
     NotificationsModule,
     CountriesModule,
     AgeCategoriesModule,
+    AgeCategorySetsModule,
     DisciplinesModule,
+    AthleticsPageModule,
     VenuesModule,
     MediaAssetsModule,
     ClubsModule,

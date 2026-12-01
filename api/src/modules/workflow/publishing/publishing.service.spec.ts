@@ -247,6 +247,20 @@ describe('PublishingService.publishApproved', () => {
     });
   });
 
+  // decision-log #44, #45: no policy reads as direct, like `publishDirect`.
+  it('offers publish under no policy to a Publish holder', async () => {
+    const deps = makeDeps();
+    deps.policiesService.resolve.mockResolvedValue({ mode: 'blocked', policy: null, workflowDefinitionId: null, reason: 'noPolicy' });
+    deps.instancesService.findActive.mockResolvedValue(null);
+    const service = makeService(deps);
+
+    const state = await service.editorialState(entityType, entityId, publisher);
+
+    expect(state.mode).toBe('direct');
+    expect(state.blockedReason).toBeNull();
+    expect(state.availableActions).toContain('publish');
+  });
+
   /**
    * What the dashboard is allowed to draw.
    *

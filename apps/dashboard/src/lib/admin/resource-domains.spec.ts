@@ -15,10 +15,12 @@ describe("resource domains", () => {
     // memberships) was built on 2026-09-17 (ADR-0085), and 69 once `articles`
     // was built on 2026-09-20 — classified under `public-communication`,
     // which is the domain its module lives in upstream, and 70 with `seasons`,
-    // whose module lives under `media-center` upstream. If the API grows
-    // another, this figure moves and the failure is the reminder to re-derive
-    // rather than let a resource fall silently into the unclassified bucket.
-    expect(MAPPED_RESOURCE_COUNT).toBe(70);
+    // whose module lives under `media-center` upstream, and 72 with Phase 1's
+    // `ageCategorySets` and `athleticsPage`, both under `athletics`. If the API
+    // grows another, this figure moves and the failure is the reminder to
+    // re-derive rather than let a resource fall silently into the unclassified
+    // bucket.
+    expect(MAPPED_RESOURCE_COUNT).toBe(72);
   });
 
   it("names a domain for every module the API actually has", () => {
@@ -37,6 +39,8 @@ describe("resource domains", () => {
     ["sponsorships", "sponsorship-relations"],
     ["partnerships", "sponsorship-relations"],
     ["memberships", "sponsorship-relations"],
+    ["ageCategorySets", "athletics"],
+    ["athleticsPage", "athletics"],
   ])("places %s in %s", (resource, domain) => {
     expect(domainKeyFor(resource)).toBe(domain);
   });

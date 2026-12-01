@@ -162,7 +162,10 @@ export function Section({
       // The same band, named in the kit's vocabulary. See `SURFACE_OF`.
       data-surface={SURFACE_OF[register]}
       data-ground={register === "neutral" ? ground : undefined}
-      className={`w-full ${surface}${className ? ` ${className}` : ""}`}
+      // `overflow-x-clip`: the entrance starts 16px toward the physical left
+      // (ADR-0059 D7.1), which is the scrollable edge in RTL. Clip, not hidden,
+      // so the band does not become a scroll container.
+      className={`w-full overflow-x-clip ${surface}${className ? ` ${className}` : ""}`}
     >
       {/* A bleed band keeps its children as direct descendants and gets no
           entrance. Its content reaches the viewport edge by definition, so

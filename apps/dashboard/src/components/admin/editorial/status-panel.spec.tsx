@@ -493,7 +493,7 @@ describe("taking a decision", () => {
     const user = userEvent.setup();
     const calls = stubFetch([
       { ok: true, body: {} },
-      { ok: true, body: { ...BASE, publicationState: "Published", availableActions: ["save"] } },
+      { ok: true, body: { ...BASE, publicationState: "Live", availableActions: ["save"] } },
     ]);
     mount(state({ availableActions: ["save", "publish"] }));
 
@@ -569,7 +569,7 @@ describe("refreshing and collapsing", () => {
   it("re-reads the state when the refresh button is pressed", async () => {
     const user = userEvent.setup();
     const calls = stubFetch([
-      { ok: true, body: { ...BASE, publicationState: "Published" } },
+      { ok: true, body: { ...BASE, publicationState: "Live" } },
     ]);
     mount(state({ availableActions: ["save", "publish"] }));
 

@@ -35,6 +35,11 @@ describe("Section", () => {
     expect(container.querySelector("section > div")?.className).toContain("max-w-[1440px]");
   });
 
+  it("clips its entrance sideways, so the start offset never scrolls an RTL page", () => {
+    const { container } = render(<Section>محتوى</Section>);
+    expect(container.querySelector("section")?.className).toContain("overflow-x-clip");
+  });
+
   it("lets a band reach the viewport edge when it has to", () => {
     const { container } = render(
       <Section bleed>

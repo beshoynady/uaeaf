@@ -6,9 +6,9 @@ import { STATIC_PAGES, findStaticPage, readPageBody } from "./static-pages";
  * drift: the screen that renders the form, the route handler that forwards
  * it, and the API that receives it. One list, read by all three.
  *
- * It is data rather than twelve hand-written forms because the pages really
- * are the same shape — ten of them are a hero title, a hero subtitle and an
- * optional image, and writing that out ten times is ten places for a field
+ * It is data rather than eleven hand-written forms because the pages really
+ * are the same shape — nine of them are a hero title, a hero subtitle and an
+ * optional image, and writing that out nine times is nine places for a field
  * name to be misspelled in a way nothing catches until an editor's text
  * silently fails to save.
  */
@@ -23,13 +23,16 @@ describe("STATIC_PAGES", () => {
         "coaches",
         "committees",
         "contact-us",
-        "disciplines",
         "news",
         "records",
         "results-rankings",
         "videos",
       ].sort(),
     );
+  });
+
+  it("offers no disciplines hero: /disciplines redirects to /athletics#disciplines (plan P11)", () => {
+    expect(findStaticPage("disciplines")).toBeUndefined();
   });
 
   it("names the API path and permission resource for each", () => {

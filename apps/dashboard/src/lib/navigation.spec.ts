@@ -366,3 +366,34 @@ describe("the Events & Seasons group", () => {
     expect(group?.children?.some((child) => child.key === "events")).toBe(false);
   });
 });
+
+describe("the Athletics group (Phase 1)", () => {
+  const visible = (grants: { resourceType: string; action: string }[]) =>
+    visibleNavItems(grants).find((item) => item.key === "athletics");
+
+  it("sits after Events & Seasons and holds disciplines, age categories and the athletics page", () => {
+    const top = NAV_ITEMS.map((item) => item.key);
+    expect(top.indexOf("athletics")).toBe(top.indexOf("eventsSeasons") + 1);
+    expect(NAV_ITEMS.find((item) => item.key === "athletics")?.children?.map((child) => [child.key, child.href, child.requires])).toEqual([
+      ["disciplines", "/athletics/disciplines", [{ resourceType: "disciplines", action: "Read" }]],
+      ["ageCategories", "/athletics/age-categories", [{ resourceType: "ageCategorySets", action: "Read" }]],
+      ["athleticsPage", "/athletics/content", [{ resourceType: "athleticsPage", action: "Read" }]],
+    ]);
+  });
+
+  it.each([
+    ["disciplines", "/athletics/disciplines"],
+    ["ageCategorySets", "/athletics/age-categories"],
+    ["athleticsPage", "/athletics/content"],
+  ])("shows only the screen a reader of %s may open, and opens on it", (resourceType, href) => {
+    const shown = visible([{ resourceType, action: "Read" }]);
+    expect(shown?.href).toBe(href);
+    expect(shown?.children?.map((child) => child.href)).toEqual([href]);
+  });
+
+  it("disappears for a reader who may open none of its screens", () => {
+    expect(visible([{ resourceType: "seasons", action: "Read" }])).toBeUndefined();
+    // Update without Read opens nothing: each screen asks for Read.
+    expect(visible([{ resourceType: "athleticsPage", action: "Update" }])).toBeUndefined();
+  });
+});

@@ -121,6 +121,8 @@ const UPDATE_METHODS_USING_SHARED_SETTERS = [
   // A Task 7+ resource, migrated to the shared setters on arrival rather
   // than added to the exclusion list below.
   'modules/media-center/seasons/seasons.service.ts',
+  // Phase 1: update() builds no ids or dates; row ids come from normaliseRows.
+  'modules/athletics/age-category-sets/age-category-sets.service.ts',
 ] as const;
 
 /**
@@ -397,11 +399,11 @@ describe('no update() casts a raw ObjectId/Date outside the shared helper', () =
     expect(rawUpdateCasts(extractMethodBody(source, 'update') ?? '')).toEqual(['new Types.ObjectId(dto.y)']);
   });
 
-  it('is exactly the 33 update() methods migrated to the shared setters so far', () => {
+  it('is exactly the 34 update() methods migrated to the shared setters so far', () => {
     // A count that silently drops matters as much as one that grows it —
     // same reasoning as the table-driven spec's own count check.
-    expect(UPDATE_METHODS_USING_SHARED_SETTERS).toHaveLength(33);
-    expect(new Set(UPDATE_METHODS_USING_SHARED_SETTERS).size).toBe(33);
+    expect(UPDATE_METHODS_USING_SHARED_SETTERS).toHaveLength(34);
+    expect(new Set(UPDATE_METHODS_USING_SHARED_SETTERS).size).toBe(34);
   });
 
   it('finds none in the update() method of any guarded file', () => {
@@ -521,8 +523,9 @@ describe('no Update*Dto lets PartialType skip null', () => {
       return [...stripped.matchAll(/export class (\w+Dto)\s+extends\s+PartialType\s*\(/g)].map((m) => m[1]);
     });
 
-    expect(declared).toHaveLength(34);
-    expect(new Set(declared).size).toBe(34);
+    // 35 since Phase 1 added UpdateCompetitionDto.
+    expect(declared).toHaveLength(35);
+    expect(new Set(declared).size).toBe(35);
   });
 
   it('finds none that accepts null', () => {

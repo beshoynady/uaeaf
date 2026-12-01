@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     "./hero": "./hero/index.ts",
+    "./athletics": "./athletics/index.ts",
     "./sponsors": "./sponsors/index.ts",
     "./time-range": "./time-range/index.ts"
   },

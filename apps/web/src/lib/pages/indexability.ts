@@ -1,5 +1,6 @@
 import { fetchPublic } from "@/lib/api/public-client";
 import type { AboutPage } from "@/lib/about/types";
+import { fetchAthleticsPage, isAthleticsPageLive } from "@/lib/athletics/athletics-data";
 import type {
   ArticlePublic,
   AthletePublic,
@@ -105,6 +106,12 @@ export const isIndexable = async (page: PublicPage): Promise<boolean> => {
       // history — and it flips here, where the sitemap reads it too.
       const response = await fetchPublic<Paginated<unknown>>("/videos/public?page=1&limit=1");
       return Array.isArray(response?.items) && response.items.length > 0;
+    }
+    case "athletics": {
+      // Live — switched on, a version published, its hero standing — is the
+      // threshold. `null` (on, nothing Live) is held as `{ isActive: false }`
+      // is: the route draws the in-preparation screen for both.
+      return isAthleticsPageLive(await fetchAthleticsPage());
     }
     case "seasons": {
       // The archive's threshold is met the moment one season is published.

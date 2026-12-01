@@ -21,21 +21,19 @@ import { PREPARING_PAGES, PUBLIC_PAGES } from "@/lib/pages/public-pages";
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "app");
 const SRC = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-function routeFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((entry) => {
+const routeFiles = (dir: string): string[] =>
+  readdirSync(dir).flatMap((entry) => {
     const full = join(dir, entry);
     if (statSync(full).isDirectory()) return routeFiles(full);
     return entry === "page.tsx" ? [full] : [];
   });
-}
 
-function sourceFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((entry) => {
+const sourceFiles = (dir: string): string[] =>
+  readdirSync(dir).flatMap((entry) => {
     const full = join(dir, entry);
     if (statSync(full).isDirectory()) return sourceFiles(full);
     return /\.tsx$/.test(entry) && !/\.(spec|test)\.tsx$/.test(entry) ? [full] : [];
   });
-}
 
 /** The catch-all is the absence of a page, not a page: it calls `notFound()`
  *  and renders nothing. Exempted by name rather than by pattern so a real
@@ -174,6 +172,8 @@ describe("document structure", () => {
       // shared band — the same reason the article screen keeps its own.
       "src/components/pages/governance/committee/committee-hero.tsx",
       "src/components/pages/governance/profile/opening-scene.tsx",
+      // The athletics hub draws its track artwork (owner decision 10), which page-hero has no layer for.
+      "src/components/pages/athletics/athletics-hero.tsx",
     ];
     const offenders = SOURCES.filter(
       ({ file, source }) => /<h1[\s>]/.test(source) && !ALLOWED.includes(file),

@@ -68,6 +68,7 @@ export const UNCLASSIFIED_DOMAIN_KEY = "unclassified";
 const RESOURCE_TO_DOMAIN: Record<string, string> = {
   aboutFederationPage: "federation-governance",
   ageCategories: "athletics",
+  ageCategorySets: "athletics",
   albums: "media-center",
   albumsPage: "media-center",
   athleteClubHistory: "people-organizations",
@@ -77,6 +78,7 @@ const RESOURCE_TO_DOMAIN: Record<string, string> = {
   athleteProfiles: "people-organizations",
   athletes: "people-organizations",
   athletesPage: "cms-page-composition",
+  athleticsPage: "athletics",
   auditLogs: "workflow",
   boardMembersPage: "federation-governance",
   clubTeams: "people-organizations",

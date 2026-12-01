@@ -1,0 +1,137 @@
+{
+  "Athletics": {
+    "availability": {
+      "unavailable": "غير متاح حاليًا"
+    },
+    "measurement": {
+      "Time": "زمن",
+      "DistanceHeight": "مسافة / ارتفاع",
+      "Points": "نقاط"
+    },
+    "gender": {
+      "Men": "رجال",
+      "Women": "سيدات",
+      "Mixed": "مختلط"
+    },
+    "discipline": {
+      "competitionCount": "{count, plural, =0 {لا مسابقات} one {مسابقة واحدة} two {مسابقتان} few {# مسابقات} many {# مسابقة} other {# مسابقة}}",
+      "measurementSummary": "القياس: {value}",
+      "switcherLabel": "التخصصات",
+      "onThisPage": "في هذه الصفحة",
+      "aboutHeading": "عن {name}",
+      "competitionsHeading": "{count, plural, =0 {مسابقات {name}} one {مسابقة واحدة في {name}} two {مسابقتان في {name}} few {# مسابقات في {name}} many {# مسابقة في {name}} other {# مسابقة في {name}}}",
+      "competitionsEmptyTitle": "لم تُنشر مسابقات هذا التخصص بعد",
+      "competitionsEmptyDescription": "تظهر المسابقات هنا فور نشرها.",
+      "pagerLabel": "تخصصات أخرى",
+      "previous": "التخصص السابق",
+      "next": "التخصص التالي"
+    },
+    "competition": {
+      "ageFrom": "الفئات: <ltr>{code}</ltr> وما فوق",
+      "rulesHeading": "القانون باختصار"
+    },
+    "records": {
+      "label": "الأرقام القياسية في {name}",
+      "scope": {
+        "World": "الرقم القياسي العالمي",
+        "National": "الرقم القياسي الإماراتي"
+      },
+      "source": "المصدر",
+      "sourceContext": "({scope}، {gender})",
+      "separator": "، "
+    },
+    "clubs": {
+      "heading": "أقرب الأندية",
+      "call": "اتصال",
+      "whatsapp": "واتساب",
+      "website": "الموقع الإلكتروني",
+      "directions": "الاتجاهات",
+      "separator": "، ",
+      "km": "{value} كم",
+      "emirate": "الإمارة",
+      "allEmirates": "كل الإمارات",
+      "discipline": "التخصص",
+      "allDisciplines": "كل التخصصات",
+      "ageCategory": "الفئة العمرية",
+      "allCategories": "كل الفئات",
+      "useLocation": "استخدم موقعي",
+      "locating": "جارٍ تحديد موقعك…",
+      "located": "مرتبة حسب الأقرب إلى موقعك.",
+      "denied": "لم يُسمح بالوصول إلى موقعك، فبقيت القائمة على ترتيبها.",
+      "unavailable": "تعذّر تحديد موقعك، فبقيت القائمة على ترتيبها.",
+      "count": "{count, plural, =0 {لا أندية} one {نادٍ واحد} two {ناديان} few {# أندية} many {# ناديًا} other {# نادٍ}}",
+      "noMatch": "لا توجد أندية تطابق هذا الاختيار. جرّب إمارة أو تخصصًا أو فئة أخرى.",
+      "privacy": "يُستخدم موقعك لترتيب الأندية على جهازك فقط، ولا يُحفظ ولا يُرسل."
+    },
+    "hub": {
+      "sectionsNav": "أقسام الصفحة",
+      "seoDescription": "ألعاب القوى في الإمارات: تخصصاتها ومسابقاتها، والفئات العمرية للموسم الحالي، وكيف تبدأ ممارستها.",
+      "anchors": {
+        "whatIs": "ما هي",
+        "disciplines": "التخصصات والمسابقات",
+        "ages": "الفئات العمرية",
+        "start": "ابدأ",
+        "clubs": "أقرب نادٍ",
+        "faq": "أسئلة شائعة"
+      },
+      "whatIs": {
+        "disciplines": "{count, plural, one {تخصص رئيسي} two {تخصصان رئيسيان} few {تخصصات رئيسية} many {تخصصًا رئيسيًا} other {تخصص رئيسي}}",
+        "competitions": "{count, plural, one {مسابقة} two {مسابقتان} few {مسابقات} many {مسابقة} other {مسابقة}}",
+        "founded": "سنة تأسيس الاتحاد"
+      },
+      "disciplines": {
+        "heading": "التخصصات والمسابقات",
+        "description": "اختر تخصصًا واكتشف مسابقاته.",
+        "tabsLabel": "التخصصات",
+        "fullPage": "صفحة {name} كاملة",
+        "competitionsOf": "مسابقات {name}",
+        "noCompetitions": "لم تُنشر مسابقات هذا التخصص بعد.",
+        "rulesLead": "القانون باختصار:",
+        "competitionDetails": "تفاصيل {name}"
+      },
+      "ages": {
+        "heading": "فئات {season}",
+        "headingCurrent": "فئات الموسم الحالي",
+        "description": "تتحدد الفئة بسنة الميلاد، كما حددها الاتحاد للموسم الحالي.",
+        "columns": {
+          "name": "الفئة",
+          "code": "الرمز",
+          "born": "مواليد"
+        },
+        "born": {
+          "between": "من {from} إلى {to}",
+          "from": "من {from} فما بعد",
+          "until": "{to} وما قبلها",
+          "any": "كل المواليد"
+        },
+        "calculator": {
+          "heading": "اعرف فئتك",
+          "label": "سنة الميلاد",
+          "placeholder": "مثلًا 2010",
+          "hint": "اكتب سنة ميلادك لنعرّفك بفئتك.",
+          "invalid": "اكتب سنة ميلاد من أربعة أرقام بين 1900 و{year}.",
+          "none": "هذه السنة لا تدخل في فئات الموسم الحالي. تواصل مع أقرب نادٍ لمعرفة التفاصيل.",
+          "resultIn": "فئتك في {season}",
+          "resultCurrent": "فئتك في الموسم الحالي",
+          "straddles": "تقع سنة ميلادك في فئتين، ويحدد تاريخ ميلادك الكامل أيهما فئتك:",
+          "findClub": "ابحث عن نادٍ يقبل هذه الفئة",
+          "privacy": "يتم الحساب على جهازك، ولا نسجّل أي بيانات."
+        }
+      },
+      "start": {
+        "heading": "{count, plural, one {خطوة واحدة وتكون على المضمار} two {خطوتان وتكون على المضمار} few {# خطوات وتكون على المضمار} many {# خطوة وتكون على المضمار} other {# خطوة وتكون على المضمار}}",
+        "description": "يتم التسجيل في الاتحاد عن طريق النادي، فلا حاجة إلى ملء أي استمارة هنا.",
+        "stepLabel": "الخطوة {number}",
+        "agesLink": "احسب فئتك",
+        "clubsLink": "ابحث عن نادٍ"
+      },
+      "clubs": {
+        "heading": "أندية ألعاب القوى في الإمارات"
+      },
+      "faq": {
+        "heading": "لديك سؤال؟",
+        "contact": "إن لم تجد إجابتك هنا، <link>تواصل معنا</link>."
+      }
+    }
+  }
+}

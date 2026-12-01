@@ -1961,7 +1961,10 @@
                 "committees",
                 "documents",
                 "publicEvents",
-                "seasons"
+                "seasons",
+                "ageCategorySets",
+                "disciplines",
+                "athleticsPage"
               ]
             }
           },
@@ -2871,6 +2874,285 @@
         ]
       }
     },
+    "/api/v1/age-category-sets": {
+      "post": {
+        "operationId": "AgeCategorySetsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgeCategorySetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      },
+      "get": {
+        "operationId": "AgeCategorySetsController_findAll_v1",
+        "parameters": [
+          {
+            "name": "seasonId",
+            "required": false,
+            "in": "query",
+            "description": "Only the set of this season (zero or one row).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/public/current": {
+      "get": {
+        "operationId": "AgeCategorySetsController_getPublicCurrent_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/editorial-state": {
+      "get": {
+        "operationId": "AgeCategorySetsController_editorialState_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditorialStateDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}": {
+      "patch": {
+        "operationId": "AgeCategorySetsController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAgeCategorySetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      },
+      "delete": {
+        "operationId": "AgeCategorySetsController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/publish": {
+      "post": {
+        "operationId": "AgeCategorySetsController_publish_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/submit": {
+      "post": {
+        "operationId": "AgeCategorySetsController_submit_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/publish-approved": {
+      "post": {
+        "operationId": "AgeCategorySetsController_publishApproved_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/restore": {
+      "post": {
+        "operationId": "AgeCategorySetsController_restore_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
+    "/api/v1/age-category-sets/{id}/unarchive": {
+      "post": {
+        "operationId": "AgeCategorySetsController_unarchive_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "age-category-sets"
+        ]
+      }
+    },
     "/api/v1/disciplines": {
       "post": {
         "operationId": "DisciplinesController_create_v1",
@@ -2897,6 +3179,67 @@
       "get": {
         "operationId": "DisciplinesController_findAll_v1",
         "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/public": {
+      "get": {
+        "operationId": "DisciplinesController_listPublic_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/public/{slug}": {
+      "get": {
+        "operationId": "DisciplinesController_getPublicBySlug_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/order": {
+      "put": {
+        "operationId": "DisciplinesController_setOrder_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -2982,6 +3325,358 @@
         ]
       }
     },
+    "/api/v1/disciplines/{id}/editorial-state": {
+      "get": {
+        "operationId": "DisciplinesController_editorialState_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditorialStateDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/visibility": {
+      "patch": {
+        "operationId": "DisciplinesController_setVisibility_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisciplineVisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/competitions": {
+      "post": {
+        "operationId": "DisciplinesController_addCompetition_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCompetitionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/competitions/order": {
+      "put": {
+        "operationId": "DisciplinesController_reorderCompetitions_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/competitions/{competitionId}": {
+      "patch": {
+        "operationId": "DisciplinesController_updateCompetition_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "competitionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCompetitionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      },
+      "delete": {
+        "operationId": "DisciplinesController_removeCompetition_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "competitionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/competitions/{competitionId}/visibility": {
+      "patch": {
+        "operationId": "DisciplinesController_setCompetitionVisibility_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "competitionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompetitionVisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/publish": {
+      "post": {
+        "operationId": "DisciplinesController_publish_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/submit": {
+      "post": {
+        "operationId": "DisciplinesController_submit_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/publish-approved": {
+      "post": {
+        "operationId": "DisciplinesController_publishApproved_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
+    "/api/v1/disciplines/{id}/restore": {
+      "post": {
+        "operationId": "DisciplinesController_restore_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "disciplines"
+        ]
+      }
+    },
     "/api/v1/disciplines/{id}/unarchive": {
       "post": {
         "operationId": "DisciplinesController_unarchive_v1",
@@ -3002,6 +3697,231 @@
         },
         "tags": [
           "disciplines"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/draft": {
+      "get": {
+        "operationId": "AthleticsPageController_getDraft_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      },
+      "patch": {
+        "operationId": "AthleticsPageController_saveDraft_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAthleticsPageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/public": {
+      "get": {
+        "operationId": "AthleticsPageController_getPublic_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/editorial-state": {
+      "get": {
+        "operationId": "AthleticsPageController_editorialState_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditorialStateDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/active": {
+      "patch": {
+        "operationId": "AthleticsPageController_setActive_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToggleActiveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/publish": {
+      "post": {
+        "operationId": "AthleticsPageController_publish_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/submit": {
+      "post": {
+        "operationId": "AthleticsPageController_submit_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/publish-approved": {
+      "post": {
+        "operationId": "AthleticsPageController_publishApproved_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
+        ]
+      }
+    },
+    "/api/v1/athletics-page/{id}/restore": {
+      "post": {
+        "operationId": "AthleticsPageController_restore_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreEditorialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "athletics-page"
         ]
       }
     },
@@ -12494,6 +13414,7 @@
             "enum": [
               "aboutFederationPage",
               "ageCategories",
+              "ageCategorySets",
               "albums",
               "albumsPage",
               "articles",
@@ -12505,6 +13426,7 @@
               "athleteProfiles",
               "athletes",
               "athletesPage",
+              "athleticsPage",
               "boardMembersPage",
               "clubTeams",
               "clubs",
@@ -12731,6 +13653,7 @@
             "enum": [
               "aboutFederationPage",
               "ageCategories",
+              "ageCategorySets",
               "albums",
               "albumsPage",
               "articles",
@@ -12742,6 +13665,7 @@
               "athleteProfiles",
               "athletes",
               "athletesPage",
+              "athleticsPage",
               "boardMembersPage",
               "clubTeams",
               "clubs",
@@ -13593,6 +14517,7 @@
             "enum": [
               "aboutFederationPage",
               "ageCategories",
+              "ageCategorySets",
               "albums",
               "albumsPage",
               "articles",
@@ -13604,6 +14529,7 @@
               "athleteProfiles",
               "athletes",
               "athletesPage",
+              "athleticsPage",
               "boardMembersPage",
               "clubTeams",
               "clubs",
@@ -13786,7 +14712,10 @@
               "documents",
               "contactMessages",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets",
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "isActive": {
@@ -13828,7 +14757,10 @@
               "documents",
               "contactMessages",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets",
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "isActive": {
@@ -13928,7 +14860,10 @@
               "committees",
               "documents",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets",
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "entityId": {
@@ -14057,7 +14992,10 @@
               "documents",
               "contactMessages",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets",
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "operation": {
@@ -14170,7 +15108,10 @@
               "documents",
               "contactMessages",
               "publicEvents",
-              "seasons"
+              "seasons",
+              "ageCategorySets",
+              "disciplines",
+              "athleticsPage"
             ]
           },
           "entityId": {
@@ -14404,6 +15345,453 @@
           }
         }
       },
+      "CreateAgeCategorySetDto": {
+        "type": "object",
+        "properties": {
+          "seasonId": {
+            "type": "string",
+            "description": "The season the new set belongs to. One live set per season."
+          },
+          "copyFromSeasonId": {
+            "type": "string",
+            "description": "Another season whose set (draft or published row, as it stands now) is copied: basis, reference date and rows, each row with a new id. Omit for an empty set."
+          }
+        },
+        "required": [
+          "seasonId"
+        ]
+      },
+      "PublishBlockerDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "pendingContent",
+              "missingRequired"
+            ],
+            "description": "`pendingContent` — the field still carries the awaiting-the-client marker. `missingRequired` — the field must hold a value before this type may be published and is empty."
+          },
+          "field": {
+            "type": "string",
+            "description": "Record path, e.g. `pullQuote.en` or `featuredImageId`."
+          }
+        },
+        "required": [
+          "kind",
+          "field"
+        ]
+      },
+      "WorkflowStepSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sequenceOrder": {
+            "type": "number",
+            "description": "Position in the chain; the panel sorts on this, not on insertion order."
+          },
+          "stepType": {
+            "type": "string",
+            "enum": [
+              "Sequential",
+              "Parallel"
+            ]
+          },
+          "requiredApprovals": {
+            "type": "number",
+            "description": "Approvals this step needs before the review moves on."
+          },
+          "approvals": {
+            "type": "number",
+            "description": "Distinct approvers so far in the current submission cycle."
+          },
+          "assignees": {
+            "description": "Who may decide this step. Always named individuals.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RevisionActorDto"
+            }
+          },
+          "isCurrent": {
+            "type": "boolean",
+            "description": "Whether the review is waiting on this step now."
+          }
+        },
+        "required": [
+          "id",
+          "sequenceOrder",
+          "stepType",
+          "requiredApprovals",
+          "approvals",
+          "assignees",
+          "isCurrent"
+        ]
+      },
+      "WorkflowSummaryDto": {
+        "type": "object",
+        "properties": {
+          "instanceId": {
+            "type": "string"
+          },
+          "definitionName": {
+            "nullable": true,
+            "description": "The definition governing this review.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "InProgress",
+              "Approved",
+              "Rejected",
+              "Returned"
+            ]
+          },
+          "steps": {
+            "description": "Every step in the order it runs — not only the current one, so an author can see who is still to come.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowStepSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "instanceId",
+          "definitionName",
+          "status",
+          "steps"
+        ]
+      },
+      "EditorialHistoryEntryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "Submitted",
+              "Resubmitted",
+              "Approved",
+              "Rejected",
+              "Returned",
+              "Delegated"
+            ]
+          },
+          "actor": {
+            "$ref": "#/components/schemas/RevisionActorDto"
+          },
+          "reason": {
+            "type": "object",
+            "nullable": true,
+            "description": "Mandatory upstream for Rejected and Returned; null where none was given."
+          },
+          "actionDate": {
+            "type": "string",
+            "description": "ISO date the action was taken."
+          },
+          "workflowStepId": {
+            "type": "string",
+            "description": "The step the action was taken on."
+          },
+          "returnedToStepId": {
+            "type": "object",
+            "nullable": true,
+            "description": "Populated only when the action is `Returned`."
+          },
+          "revisionRequested": {
+            "type": "boolean",
+            "description": "Meaningful only when the action is `Rejected`: true where the reviewer asked for changes, false where they refused the item. The engine behaves identically either way."
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "actor",
+          "reason",
+          "actionDate",
+          "workflowStepId",
+          "returnedToStepId",
+          "revisionRequested"
+        ]
+      },
+      "EditorialStateDto": {
+        "type": "object",
+        "properties": {
+          "publicationState": {
+            "type": "string",
+            "description": "Denormalized publication state of the record itself."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "workflow",
+              "direct",
+              "blocked"
+            ],
+            "description": "How this entity publishes, resolved from workflowPolicies. \"blocked\" means an administrator has not configured a usable policy — drafts still save, nothing publishes."
+          },
+          "blockedReason": {
+            "type": "object",
+            "nullable": true,
+            "description": "Why the mode is blocked; null otherwise."
+          },
+          "publishedAt": {
+            "type": "object",
+            "nullable": true,
+            "description": "ISO date of the current Live publication."
+          },
+          "publishedBy": {
+            "nullable": true,
+            "description": "Who put the current Live version on the site; null when nothing is live. Resolved here because the panel prints a name, and most editors may not call the users route to resolve one themselves.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RevisionActorDto"
+              }
+            ]
+          },
+          "workflowInstanceId": {
+            "type": "object",
+            "nullable": true
+          },
+          "workflowStatus": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "InProgress",
+              "Approved",
+              "Rejected",
+              "Returned"
+            ]
+          },
+          "currentStepId": {
+            "type": "object",
+            "nullable": true,
+            "description": "Id of the step awaiting a decision."
+          },
+          "canEdit": {
+            "type": "boolean",
+            "description": "Whether the caller may edit the draft right now."
+          },
+          "availableActions": {
+            "type": "array",
+            "description": "What this caller may do now, computed server-side.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "save",
+                "submit",
+                "resubmit",
+                "publish",
+                "publishApproved",
+                "approve",
+                "reject",
+                "return"
+              ]
+            }
+          },
+          "updatedAt": {
+            "type": "object",
+            "description": "The record's updatedAt, to send back as expectedUpdatedAt when publishing."
+          },
+          "publishBlockers": {
+            "description": "Everything standing between this draft and the public site. Publishing is refused while non-empty, and the dashboard renders it as a readiness list above the publish button rather than waiting to refuse the press.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublishBlockerDto"
+            }
+          },
+          "blockedByReadiness": {
+            "type": "array",
+            "description": "Actions this caller would be allowed if `publishBlockers` were empty, and is not allowed only because it is not. The dashboard draws these as disabled controls described by the readiness list, so a reader hears why they cannot publish rather than finding no button at all. Never overlaps `availableActions`, and never names an action the caller lacks the permission for — \"not ready yet\" and \"not yours to do\" are different answers and must not look alike.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "save",
+                "submit",
+                "resubmit",
+                "publish",
+                "publishApproved",
+                "approve",
+                "reject",
+                "return"
+              ]
+            }
+          },
+          "workflow": {
+            "nullable": true,
+            "description": "The review this record is in, with its steps; null when no review has been opened.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowSummaryDto"
+              }
+            ]
+          },
+          "history": {
+            "description": "Every decision taken on this record across all of its reviews, newest first. Capped at the most recent 100 — a bound no real review approaches, and one this description states rather than letting the panel truncate in silence.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EditorialHistoryEntryDto"
+            }
+          }
+        },
+        "required": [
+          "publicationState",
+          "mode",
+          "canEdit",
+          "availableActions",
+          "updatedAt",
+          "publishBlockers",
+          "blockedByReadiness",
+          "history"
+        ]
+      },
+      "AgeCategoryRowDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "An existing row id to keep. Omit for a new row."
+          },
+          "name": {
+            "description": "Bilingual name, e.g. { ar: \"تحت 16\", en: \"Under 16\" }.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "Short code competitions point at, e.g. \"U16\". Unique within the set, ignoring case."
+          },
+          "minAge": {
+            "type": "number",
+            "nullable": true,
+            "description": "Youngest completed age, inclusive (AgeAtDate)."
+          },
+          "maxAge": {
+            "type": "number",
+            "nullable": true,
+            "description": "Oldest completed age, inclusive (AgeAtDate)."
+          },
+          "bornFrom": {
+            "type": "string",
+            "nullable": true,
+            "example": "2011-01-01",
+            "description": "First birth date, inclusive (BirthDateRange)."
+          },
+          "bornTo": {
+            "type": "string",
+            "nullable": true,
+            "example": "2012-12-31",
+            "description": "Last birth date, inclusive (BirthDateRange)."
+          }
+        },
+        "required": [
+          "name",
+          "code"
+        ]
+      },
+      "UpdateAgeCategorySetDto": {
+        "type": "object",
+        "properties": {
+          "basis": {
+            "type": "string",
+            "enum": [
+              "AgeAtDate",
+              "BirthDateRange"
+            ]
+          },
+          "referenceDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-31",
+            "description": "The day completed ages are measured on. Required under AgeAtDate; may be null under BirthDateRange."
+          },
+          "categories": {
+            "description": "The rows, in printed order. Replaces the stored rows.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgeCategoryRowDto"
+            }
+          }
+        },
+        "required": [
+          "basis",
+          "referenceDate",
+          "categories"
+        ]
+      },
+      "PublishEditorialDto": {
+        "type": "object",
+        "properties": {
+          "expectedUpdatedAt": {
+            "type": "string",
+            "description": "The record's updatedAt as last read, ISO-8601. Publishing is refused if it has changed.",
+            "example": "2026-09-14T08:31:04.512Z"
+          }
+        },
+        "required": [
+          "expectedUpdatedAt"
+        ]
+      },
+      "RestoreEditorialDto": {
+        "type": "object",
+        "properties": {
+          "revisionId": {
+            "type": "string",
+            "description": "The revision to copy back over the draft. Publishes nothing."
+          }
+        },
+        "required": [
+          "revisionId"
+        ]
+      },
+      "DisciplineDescriptionDto": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "description": "English text.",
+            "maxLength": 180
+          },
+          "ar": {
+            "type": "string",
+            "description": "Arabic text.",
+            "maxLength": 180
+          }
+        },
+        "required": [
+          "en",
+          "ar"
+        ]
+      },
+      "PageSeoDto": {
+        "type": "object",
+        "properties": {
+          "metaTitle": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "metaDescription": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "ogImageId": {
+            "type": "string",
+            "description": "ref → mediaAssets, must be an image."
+          }
+        }
+      },
       "CreateDisciplineDto": {
         "type": "object",
         "properties": {
@@ -14420,11 +15808,22 @@
             "description": "Unique slug for the category detail page."
           },
           "coverImage": {
-            "type": "string",
-            "description": "Hero background image for the category detail page."
+            "type": "object",
+            "description": "Hero background image for the category detail page (mediaAssets, an image).",
+            "nullable": true
           },
           "description": {
-            "description": "Bilingual educational overview text.",
+            "description": "Bilingual short line for the discipline card, ≤ 180 characters per language.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DisciplineDescriptionDto"
+              }
+            ]
+          },
+          "about": {
+            "description": "The longer introduction printed above the competitions.",
+            "nullable": true,
+            "type": "object",
             "allOf": [
               {
                 "$ref": "#/components/schemas/LocalizedTextDto"
@@ -14433,19 +15832,43 @@
           },
           "isInternationallyCertified": {
             "type": "boolean",
-            "description": "Drives the \"internationally certified\" badge on the category page."
+            "description": "Drives the \"internationally certified\" badge. Defaults to false."
           },
           "iconKey": {
             "type": "string",
             "description": "Client-resolved icon token."
+          },
+          "seo": {
+            "nullable": true,
+            "description": "Meta title/description and the share image (`ogImageId`).",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageSeoDto"
+              }
+            ]
           }
         },
         "required": [
           "name",
           "slug",
           "description",
-          "isInternationallyCertified",
           "iconKey"
+        ]
+      },
+      "OrderDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "Every id of the list, each once, in the new order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ids"
         ]
       },
       "UpdateDisciplineDto": {
@@ -14464,11 +15887,22 @@
             "description": "Unique slug for the category detail page."
           },
           "coverImage": {
-            "type": "string",
-            "description": "Hero background image for the category detail page."
+            "type": "object",
+            "description": "Hero background image for the category detail page (mediaAssets, an image).",
+            "nullable": true
           },
           "description": {
-            "description": "Bilingual educational overview text.",
+            "description": "Bilingual short line for the discipline card, ≤ 180 characters per language.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DisciplineDescriptionDto"
+              }
+            ]
+          },
+          "about": {
+            "description": "The longer introduction printed above the competitions.",
+            "nullable": true,
+            "type": "object",
             "allOf": [
               {
                 "$ref": "#/components/schemas/LocalizedTextDto"
@@ -14477,13 +15911,400 @@
           },
           "isInternationallyCertified": {
             "type": "boolean",
-            "description": "Drives the \"internationally certified\" badge on the category page."
+            "description": "Drives the \"internationally certified\" badge. Defaults to false."
           },
           "iconKey": {
             "type": "string",
             "description": "Client-resolved icon token."
+          },
+          "seo": {
+            "nullable": true,
+            "description": "Meta title/description and the share image (`ogImageId`).",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageSeoDto"
+              }
+            ]
           }
         }
+      },
+      "DisciplineVisibilityDto": {
+        "type": "object",
+        "properties": {
+          "isVisible": {
+            "type": "boolean",
+            "description": "Shown on the site at all."
+          },
+          "isAvailableInClubs": {
+            "type": "boolean",
+            "description": "Practised in the country's clubs today; false shows the \"not currently available\" badge."
+          }
+        }
+      },
+      "CompetitionRecordDto": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "World",
+              "National"
+            ],
+            "description": "World (World Athletics) or National (UAE)."
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "Men",
+              "Women",
+              "Mixed"
+            ]
+          },
+          "mark": {
+            "type": "string",
+            "description": "The mark as printed, e.g. \"9.58\" or \"2:00:35\".",
+            "example": "9.58"
+          },
+          "athleteName": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "place": {
+            "nullable": true,
+            "description": "Where it was set.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "date": {
+            "type": "string",
+            "nullable": true,
+            "example": "2009-08-16",
+            "description": "YYYY-MM-DD."
+          },
+          "sourceUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Where the record is published, http(s) only."
+          }
+        },
+        "required": [
+          "scope",
+          "gender",
+          "mark",
+          "athleteName"
+        ]
+      },
+      "CreateCompetitionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Unique within the discipline; the anchor on the site.",
+            "example": "100m"
+          },
+          "name": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "measurement": {
+            "type": "string",
+            "enum": [
+              "Time",
+              "DistanceHeight",
+              "Points"
+            ]
+          },
+          "genders": {
+            "type": "array",
+            "description": "At least one, no repeats.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Men",
+                "Women",
+                "Mixed"
+              ]
+            }
+          },
+          "minAgeCategoryCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "The youngest age category's code. Must exist in the current season's age-category set (its stored draft).",
+            "example": "U16"
+          },
+          "description": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "rules": {
+            "description": "One entry per rule, in printed order. Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedTextDto"
+            }
+          },
+          "imageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "mediaAssets, an image."
+          },
+          "records": {
+            "description": "Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompetitionRecordDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "measurement",
+          "genders"
+        ]
+      },
+      "UpdateCompetitionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Unique within the discipline; the anchor on the site.",
+            "example": "100m"
+          },
+          "name": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "measurement": {
+            "type": "string",
+            "enum": [
+              "Time",
+              "DistanceHeight",
+              "Points"
+            ]
+          },
+          "genders": {
+            "type": "array",
+            "description": "At least one, no repeats.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Men",
+                "Women",
+                "Mixed"
+              ]
+            }
+          },
+          "minAgeCategoryCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "The youngest age category's code. Must exist in the current season's age-category set (its stored draft).",
+            "example": "U16"
+          },
+          "description": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "rules": {
+            "description": "One entry per rule, in printed order. Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedTextDto"
+            }
+          },
+          "imageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "mediaAssets, an image."
+          },
+          "records": {
+            "description": "Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompetitionRecordDto"
+            }
+          }
+        }
+      },
+      "CompetitionVisibilityDto": {
+        "type": "object",
+        "properties": {
+          "isVisible": {
+            "type": "boolean",
+            "description": "false takes the competition off the site without touching the published content."
+          }
+        },
+        "required": [
+          "isVisible"
+        ]
+      },
+      "AthleticsHeroDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "description": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "imageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "mediaAssets, an image."
+          }
+        },
+        "required": [
+          "title",
+          "description"
+        ]
+      },
+      "AthleticsWhatIsDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "body": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "imageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "mediaAssets, an image. Printed under the text."
+          },
+          "foundingYear": {
+            "type": "number",
+            "description": "Omitted keeps the stored year (1974 on a first save).",
+            "example": 1974
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      },
+      "AthleticsStartStepDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "body": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      },
+      "AthleticsFaqItemDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "An existing item id to keep. Omit for a new item."
+          },
+          "question": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          },
+          "answer": {
+            "$ref": "#/components/schemas/LocalizedTextDto"
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ]
+      },
+      "UpdateAthleticsPageDto": {
+        "type": "object",
+        "properties": {
+          "hero": {
+            "$ref": "#/components/schemas/AthleticsHeroDto"
+          },
+          "whatIs": {
+            "$ref": "#/components/schemas/AthleticsWhatIsDto"
+          },
+          "startSteps": {
+            "description": "Exactly 3, in order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AthleticsStartStepDto"
+            }
+          },
+          "faq": {
+            "description": "In printed order. Replaces the stored list.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AthleticsFaqItemDto"
+            }
+          },
+          "sectionOrder": {
+            "type": "array",
+            "description": "Every section key once, in printed order. The hero is not a key.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "whatIs",
+                "disciplines",
+                "ages",
+                "start",
+                "clubs",
+                "faq"
+              ]
+            }
+          },
+          "hiddenSections": {
+            "type": "array",
+            "description": "The sections switched off. The hero is not a key.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "whatIs",
+                "disciplines",
+                "ages",
+                "start",
+                "clubs",
+                "faq"
+              ]
+            }
+          },
+          "seo": {
+            "nullable": true,
+            "description": "null clears all three fields.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageSeoDto"
+              }
+            ]
+          }
+        }
+      },
+      "ToggleActiveDto": {
+        "type": "object",
+        "properties": {
+          "isActive": {
+            "type": "boolean",
+            "description": "True serves the page; false shows visitors the \"in preparation\" page at the same URL."
+          }
+        },
+        "required": [
+          "isActive"
+        ]
       },
       "CreateVenueDto": {
         "type": "object",
@@ -16618,21 +18439,6 @@
           "date"
         ]
       },
-      "PageSeoDto": {
-        "type": "object",
-        "properties": {
-          "metaTitle": {
-            "$ref": "#/components/schemas/LocalizedTextDto"
-          },
-          "metaDescription": {
-            "$ref": "#/components/schemas/LocalizedTextDto"
-          },
-          "ogImageId": {
-            "type": "string",
-            "description": "ref → mediaAssets, must be an image."
-          }
-        }
-      },
       "CreateSeasonDto": {
         "type": "object",
         "properties": {
@@ -18586,301 +20392,6 @@
           "publishedAt"
         ]
       },
-      "PublishBlockerDto": {
-        "type": "object",
-        "properties": {
-          "kind": {
-            "type": "string",
-            "enum": [
-              "pendingContent",
-              "missingRequired"
-            ],
-            "description": "`pendingContent` — the field still carries the awaiting-the-client marker. `missingRequired` — the field must hold a value before this type may be published and is empty."
-          },
-          "field": {
-            "type": "string",
-            "description": "Record path, e.g. `pullQuote.en` or `featuredImageId`."
-          }
-        },
-        "required": [
-          "kind",
-          "field"
-        ]
-      },
-      "WorkflowStepSummaryDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "sequenceOrder": {
-            "type": "number",
-            "description": "Position in the chain; the panel sorts on this, not on insertion order."
-          },
-          "stepType": {
-            "type": "string",
-            "enum": [
-              "Sequential",
-              "Parallel"
-            ]
-          },
-          "requiredApprovals": {
-            "type": "number",
-            "description": "Approvals this step needs before the review moves on."
-          },
-          "approvals": {
-            "type": "number",
-            "description": "Distinct approvers so far in the current submission cycle."
-          },
-          "assignees": {
-            "description": "Who may decide this step. Always named individuals.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RevisionActorDto"
-            }
-          },
-          "isCurrent": {
-            "type": "boolean",
-            "description": "Whether the review is waiting on this step now."
-          }
-        },
-        "required": [
-          "id",
-          "sequenceOrder",
-          "stepType",
-          "requiredApprovals",
-          "approvals",
-          "assignees",
-          "isCurrent"
-        ]
-      },
-      "WorkflowSummaryDto": {
-        "type": "object",
-        "properties": {
-          "instanceId": {
-            "type": "string"
-          },
-          "definitionName": {
-            "nullable": true,
-            "description": "The definition governing this review.",
-            "type": "object",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LocalizedTextDto"
-              }
-            ]
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "InProgress",
-              "Approved",
-              "Rejected",
-              "Returned"
-            ]
-          },
-          "steps": {
-            "description": "Every step in the order it runs — not only the current one, so an author can see who is still to come.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WorkflowStepSummaryDto"
-            }
-          }
-        },
-        "required": [
-          "instanceId",
-          "definitionName",
-          "status",
-          "steps"
-        ]
-      },
-      "EditorialHistoryEntryDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "action": {
-            "type": "string",
-            "enum": [
-              "Submitted",
-              "Resubmitted",
-              "Approved",
-              "Rejected",
-              "Returned",
-              "Delegated"
-            ]
-          },
-          "actor": {
-            "$ref": "#/components/schemas/RevisionActorDto"
-          },
-          "reason": {
-            "type": "object",
-            "nullable": true,
-            "description": "Mandatory upstream for Rejected and Returned; null where none was given."
-          },
-          "actionDate": {
-            "type": "string",
-            "description": "ISO date the action was taken."
-          },
-          "workflowStepId": {
-            "type": "string",
-            "description": "The step the action was taken on."
-          },
-          "returnedToStepId": {
-            "type": "object",
-            "nullable": true,
-            "description": "Populated only when the action is `Returned`."
-          },
-          "revisionRequested": {
-            "type": "boolean",
-            "description": "Meaningful only when the action is `Rejected`: true where the reviewer asked for changes, false where they refused the item. The engine behaves identically either way."
-          }
-        },
-        "required": [
-          "id",
-          "action",
-          "actor",
-          "reason",
-          "actionDate",
-          "workflowStepId",
-          "returnedToStepId",
-          "revisionRequested"
-        ]
-      },
-      "EditorialStateDto": {
-        "type": "object",
-        "properties": {
-          "publicationState": {
-            "type": "string",
-            "description": "Denormalized publication state of the record itself."
-          },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "workflow",
-              "direct",
-              "blocked"
-            ],
-            "description": "How this entity publishes, resolved from workflowPolicies. \"blocked\" means an administrator has not configured a usable policy — drafts still save, nothing publishes."
-          },
-          "blockedReason": {
-            "type": "object",
-            "nullable": true,
-            "description": "Why the mode is blocked; null otherwise."
-          },
-          "publishedAt": {
-            "type": "object",
-            "nullable": true,
-            "description": "ISO date of the current Live publication."
-          },
-          "publishedBy": {
-            "nullable": true,
-            "description": "Who put the current Live version on the site; null when nothing is live. Resolved here because the panel prints a name, and most editors may not call the users route to resolve one themselves.",
-            "type": "object",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RevisionActorDto"
-              }
-            ]
-          },
-          "workflowInstanceId": {
-            "type": "object",
-            "nullable": true
-          },
-          "workflowStatus": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "InProgress",
-              "Approved",
-              "Rejected",
-              "Returned"
-            ]
-          },
-          "currentStepId": {
-            "type": "object",
-            "nullable": true,
-            "description": "Id of the step awaiting a decision."
-          },
-          "canEdit": {
-            "type": "boolean",
-            "description": "Whether the caller may edit the draft right now."
-          },
-          "availableActions": {
-            "type": "array",
-            "description": "What this caller may do now, computed server-side.",
-            "items": {
-              "type": "string",
-              "enum": [
-                "save",
-                "submit",
-                "resubmit",
-                "publish",
-                "publishApproved",
-                "approve",
-                "reject",
-                "return"
-              ]
-            }
-          },
-          "updatedAt": {
-            "type": "object",
-            "description": "The record's updatedAt, to send back as expectedUpdatedAt when publishing."
-          },
-          "publishBlockers": {
-            "description": "Everything standing between this draft and the public site. Publishing is refused while non-empty, and the dashboard renders it as a readiness list above the publish button rather than waiting to refuse the press.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PublishBlockerDto"
-            }
-          },
-          "blockedByReadiness": {
-            "type": "array",
-            "description": "Actions this caller would be allowed if `publishBlockers` were empty, and is not allowed only because it is not. The dashboard draws these as disabled controls described by the readiness list, so a reader hears why they cannot publish rather than finding no button at all. Never overlaps `availableActions`, and never names an action the caller lacks the permission for — \"not ready yet\" and \"not yours to do\" are different answers and must not look alike.",
-            "items": {
-              "type": "string",
-              "enum": [
-                "save",
-                "submit",
-                "resubmit",
-                "publish",
-                "publishApproved",
-                "approve",
-                "reject",
-                "return"
-              ]
-            }
-          },
-          "workflow": {
-            "nullable": true,
-            "description": "The review this record is in, with its steps; null when no review has been opened.",
-            "type": "object",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WorkflowSummaryDto"
-              }
-            ]
-          },
-          "history": {
-            "description": "Every decision taken on this record across all of its reviews, newest first. Capped at the most recent 100 — a bound no real review approaches, and one this description states rather than letting the panel truncate in silence.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EditorialHistoryEntryDto"
-            }
-          }
-        },
-        "required": [
-          "publicationState",
-          "mode",
-          "canEdit",
-          "availableActions",
-          "updatedAt",
-          "publishBlockers",
-          "blockedByReadiness",
-          "history"
-        ]
-      },
       "UpdateVisionMissionPageDto": {
         "type": "object",
         "properties": {
@@ -18970,43 +20481,6 @@
             ]
           }
         }
-      },
-      "PublishEditorialDto": {
-        "type": "object",
-        "properties": {
-          "expectedUpdatedAt": {
-            "type": "string",
-            "description": "The record's updatedAt as last read, ISO-8601. Publishing is refused if it has changed.",
-            "example": "2026-09-14T08:31:04.512Z"
-          }
-        },
-        "required": [
-          "expectedUpdatedAt"
-        ]
-      },
-      "ToggleActiveDto": {
-        "type": "object",
-        "properties": {
-          "isActive": {
-            "type": "boolean",
-            "description": "True serves the page; false shows visitors the \"in preparation\" page at the same URL."
-          }
-        },
-        "required": [
-          "isActive"
-        ]
-      },
-      "RestoreEditorialDto": {
-        "type": "object",
-        "properties": {
-          "revisionId": {
-            "type": "string",
-            "description": "The revision to copy back over the draft. Publishes nothing."
-          }
-        },
-        "required": [
-          "revisionId"
-        ]
       },
       "PlanPhaseDto": {
         "type": "object",

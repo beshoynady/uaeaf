@@ -161,6 +161,16 @@ jobs:
       - name: Install
         working-directory: .
         run: npm ci
+      # The dashboard type-checks and tests two specs that import API sources
+      # (permission-matrix.spec.ts, navigation.spec.ts), and those import
+      # mongoose and @nestjs/mongoose. api/ is not a workspace, so the root
+      # npm ci leaves them unresolvable (TS2307). No mongod is started here.
+      - name: Install the API dependencies the dashboard type-checks against
+        if: ${{ matrix.app == 'dashboard' }}
+        working-directory: api
+        env:
+          MONGOMS_DISABLE_POSTINSTALL: '1'
+        run: npm ci
       # The apps import the generated token CSS, and packages/design-tokens/build/
       # is not committed. The package has no tsconfig of its own: its TypeScript
       # (testing/) is type-checked through web, which imports it.

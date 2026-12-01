@@ -17,6 +17,7 @@
 export const PERMISSION_RESOURCES = [
   'aboutFederationPage',
   'ageCategories',
+  'ageCategorySets',
   'albums',
   'albumsPage',
   'articles',
@@ -28,6 +29,7 @@ export const PERMISSION_RESOURCES = [
   'athleteProfiles',
   'athletes',
   'athletesPage',
+  'athleticsPage',
   'boardMembersPage',
   'clubTeams',
   'clubs',

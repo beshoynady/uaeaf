@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { disciplineRoute, fetchDisciplines } from "@/lib/athletics/athletics-data";
 import { PUBLIC_PAGES } from "@/lib/pages/public-pages";
 import { isIndexable } from "@/lib/pages/indexability";
 import { absoluteUrl } from "@/lib/seo/metadata";
@@ -20,29 +21,41 @@ import { routing } from "@/i18n/routing";
  *    When a second public read appears (articles, clubs, results), it gets
  *    its own file via `generateSitemaps` rather than being appended here.
  *
+ * The discipline pages are the one exception so far, and a small one: at
+ * most seven, each a part of `/athletics`. `GET /disciplines/public` answers
+ * only visible disciplines with something Live, which is exactly the set of
+ * slugs whose page answers (a hidden or unpublished one is a 404) and whose
+ * head says `index`, so no listed address is withheld.
+ *
  * Each entry carries its language alternates, which is §10's requirement
  * expressed in the sitemap as well as in the page head — Google reads both,
  * and a disagreement between them is worse than either alone.
  */
 export const revalidate = 3600;
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+/** One route in every locale, each entry naming the others. */
+const entriesFor = (route: string): MetadataRoute.Sitemap =>
+  routing.locales.map((locale) => ({
+    url: absoluteUrl(locale, route),
+    alternates: {
+      languages: Object.fromEntries(routing.locales.map((other) => [other, absoluteUrl(other, route)])),
+    },
+  }));
+
+const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const page of PUBLIC_PAGES) {
     if (!(await isIndexable(page))) continue;
-
-    for (const locale of routing.locales) {
-      entries.push({
-        url: absoluteUrl(locale, page.route),
-        alternates: {
-          languages: Object.fromEntries(
-            routing.locales.map((other) => [other, absoluteUrl(other, page.route)]),
-          ),
-        },
-      });
-    }
+    entries.push(...entriesFor(page.route));
   }
 
+  // Every discipline page the API serves: each is `index` in its own head
+  // whenever it answers at all, so the two agree.
+  const disciplines = (await fetchDisciplines()) ?? [];
+  for (const discipline of disciplines) entries.push(...entriesFor(disciplineRoute(discipline.slug)));
+
   return entries;
-}
+};
+
+export default sitemap;

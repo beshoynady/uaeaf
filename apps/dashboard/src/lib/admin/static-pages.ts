@@ -5,13 +5,16 @@ import { isMongoId } from "./request-shapes";
  * The singleton content pages, held as data.
  *
  * Each of these is one row the API upserts with a `PUT` — no list, no
- * versions, no publication state. Ten of them carry exactly a hero title, a
- * hero subtitle and an optional image; writing that form out ten times would
- * be ten places for a field name to be misspelled in a way nothing catches
+ * versions, no publication state. Nine of them carry exactly a hero title, a
+ * hero subtitle and an optional image; writing that form out nine times would
+ * be nine places for a field name to be misspelled in a way nothing catches
  * until an editor's text silently fails to save.
  *
  * Deliberately NOT in this list:
  *
+ * - `disciplinesPage`. `/disciplines` redirects to `/athletics#disciplines`,
+ *   whose page is edited at `/athletics/content` (plan P11), so its hero would
+ *   be text no visitor ever sees.
  * - `siteSettings`. It shares the `GET`/`PUT` shape and nothing else: it is
  *   maintenance mode, analytics ids, session timeouts and pointers to legal
  *   pages. Filing platform configuration under "pages" because the HTTP verb
@@ -70,7 +73,6 @@ export const STATIC_PAGES: readonly StaticPage[] = [
   heroPage("athletes", "athletesPage"),
   heroPage("clubs", "clubsPage"),
   heroPage("coaches", "coachesPage"),
-  heroPage("disciplines", "disciplinesPage"),
   heroPage("records", "recordsPage"),
   heroPage("results-rankings", "resultsRankingsPage"),
   heroPage("albums", "albumsPage"),

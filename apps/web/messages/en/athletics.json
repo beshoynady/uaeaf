@@ -1,0 +1,137 @@
+{
+  "Athletics": {
+    "availability": {
+      "unavailable": "Not available yet"
+    },
+    "measurement": {
+      "Time": "Time",
+      "DistanceHeight": "Distance / height",
+      "Points": "Points"
+    },
+    "gender": {
+      "Men": "Men",
+      "Women": "Women",
+      "Mixed": "Mixed"
+    },
+    "discipline": {
+      "competitionCount": "{count, plural, =0 {No events} one {One event} other {# events}}",
+      "measurementSummary": "Measured by: {value}",
+      "switcherLabel": "Disciplines",
+      "onThisPage": "On this page",
+      "aboutHeading": "About {name}",
+      "competitionsHeading": "{count, plural, =0 {{name} events} one {One event in {name}} other {# events in {name}}}",
+      "competitionsEmptyTitle": "This discipline's events have not been published yet",
+      "competitionsEmptyDescription": "Events appear here as soon as they are published.",
+      "pagerLabel": "Other disciplines",
+      "previous": "Previous discipline",
+      "next": "Next discipline"
+    },
+    "competition": {
+      "ageFrom": "Age groups: <ltr>{code}</ltr> and above",
+      "rulesHeading": "The rules in brief"
+    },
+    "records": {
+      "label": "Records in {name}",
+      "scope": {
+        "World": "World record",
+        "National": "Emirati record"
+      },
+      "source": "Source",
+      "sourceContext": "({scope}, {gender})",
+      "separator": ", "
+    },
+    "clubs": {
+      "heading": "Nearest clubs",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "website": "Website",
+      "directions": "Directions",
+      "separator": ", ",
+      "km": "{value} km",
+      "emirate": "Emirate",
+      "allEmirates": "All emirates",
+      "discipline": "Discipline",
+      "allDisciplines": "All disciplines",
+      "ageCategory": "Age category",
+      "allCategories": "All categories",
+      "useLocation": "Use my location",
+      "locating": "Finding your location…",
+      "located": "Sorted by distance from you.",
+      "denied": "Location access was not allowed, so the list keeps its order.",
+      "unavailable": "Your location could not be found, so the list keeps its order.",
+      "count": "{count, plural, =0 {No clubs} one {1 club} other {# clubs}}",
+      "noMatch": "No clubs match this choice. Try another emirate, discipline or category.",
+      "privacy": "Your location is used only on this device to sort the clubs. It is not stored or sent."
+    },
+    "hub": {
+      "sectionsNav": "On this page",
+      "seoDescription": "Athletics in the UAE: its disciplines and events, this season's age categories, and how to start.",
+      "anchors": {
+        "whatIs": "What is it",
+        "disciplines": "Disciplines and events",
+        "ages": "Age categories",
+        "start": "Get started",
+        "clubs": "Nearest club",
+        "faq": "FAQ"
+      },
+      "whatIs": {
+        "disciplines": "{count, plural, one {main discipline} other {main disciplines}}",
+        "competitions": "{count, plural, one {event} other {events}}",
+        "founded": "Federation founded"
+      },
+      "disciplines": {
+        "heading": "Disciplines and events",
+        "description": "Choose a discipline and explore its events.",
+        "tabsLabel": "Disciplines",
+        "fullPage": "Full {name} page",
+        "competitionsOf": "{name} events",
+        "noCompetitions": "No events have been published for this discipline yet.",
+        "rulesLead": "The rules in brief:",
+        "competitionDetails": "{name} in detail"
+      },
+      "ages": {
+        "heading": "{season} categories",
+        "headingCurrent": "This season's categories",
+        "description": "Your category is set by your year of birth, as the federation has defined it for the current season.",
+        "columns": {
+          "name": "Category",
+          "code": "Code",
+          "born": "Born"
+        },
+        "born": {
+          "between": "{from} to {to}",
+          "from": "{from} or later",
+          "until": "{to} or earlier",
+          "any": "Any year"
+        },
+        "calculator": {
+          "heading": "Find your category",
+          "label": "Year of birth",
+          "placeholder": "e.g. 2010",
+          "hint": "Enter your year of birth to see your category.",
+          "invalid": "Enter a four-digit year of birth between 1900 and {year}.",
+          "none": "This year is not in the current season's categories. Contact your nearest club for details.",
+          "resultIn": "Your category in {season}",
+          "resultCurrent": "Your category this season",
+          "straddles": "Your year of birth falls in two categories; your full date of birth decides which:",
+          "findClub": "Find a club that takes this category",
+          "privacy": "This is worked out on your device. We record no data."
+        }
+      },
+      "start": {
+        "heading": "{count, plural, one {One step to the track} other {# steps to the track}}",
+        "description": "Registration with the federation goes through your club, so there is no form to fill in here.",
+        "stepLabel": "Step {number}",
+        "agesLink": "Find your category",
+        "clubsLink": "Find a club"
+      },
+      "clubs": {
+        "heading": "Athletics clubs in the UAE"
+      },
+      "faq": {
+        "heading": "Have a question?",
+        "contact": "If you cannot find your answer here, <link>contact us</link>."
+      }
+    }
+  }
+}

@@ -321,6 +321,22 @@ export const PUBLIC_PAGES: readonly PublicPage[] = [
     schemaType: "CollectionPage",
     listEndpoint: "/seasons/public",
   },
+  {
+    // The athletics hub (plan Task 10). Moved here from `PREPARING_PAGES` the
+    // day its full page was built, under the same route, so no link changed.
+    // Its read answers `{ isActive: false }` while switched off and `null`
+    // while on with nothing Live; the route draws the in-preparation screen
+    // for both and `isIndexable` holds both out of the index and the sitemap.
+    key: "athletics",
+    route: "/athletics",
+    apiPath: "/athletics-page/public",
+    messageKey: "athletics",
+    register: "neutral",
+    registerBasis:
+      "Carried over unchanged from this page's PREPARING_PAGES entry: reference content explaining the sport, nearest documented personality is Chapter 3 §3.34.2 Quiet/Institutional, 'Typography-led, minimal color'. The hero is the black identity ground (plan §2 item 10).",
+    schemaType: null,
+    listEndpoint: "/disciplines/public",
+  },
 ];
 
 export const findPublicPage = (key: string): PublicPage | undefined =>
@@ -373,14 +389,6 @@ export const PREPARING_PAGES: readonly PreparingPage[] = [
     register: "red",
     registerBasis:
       "Guide §4.3 onward — every local championship garment is red; the basis records and results-rankings take.",
-  },
-  {
-    key: "athletics",
-    route: "/athletics",
-    titleKey: "Nav.discoverAthletics",
-    register: "neutral",
-    registerBasis:
-      "Precedent: /disciplines carries the same basis — reference content explaining the sport, nearest documented personality is Chapter 3 §3.34.2 Quiet/Institutional, 'Typography-led, minimal color'.",
   },
   {
     key: "national-teams",

@@ -56,6 +56,17 @@ export const PUBLISH_REQUIREMENTS: Record<PublicationEntityType, readonly string
   // stay optional — their absence changes the page's density, not its
   // structure.
   seasons: ['bannerId'],
+  // A set with no rows publishes an empty section; the public page hides the
+  // section rather than draw one with nothing in it, so publishing it is never
+  // what the editor meant.
+  ageCategorySets: ['categories'],
+  // Nothing beyond what the schema requires: a discipline with no cover or no
+  // competitions yet is a short page, not a broken one.
+  disciplines: [],
+  // The hero and the "what is athletics" block carry the page's top half;
+  // published without either, the page opens on an empty frame. The steps,
+  // the FAQ and the SEO fields change its length, not its structure.
+  athleticsPage: ['hero', 'whatIs'],
 };
 
 /**
@@ -193,6 +204,19 @@ export const REVISION_READ_FIELDS: Record<PublicationEntityType, readonly string
     'documentIds',
     'seo',
   ],
+  // `publicationState`, `publishDate` and `publishedBy` are deliberately
+  // absent, for the reason `seasons` gives above.
+  ageCategorySets: ['seasonId', 'basis', 'referenceDate', 'categories'],
+  // The operational switches (`isVisible`, `isAvailableInClubs`,
+  // `displayOrder`, `hiddenCompetitionIds`) are deliberately absent: they are
+  // `select: false` and never frozen into a version. `publicationState`,
+  // `publishDate` and `publishedBy` are absent for the reason `seasons` gives.
+  disciplines: ['name', 'slug', 'coverImage', 'description', 'about', 'isInternationallyCertified', 'iconKey', 'seo', 'competitions'],
+  // `sectionOrder` and `hiddenSections` are content here, as `hiddenSections`
+  // is on the About page: a reader comparing two versions needs to see that a
+  // section was hidden or moved. `isActive` is absent for the About page's
+  // reason: the schema keeps it out of every snapshot.
+  athleticsPage: ['hero', 'whatIs', 'startSteps', 'faq', 'sectionOrder', 'hiddenSections', 'seo'],
 };
 
 /**
@@ -202,10 +226,10 @@ export const REVISION_READ_FIELDS: Record<PublicationEntityType, readonly string
  * back without it rather than with a null that looks like a deliberate
  * clearing.
  */
-export function projectRevisionContent(
+export const projectRevisionContent = (
   entityType: PublicationEntityType,
   snapshot: Record<string, unknown>,
-): Record<string, unknown> {
+): Record<string, unknown> => {
   const allowed = REVISION_READ_FIELDS[entityType];
   return Object.fromEntries(allowed.filter((field) => field in snapshot).map((field) => [field, snapshot[field]]));
-}
+};

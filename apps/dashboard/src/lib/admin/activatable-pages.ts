@@ -47,7 +47,8 @@ export const ACTIVATABLE_PAGES: readonly ActivatablePage[] = [
   { entity: "athletesPage", apiPath: "/athletes-page", shape: "singleton" },
   { entity: "clubsPage", apiPath: "/clubs-page", shape: "singleton" },
   { entity: "coachesPage", apiPath: "/coaches-page", shape: "singleton" },
-  { entity: "disciplinesPage", apiPath: "/disciplines-page", shape: "singleton" },
+  // No `disciplinesPage`: `/disciplines` now redirects to
+  // `/athletics#disciplines`, so its switch would govern nothing (plan P11).
   { entity: "recordsPage", apiPath: "/records-page", shape: "singleton" },
   { entity: "resultsRankingsPage", apiPath: "/results-rankings-page", shape: "singleton" },
   { entity: "albumsPage", apiPath: "/albums-page", shape: "singleton" },
@@ -59,12 +60,13 @@ export const ACTIVATABLE_PAGES: readonly ActivatablePage[] = [
   { entity: "visionMissionPage", apiPath: "/vision-mission-page", shape: "byId" },
   { entity: "strategicPlansPage", apiPath: "/strategic-plans-page", shape: "byId" },
   { entity: "aboutFederationPage", apiPath: "/about-federation-page", shape: "byId" },
+  { entity: "athleticsPage", apiPath: "/athletics-page", shape: "byId" },
 ];
 
 export const findActivatablePage = (entity: string): ActivatablePage | undefined =>
   ACTIVATABLE_PAGES.find((page) => page.entity === entity);
 
-/** The twelve hero pages, keyed by the `resourceType` the `/pages` workbench
+/** The eleven hero pages, keyed by the `resourceType` the `/pages` workbench
  *  already uses — so that screen can look a page's switch up by the key it
  *  holds rather than mapping between two vocabularies. */
 export const isSingletonPage = (entity: string): boolean =>

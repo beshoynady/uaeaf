@@ -49,9 +49,9 @@ describe("a switched-off page", () => {
   }
 
   it("is absent from the sitemap", async () => {
-    // Everything switched off: the sitemap must be empty rather than listing
-    // URLs whose pages carry `noindex`.
-    fetchPublic.mockResolvedValue({ isActive: false });
+    // All switched off, so the sitemap is empty rather than listing noindex URLs.
+    // The discipline list is a list, so it answers [].
+    fetchPublic.mockImplementation(async (path: string) => (path === "/disciplines/public" ? [] : { isActive: false }));
 
     await expect(sitemap()).resolves.toEqual([]);
   });

@@ -207,9 +207,9 @@ beforeEach(async () => {
 
 // --- Building blocks -------------------------------------------------------
 
-async function storeMessage(
+const storeMessage = async (
   overrides: Record<string, unknown> = {},
-): Promise<{ id: string; appointmentId: string }> {
+): Promise<{ id: string; appointmentId: string }> => {
   const appointment = await appointmentModel.create({
     personId: new Types.ObjectId(),
     positionId: new Types.ObjectId(presidentPositionId),
@@ -237,25 +237,24 @@ async function storeMessage(
   });
 
   return { id: String(message._id), appointmentId: String(appointment._id) };
-}
+};
 
 /** `updatedAt` as the editor would have read it, for the concurrency check. */
-async function currentUpdatedAt(id: string): Promise<string> {
+const currentUpdatedAt = async (id: string): Promise<string> => {
   const record = (await messageModel.findById(id).lean()) as unknown as { updatedAt: Date };
   return record.updatedAt.toISOString();
-}
+};
 
 /** Not `async`: the supertest chain must be returned as-is so callers can
  *  `.expect()` on it. Wrapping it in a promise silently detaches the request
  *  from the test, and it then lands during whichever test is running next. */
-function setPolicy(input: { workflowRequired: boolean; workflowDefinitionId?: string }) {
-  return put('publisher', '/workflow-policies/presidentMessagePage/Edit', {
+const setPolicy = (input: { workflowRequired: boolean; workflowDefinitionId?: string }) =>
+  put('publisher', '/workflow-policies/presidentMessagePage/Edit', {
     workflowRequired: input.workflowRequired,
     workflowDefinitionId: input.workflowDefinitionId ?? null,
   });
-}
 
-async function defineOneStepWorkflow(): Promise<string> {
+const defineOneStepWorkflow = async (): Promise<string> => {
   const definition = await post('publisher', '/workflow-definitions', {
     name: { en: 'President message review', ar: 'مراجعة كلمة الرئيس' },
     entityType: 'presidentMessagePage',
@@ -268,11 +267,11 @@ async function defineOneStepWorkflow(): Promise<string> {
     requiredApprovals: 1,
   }).expect(201);
   return definition.body._id as string;
-}
+};
 
 /** Two steps, the second needing two approvers — the shape that makes the
  *  panel's step order and its "n of m" progress observable at all. */
-async function defineTwoStepWorkflow(): Promise<string> {
+const defineTwoStepWorkflow = async (): Promise<string> => {
   const definition = await post('publisher', '/workflow-definitions', {
     name: { en: 'Two step review', ar: 'مراجعة بخطوتين' },
     entityType: 'presidentMessagePage',
@@ -294,14 +293,13 @@ async function defineTwoStepWorkflow(): Promise<string> {
     requiredApprovals: 1,
   }).expect(201);
   return definition.body._id as string;
-}
+};
 
 // --- The update route ------------------------------------------------------
 
 /** Fields the request never mentioned, before and after the save. */
-async function storedFields(id: string): Promise<Record<string, unknown>> {
-  return (await messageModel.findById(id).lean()) as unknown as Record<string, unknown>;
-}
+const storedFields = async (id: string): Promise<Record<string, unknown>> =>
+  (await messageModel.findById(id).lean()) as unknown as Record<string, unknown>;
 
 describe('PATCH /president-message-page/:id', () => {
   it('saves only the fields the request carried', async () => {
@@ -473,7 +471,42 @@ describe('POST /president-message-page/:id/publish', () => {
     expect(response.body.code).toBe('workflowRequired');
   });
 
-  it('refuses with publishingPolicyMissing when no policy exists — it never falls back to publishing', async () => {
+  // decision-log #44, #45: no policy means publish on the Publish grant alone.
+  // `editor` lacks Publish, `publisher` holds it.
+  it.each([
+    ['publisher', 201],
+    ['editor', 403],
+  ] as const)('under no policy, %s publishing gets %i', async (role, status) => {
+    const { id } = await storeMessage();
+
+    await post(role, `/president-message-page/${id}/publish`, {
+      expectedUpdatedAt: await currentUpdatedAt(id),
+    }).expect(status);
+  });
+
+  // decision-log #45: a policy that exists but cannot be used still refuses.
+  it('refuses with publishingPolicyMissing when the policy names a missing workflow', async () => {
+    await policyModel.create({
+      entityType: 'presidentMessagePage',
+      operation: 'Edit',
+      workflowRequired: true,
+      workflowDefinitionId: new Types.ObjectId(),
+    });
+    const { id } = await storeMessage();
+
+    const response = await post('publisher', `/president-message-page/${id}/publish`, {
+      expectedUpdatedAt: await currentUpdatedAt(id),
+    }).expect(409);
+
+    expect(response.body.code).toBe('publishingPolicyMissing');
+  });
+
+  it('refuses with publishingPolicyMissing when the policy names an inactive workflow', async () => {
+    const definitionId = await defineOneStepWorkflow();
+    await setPolicy({ workflowRequired: true, workflowDefinitionId: definitionId }).expect(200);
+    await policyModel.db
+      .collection('workflowDefinitions')
+      .updateOne({ _id: new Types.ObjectId(definitionId) }, { $set: { isActive: false } });
     const { id } = await storeMessage();
 
     const response = await post('publisher', `/president-message-page/${id}/publish`, {
@@ -617,18 +650,18 @@ describe('GET /president-message-page/:id/editorial-state', () => {
     expect(asEditor.body.availableActions).toContain('save');
   });
 
-  it('reports blocked, and offers no way to publish, when no policy exists', async () => {
+  // decision-log #44, #45: with no policy the panel offers publish to a Publish holder.
+  it('reports direct, and offers publish to the publisher only, when no policy exists', async () => {
     const { id } = await storeMessage();
 
     const state = await get('publisher', `/president-message-page/${id}/editorial-state`).expect(200);
-
-    expect(state.body.mode).toBe('blocked');
-    expect(state.body.blockedReason).toBe('noPolicy');
-    expect(state.body.availableActions).not.toContain('publish');
+    expect(state.body.mode).toBe('direct');
+    expect(state.body.blockedReason).toBeNull();
+    expect(state.body.availableActions).toContain('publish');
     expect(state.body.availableActions).not.toContain('submit');
-    // A draft can still be saved — being unable to publish is not being
-    // unable to work.
-    expect(state.body.canEdit).toBe(true);
+
+    const asEditor = await get('editor', `/president-message-page/${id}/editorial-state`).expect(200);
+    expect(asEditor.body.availableActions).not.toContain('publish');
   });
 
   it('names the fields still awaiting client content and withholds publish', async () => {
@@ -888,7 +921,7 @@ describe('GET /president-message-page/current/public', () => {
 
 /** History without going through the publish path: this block is about how
  *  a long history is *read*, not how it comes to exist. */
-async function seedRevisions(entityId: string, count: number): Promise<void> {
+const seedRevisions = async (entityId: string, count: number): Promise<void> => {
   await revisionModel.insertMany(
     Array.from({ length: count }, (_, index) => ({
       entityType: 'presidentMessagePage',
@@ -898,7 +931,7 @@ async function seedRevisions(entityId: string, count: number): Promise<void> {
       snapshotData: { heroTitle: { ar: `ع${index}`, en: `e${index}` } },
     })),
   );
-}
+};
 
 describe('GET /revisions', () => {
   it('lists a record\'s versions newest first, with who saved each and what became of it', async () => {

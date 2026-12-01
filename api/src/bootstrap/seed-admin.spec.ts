@@ -76,7 +76,7 @@ describe('runBootstrap', () => {
     const role = await models.roles.findById(result.roleId).lean().exec();
     const held = await models.permissions.find({ _id: { $in: role?.permissionIds ?? [] } }).lean().exec();
     const grants = new Set(held.map((permission) => `${permission.resourceType}:${permission.action}`));
-    for (const grant of ['heroSlides:Read', 'heroSlides:Create', 'heroSlides:Update', 'heroSlides:Delete', 'pageSections:Read', 'pageSections:Update']) {
+    for (const grant of ['heroSlides:Read', 'heroSlides:Create', 'heroSlides:Update', 'heroSlides:Archive', 'pageSections:Read', 'pageSections:Update']) {
       expect(grants.has(grant)).toBe(true);
     }
   });

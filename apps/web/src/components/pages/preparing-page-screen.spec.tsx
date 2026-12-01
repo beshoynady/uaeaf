@@ -45,12 +45,12 @@ vi.mock("@/i18n/navigation", () => ({
 
 // Every built page whose indexability reads content gets some, so the sitemap
 // lists everything it can and the absence asserted below means something.
+// The discipline list is a list, so it answers one.
 vi.mock("@/lib/api/public-client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/public-client")>()),
   fetchPublic: async (path: string) =>
-    path === "/federation-personnel/public"
-      ? [{}]
-      : { items: [{}], email: "e", introText: { ar: "ن", en: "t" }, messageBody: { ar: "ن", en: "t" }, visionText: { ar: "ن", en: "t" } },
+    ({ "/federation-personnel/public": [{}], "/disciplines/public": [{ slug: "sprints" }] } as Record<string, unknown>)[path] ??
+    { items: [{}], email: "e", introText: { ar: "ن", en: "t" }, messageBody: { ar: "ن", en: "t" }, visionText: { ar: "ن", en: "t" } },
 }));
 
 const ar = loadMessages("ar");

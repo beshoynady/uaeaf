@@ -29,7 +29,7 @@ export const SectionNav = ({ chapters, label }: { chapters: readonly Chapter[]; 
             <li key={chapter.id} className="shrink-0">
               <a
                 href={`#${chapter.id}`}
-                className="brand-focusable inline-flex min-h-[var(--space-12)] items-center gap-[var(--space-2)] whitespace-nowrap px-[var(--space-3)] text-body-sm text-[color:var(--surface-text)] hover:text-[color:var(--surface-link)]"
+                className="brand-focusable inline-flex min-h-[var(--space-12)] items-center gap-[var(--space-2)] whitespace-nowrap px-[var(--space-3)] text-body-sm text-[color:var(--surface-text)] hover:text-[color:var(--surface-link)] active:text-[color:var(--surface-link)]"
               >
                 <span aria-hidden="true" className="text-label text-[color:var(--surface-text-muted)]">
                   {ordinal(chapter.number)}

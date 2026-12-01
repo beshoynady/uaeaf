@@ -88,6 +88,17 @@ export const CAPABILITY_MAP: readonly ResourceCapability[] = [
     sensitiveFields: [],
     scopes: [],
   },
+  // One set per season, workflow-governed: `Publish` puts it on the site
+  // (Phase 1, Task 3).
+  {
+    resourceType: 'ageCategorySets',
+    group: 'athletics',
+    actions: ['Read', 'Create', 'Update', 'Archive', 'Restore', 'Publish'],
+    purgeable: false,
+    superAdminOnly: [],
+    sensitiveFields: [],
+    scopes: [],
+  },
   {
     resourceType: 'albums',
     group: 'media-center',
@@ -309,7 +320,21 @@ export const CAPABILITY_MAP: readonly ResourceCapability[] = [
   {
     resourceType: 'disciplines',
     group: 'athletics',
-    actions: ['Read', 'Create', 'Update', 'Archive', 'Restore'],
+    // `Publish` since Task 5: it publishes the page and gates the switches
+    // (visibility, availability in clubs, order), as on the About page.
+    actions: ['Read', 'Create', 'Update', 'Archive', 'Restore', 'Publish'],
+    purgeable: false,
+    superAdminOnly: [],
+    sensitiveFields: [],
+    scopes: [],
+  },
+  {
+    resourceType: 'athleticsPage',
+    group: 'athletics',
+    // One row, created by its first save: no Create, and no Archive/Restore
+    // because no route archives it. `Publish` publishes the page and throws
+    // its `isActive` switch, as on the About page.
+    actions: ['Read', 'Update', 'Publish'],
     purgeable: false,
     superAdminOnly: [],
     sensitiveFields: [],
